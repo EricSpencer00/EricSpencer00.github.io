@@ -10,7 +10,7 @@ TLDR: Formally verified software does not mean that your software is bug-free. F
 
 Alpoge drops 17.5 million lines of Lean4 last week, he claims to have solved the riemann hypothesis. The proof is larger than anyone has the willpower to verify by hand, but the Lean4 compiles without a ‘sorry’ meaning everything’s good?
 
-![Schematic of the validation gap: the step from intent to specification is unchecked, while the kernel check confirms the proof matches its statement](/assets/articles/formal-verification/validation-gap.svg)
+![A page torn in two: handwritten intent on the left, the typed specification on the right with the check mark, and a hatched gap no tool checks](/assets/articles/formal-verification/validation-gap.svg)
 
 In my experience, I could write bookends of correct-looking spec, a ton of horse in the middle, and hide behind a reviewer’s effort to pass on a “LGTM.” Arguing about the visible, small things to fuss over is easier than trying to understand the hidden, larger picture and critique the direction of something. So, how do you validate such a large specification?
 
@@ -45,9 +45,7 @@ At the time, all I cared about was the syntax and model checkers to pass. In my 
 
 Consider this natural language specification:
 
-> An elevator bank in a skyscraper routes waiting passengers through a bounded dispatch queue with backpressure: passengers move from the lobby pool into cars, and cars later discharge them at their floors, but no passenger is ever created or lost in transit. New boarding requests are admitted only while a car has spare room. One car controller can crash silently and simply stop accepting boardings, but the passengers it already holds remain accounted for. Across every step the total number of people equals those still in the lobby plus those currently riding. The safety concern is strict conservation of people.
->
-> SAFETY PROPERTY: the count of people in the lobby plus the count riding in cars always equals the fixed building population.
+> An elevator bank in a skyscraper routes waiting passengers through a bounded dispatch queue with backpressure: passengers move from the lobby pool into cars, and cars later discharge them at their floors, but no passenger is ever created or lost in transit. New boarding requests are admitted only while a car has spare room. One car controller can crash silently and simply stop accepting boardings, but the passengers it already holds remain accounted for. Across every step the total number of people equals those still in the lobby plus those currently riding. The safety concern is strict conservation of people. SAFETY PROPERTY: the count of people in the lobby plus the count riding in cars always equals the fixed building population.
 
 Spec 1:
 

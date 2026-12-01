@@ -57,8 +57,10 @@ function createAssistant() {
       * { box-sizing: border-box; }
       button, input { font: inherit; }
       button { cursor: pointer; }
-      .launcher { position: fixed; right: 18px; bottom: 18px; z-index: 20; border: 1px solid oklch(0.26 0.02 45); border-radius: 999px; padding: 11px 15px; background: oklch(0.18 0.02 55); color: oklch(0.98 0.006 80); font-size: 13px; font-weight: 600; letter-spacing: -.01em; box-shadow: 0 9px 28px oklch(0.11 0.02 55 / .18); }
-      .launcher:hover, .launcher:focus-visible { background: oklch(0.3 0.13 22); outline: 2px solid oklch(0.58 0.12 30); outline-offset: 3px; }
+      .launcher { position: fixed; right: 18px; bottom: 18px; z-index: 20; border: 1px solid oklch(0.8 0.008 70); border-radius: 999px; padding: 8px 14px; background: oklch(0.985 0.005 80); color: oklch(0.19 0.018 58); font-size: 13px; font-weight: 500; letter-spacing: -.01em; box-shadow: 0 4px 16px oklch(0.14 0.02 50 / .08); }
+      .launcher:hover { color: oklch(0.3 0.13 22); border-color: oklch(0.3 0.13 22); }
+      .launcher:focus-visible { outline: 2px solid oklch(0.56 0.1 30); outline-offset: 3px; }
+      .launcher[aria-expanded="true"] { display: none; }
       .panel { position: fixed; right: 18px; bottom: 70px; z-index: 20; display: grid; grid-template-rows: auto 1fr auto; width: min(410px, calc(100vw - 24px)); height: min(600px, calc(100svh - 102px)); overflow: hidden; border: 1px solid oklch(0.76 0.01 70); border-radius: 12px; background: oklch(0.98 0.006 80); box-shadow: 0 18px 54px oklch(0.14 0.02 50 / .18); }
       .panel[hidden] { display: none; }
       header { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; padding:17px 18px 14px; border-bottom:1px solid oklch(0.88 0.006 80); }
@@ -87,7 +89,7 @@ function createAssistant() {
     </style>
     <button class="launcher" type="button" aria-expanded="false">Ask Eric</button>
     <section class="panel" hidden aria-label="Ask Eric">
-      <header><div><h2>Ask Eric</h2><p>Local model. Site sources only.</p></div><button class="close" type="button" aria-label="Close assistant">×</button></header>
+      <header><h2>Ask Eric</h2><button class="close" type="button" aria-label="Close assistant">×</button></header>
       <div class="messages" role="log"></div>
       <form><input aria-label="Ask a question about Eric Spencer" autocomplete="off" placeholder="What has Eric built?" /><button type="submit">Ask</button></form>
     </section>`;
@@ -182,12 +184,13 @@ function createAssistant() {
   launcher.addEventListener("click", () => {
     panel.hidden = !panel.hidden;
     launcher.setAttribute("aria-expanded", String(!panel.hidden));
-    if (!panel.hidden && !messages.childElementCount) {
-      say("Ask about research, projects, or experience. First use downloads the local model.", "assistant");
-    }
     if (!panel.hidden) input.focus();
   });
-  close.addEventListener("click", () => launcher.click());
+  close.addEventListener("click", () => {
+    panel.hidden = true;
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.focus();
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const question = input.value.trim();
