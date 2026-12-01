@@ -392,7 +392,7 @@ a.pill{{font-size:12px}}
 </div>
 {about}
 <div class="socials">
-<a href="https://ai4fm.cs.luc.edu/" target="_blank" rel="noopener"><span class="ic"><img src="/assets/logos/ai4fm_transparent-72.webp" width="16" height="16" alt="" loading="lazy"></span>AI4FM</a>
+<a href="https://ai4fm.cs.luc.edu/" target="_blank" rel="noopener"><span class="ic"><img src="/assets/logos/ai4fm-mono-64.webp" width="16" height="16" alt="" loading="lazy"></span>AI4FM</a>
 <a href="/assets/resume.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8.5L20 7.5V22H6V2zm2 2v16h10V8.5L13.5 4H8zm2 6h6v1.5h-6V10zm0 3h6v1.5h-6V13zm0 3h4v1.5h-4V16z"/></svg></span>r&eacute;sum&eacute;</a>
 </div>
 <div class="linkrow">
