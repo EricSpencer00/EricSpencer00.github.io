@@ -139,7 +139,7 @@ def markdown_to_html(markdown: str) -> str:
         if embed:
             flush_paragraph()
             close_list()
-            output.append((SOURCE / "embeds" / f"{embed.group(1)}.html").read_text(encoding="utf-8").strip())
+            output.append((SOURCE / "embeds" / f"{embed.group(1)}.frag").read_text(encoding="utf-8").strip())
             continue
         heading = re.match(r"^(#{1,3})\s+(.+)$", stripped)
         if heading:
