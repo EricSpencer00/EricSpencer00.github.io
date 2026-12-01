@@ -1,0 +1,219 @@
+<!-- Used by scripts/build_blog.py. Write posts in content/blog/*.md instead. -->
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formal Verification is Not Formal Validation | Eric Spencer</title>
+<meta name="description" content="A verified spec proves the spec holds. It does not show the spec says what you meant, and a green checker run does not answer that.">
+<meta name="author" content="Eric Spencer">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ericspencer.us/blog/formal-verification-is-not-formal-validation/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Formal Verification is Not Formal Validation | Eric Spencer">
+<meta property="og:description" content="A verified spec proves the spec holds. It does not show the spec says what you meant, and a green checker run does not answer that.">
+<meta property="og:url" content="https://ericspencer.us/blog/formal-verification-is-not-formal-validation/">
+<meta property="og:site_name" content="Eric Spencer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--paper:#faf7f2;--ink:#080401;--accent:#5f000b;--dim:#6d6863;--rule:#d6d4d1}
+/* A custom property holds any value, so a hex fallback in the same block is
+   overwritten, not skipped. @supports is what keeps oklch off browsers that
+   cannot read it: Chrome <=110, Safari <=15.3, Firefox <=112. */
+@supports (color:oklch(0 0 0)){:root{--paper:oklch(0.978 0.006 80);--ink:oklch(0.11 0.015 60);--accent:oklch(0.30 0.13 22);--dim:oklch(0.52 0.01 70);--rule:oklch(0.87 0.005 80)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:56px 24px 100px}
+nav.top{font-size:14px;font-weight:500;color:var(--dim);margin:0 0 32px}
+nav.top a{color:inherit;text-decoration:none;border:0;padding:0 2px}
+nav.top a:hover{color:var(--ink)}
+hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+h1{font-size:clamp(24px,4vw,36px);font-weight:700;letter-spacing:-0.025em;line-height:1.1;margin:0 0 8px}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dim);margin:0 0 32px}
+h2{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--dim);margin:40px 0 12px}
+h3{font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:28px 0 6px}
+p{margin:14px 0;font-size:16px;line-height:1.75}
+code,kbd,pre{font-family:"IBM Plex Mono",ui-monospace,monospace}
+code{background:#edebe7;background:oklch(0.94 0.005 80);padding:1px 5px;border-radius:4px;font-size:13px}
+pre{background:#030609;background:oklch(0.12 0.01 240);color:#d5cdc0;color:oklch(0.85 0.02 80);padding:14px 18px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.6;margin:16px 0}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:16px 0;padding:8px 18px;border-left:2px solid var(--rule);color:var(--dim);font-style:italic}
+ul,ol{margin:12px 0;padding-left:24px}li{margin:5px 0}
+img{max-width:100%;border-radius:6px;margin:16px 0}
+footer{margin-top:60px;border-top:1px solid var(--rule);padding-top:16px;font-size:13px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:560px){.wrap{padding:36px 18px 80px}}
+</style></head><body><div class="wrap">
+
+<nav class="top"><a href="/">index</a> &nbsp;·&nbsp; <a href="/blog/">&larr; blog</a></nav>
+
+<h1>Formal Verification is Not Formal Validation</h1>
+<div class="meta">2026-11-30</div>
+<hr>
+
+<p>TLDR: Formally verified software does not mean that your software is bug-free. Formal validation ensures that your intent matches your specification. All that a formally verified specification passing assures is that your specification was correct, not that it was formally validated.</p>
+<p>Alpoge drops 17.5 million lines of Lean4 last week, he claims to have solved the riemann hypothesis. The proof is larger than anyone has the willpower to verify by hand, but the Lean4 compiles without a ‘sorry’ meaning everything’s good?</p>
+<p><img src="/assets/articles/formal-verification/validation-gap.svg" alt="Schematic of the validation gap: the step from intent to specification is unchecked, while the kernel check confirms the proof matches its statement"></p>
+<p>In my experience, I could write bookends of correct-looking spec, a ton of horse in the middle, and hide behind a reviewer’s effort to pass on a “LGTM.” Arguing about the visible, small things to fuss over is easier than trying to understand the hidden, larger picture and critique the direction of something. So, how do you validate such a large specification?</p>
+<p>Originally, formal verification had the aura of being intimately close to a system. You would need to learn how to not only create or monitor your system, but also write the proof for it as well. This task was tedious but was recommended for nearly any software that touched money, lives, or the real world. Its different than a test, which only tests one result or outcome. Proofs capture more than assertions, whereas assertions could introduce false positives and true negatives from the other side, proofs ensure there’s no overlap between true and false. Think about this small test case:</p>
+<pre><code class="language-text">// returns true if number is even
+assertTrue(isEven(64))
+assertTrue(isEven(8))
+assertTrue(isEven(256))</code></pre>
+<p>If you somehow messed up the implementation of the above, you may have the possibility of returning true for odd numbers. Or perhaps you may have only returned true for powers of 2. You would need to test both sides of an assertion and a comprehensive sample of each to be sure that your implementation was correct.</p>
+<p>My point is, if you trust the test passing, you fool yourself had you not also checked the test itself matched the intent. When your Claude agent builds your website and creates 1,535 tests that all pass CI/CD but doesn’t test if the landing page renders, you may have had bad tests written for you.</p>
+<p>The same goes for Alpoge’s Lean proof, if you cannot validate that the intent matches the specification (and therefore the specification into the implementation), then you cannot say that RH is solved. It’s why Nielsen critiqued Alpoge’s semantics of the proof. Lean’s geometric predicates accepted all arguments instead of a subset through a faulty implementation of intention (Mathlib’s maintainers say Alpoge’s implementation was actually correct).</p>
+<p>All this to say: formal verification needs validating. Your intention must be properly modeled into a specification, that specification must match your intention 1 to 1. Then that specification must be run through a proof checker, which must also be bug free. Finally, your specification can be implemented, just watch out for any issues between the syntax and the bare metal of your machine. Whether formally verified kernels close that last gap is a separate question.</p>
+<p>I work a lot with measuring LLM’s effectiveness on TLA+, the temporal logic of actions specification programming language. Temporal means liveness and safety are crucial: an action that is not intended to happen can never happen given this specification. Think of a microwave that never emits radiation while its door is open.</p>
+<div class="mw" id="mw">
+<style>
+.mw{border:1px solid #d9d4cc;border-radius:8px;padding:16px 18px;margin:20px 0;font-size:14px}
+.mw .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.mw button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid #bdb6ab;background:#fff;border-radius:5px;cursor:pointer;color:inherit}
+.mw button:hover:not(:disabled){border-color:#6b1d2a}
+.mw button:disabled{opacity:.4;cursor:default}
+.mw .vars{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.7;margin:0 0 12px}
+.mw .inv{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;margin:0 0 10px}
+.mw .ok{color:#2e6b3a}.mw .bad{color:#8a1c1c;font-weight:600}
+.mw .trace{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:#6b6763;max-height:140px;overflow:auto;margin:0;padding:0;list-style:none}
+.mw .trace li{padding:1px 0}
+.mw label{font-size:13px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+</style>
+<p class="vars" id="mw-vars"></p>
+<div class="row">
+<button id="mw-open">Open door</button>
+<button id="mw-close">Close door</button>
+<button id="mw-add">+3 s</button>
+<button id="mw-start">Start</button>
+<button id="mw-tick">Tick</button>
+<button id="mw-reset">Reset</button>
+</div>
+<p class="inv" id="mw-inv"></p>
+<label><input type="checkbox" id="mw-danger"> Dangerous mode (opening the door does not turn radiation off)</label>
+<ol class="trace" id="mw-trace" reversed></ol>
+<script>
+(function () {
+  var s, trace, dangerous = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var fresh = function () { return { door: "closed", time: 0, radiation: "off" }; };
+  var safe = function () { return !(s.radiation === "on" && s.door === "open"); };
+  function log(name) { trace.unshift(name + " → door=" + s.door + ", time=" + s.time + ", radiation=" + s.radiation); }
+  function act(name, enabled, change) {
+    if (!enabled()) return;
+    change();
+    log(name);
+    render();
+  }
+  var actions = {
+    open: { on: function () { return s.door === "closed"; }, go: function () { s.door = "open"; if (!dangerous) s.radiation = "off"; } },
+    close: { on: function () { return s.door === "open"; }, go: function () { s.door = "closed"; } },
+    add: { on: function () { return s.door === "closed" && s.radiation === "off"; }, go: function () { s.time += 3; } },
+    start: { on: function () { return s.door === "closed" && s.time > 0 && s.radiation === "off"; }, go: function () { s.radiation = "on"; } },
+    tick: { on: function () { return s.time > 0; }, go: function () { s.time -= 1; if (s.time === 0) s.radiation = "off"; } }
+  };
+  function render() {
+    $("mw-vars").textContent = "door = " + s.door + "  ·  time = " + s.time + " s  ·  radiation = " + s.radiation;
+    var ok = safe();
+    $("mw-inv").innerHTML = ok
+      ? '<span class="ok">Safe holds</span>: not (radiation = on and door = open)'
+      : '<span class="bad">Safe violated</span>: radiation = on and door = open';
+    $("mw-open").disabled = !actions.open.on();
+    $("mw-close").disabled = !actions.close.on();
+    $("mw-add").disabled = !actions.add.on();
+    $("mw-start").disabled = !actions.start.on();
+    $("mw-tick").disabled = !actions.tick.on();
+    $("mw-trace").innerHTML = trace.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  }
+  function reset() { s = fresh(); trace = ["Init → door=closed, time=0, radiation=off"]; render(); }
+  $("mw-open").onclick = function () { act("OpenDoor", actions.open.on, actions.open.go); };
+  $("mw-close").onclick = function () { act("CloseDoor", actions.close.on, actions.close.go); };
+  $("mw-add").onclick = function () { act("AddTime", actions.add.on, actions.add.go); };
+  $("mw-start").onclick = function () { act("Start", actions.start.on, actions.start.go); };
+  $("mw-tick").onclick = function () { act("Tick", actions.tick.on, actions.tick.go); };
+  $("mw-reset").onclick = reset;
+  $("mw-danger").onchange = function (e) { dangerous = e.target.checked; };
+  reset();
+})();
+</script>
+</div>
+<p>My lab measured how effective models were at generating TLA+ specifications that passed the syntax checker (SANY) and the model checker (TLC).</p>
+<p>The results were poor. Imagine the models of today failed to produce syntactically correct Python more than 80% of the time. While SANY cleared 80% in some cases, TLC never broke 50%. TLC passing is probably the only reason you even use TLA+. The models were tested in late 2025, but still are not 100% even until late 2026.</p>
+<p>Earlier this year I was inspired by the DeepSeek-Prover by their research team. This fine tuned model would take your natural language and implement it into Lean4 code. The gap existed for TLA+. So, using a ton of resources from my school’s GPU clusters, I fine tuned my own model: chattla-20b, which was OpenAI’s gpt-oss-20b fine tuned on my lab’s public dataset. I got “better” results than untuned models, but my eval was still a subset of all the possible problems TLA+ could ever model. True deterministic TLA+ generation through an LLM was, in my intuition, impossible.</p>
+<p>At the time, all I cared about was the syntax and model checkers to pass. In my mind, high percentage of SANY and TLC passing was a good thing, and it was. But overfitting to just this goal can provide some very obvious disadvantages which lets me tie this back to my point.</p>
+<p>Consider this natural language specification:</p>
+<blockquote>An elevator bank in a skyscraper routes waiting passengers through a bounded dispatch queue with backpressure: passengers move from the lobby pool into cars, and cars later discharge them at their floors, but no passenger is ever created or lost in transit. New boarding requests are admitted only while a car has spare room. One car controller can crash silently and simply stop accepting boardings, but the passengers it already holds remain accounted for. Across every step the total number of people equals those still in the lobby plus those currently riding. The safety concern is strict conservation of people.</blockquote>
+<blockquote></blockquote>
+<blockquote>SAFETY PROPERTY: the count of people in the lobby plus the count riding in cars always equals the fixed building population.</blockquote>
+<p>Spec 1:</p>
+<pre><code class="language-tla">---- MODULE W4Od6m4p2t0 ----
+EXTENDS Integers
+VARIABLES lobby, riding, alive
+Init == lobby = 3 /\ riding = 0 /\ alive = TRUE
+Board == alive /\ lobby &gt; 0 /\ riding &lt; 3 /\ lobby&#x27; = lobby - 1 /\ riding&#x27; = (riding) + 1 /\ UNCHANGED alive
+Discharge == riding &gt; 0 /\ riding&#x27; = riding - 1 /\ lobby&#x27; = lobby + 1 /\ UNCHANGED alive
+Crash == alive /\ alive&#x27; = FALSE /\ UNCHANGED &lt;&lt;lobby, riding&gt;&gt;
+Idle == UNCHANGED &lt;&lt;lobby, riding, alive&gt;&gt;
+Next == Board \/ Discharge \/ Crash \/ Idle
+Spec == Init /\ [][Next]_&lt;&lt;lobby, riding, alive&gt;&gt;
+PassengerConservation == lobby + riding = 3
+====</code></pre>
+<pre><code class="language-cfg">INIT Init
+NEXT Next
+INVARIANT PassengerConservation</code></pre>
+<p>Spec 2:</p>
+<pre><code class="language-tla">---- MODULE W4Od6m4p2t0 ----
+EXTENDS Integers
+VARIABLES lobby, riding, alive
+Init == lobby = 3 /\ riding = 0 /\ alive = TRUE
+Board == alive /\ lobby &gt; 0 /\ riding &lt; 3 /\ lobby&#x27; = lobby - 1 /\ riding&#x27; = (riding) + 1 /\ UNCHANGED alive
+Discharge == riding &gt; 0 /\ riding&#x27; = riding - 1 /\ lobby&#x27; = lobby + 1 /\ UNCHANGED alive
+Crash == alive /\ alive&#x27; = FALSE /\ UNCHANGED &lt;&lt;lobby, riding&gt;&gt;
+Idle == UNCHANGED &lt;&lt;lobby, riding, alive&gt;&gt;
+Next == Board \/ Discharge \/ Crash \/ Idle
+Spec == Init /\ [][Next]_&lt;&lt;lobby, riding, alive&gt;&gt;
+PassengerConservation == TRUE
+====</code></pre>
+<pre><code class="language-cfg">INIT Init
+NEXT Next
+INVARIANT PassengerConservation</code></pre>
+<p>I apologize if this is your first time seeing TLA+, but briefly follow that these actions of logic are simply exploring the state space of the possible elevator positions and numbers of people. I would like to point out that both implementations do not fail TLC.</p>
+<p>The last line is especially important, we want to ensure that this building’s population count accounts for people in the elevator. In specification 1, we properly model that the lobby and elevator should contain 3. However, in specification 2, the check is vacuous. A syntax check passes both, but the intentions differ on which is actually correct, i.e. validated.</p>
+<p>Saying that my intended goal was achieved was correct. I did get higher amounts of TLC passing, but at the cost of throwing away accuracy and validation of the specifications. If you’re interested in how this was almost fixed, I brought it back to simple principles. I caught not only if the TLC passed, but if you purposely got it to fail, did it fail correctly? Putting ‘3’ into your isEven function should return False, So, you know you have grandly messed up had your function returned True.</p>
+<p>The inspiration to write this article was inspired by Alperen Keles’ “Formal Verification is Not Verifiable” (<a href="https://alperenkeles.com/posts/formal-verification-is-not-verifiable/)" target="_blank" rel="noopener">https://alperenkeles.com/posts/formal-verification-is-not-verifiable/)</a> where I add my experiences with TLA+.</p>
+<h3>Sources</h3>
+<ul>
+<li>Levent Alpöge, Remark (announcement note for the Lean 4 proof of the Riemann Hypothesis), Nov 20, 2026. <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">https://alpo.ge/remark.pdf</a></li>
+<li>Lean FRO and Mathlib Initiative, "Lean verification of the Riemann Hypothesis," Nov 21, 2026. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a></li>
+<li>J. L. Nielsen, "Invalidity of the Alpöge Proposed Proof of the Riemann Hypothesis," PhilArchive, 2026. <a href="https://philarchive.org/rec/NIEIOT-2" target="_blank" rel="noopener">https://philarchive.org/rec/NIEIOT-2</a></li>
+<li>"Does a Trivially True Predicate Invalidate a Kernel-Checked Proof? An Independent Build and Dependency Audit of the Alpöge Lean Archive for the Riemann Hypothesis," arXiv:2611.37492, 2026. <a href="https://arxiv.org/abs/2611.37492" target="_blank" rel="noopener">https://arxiv.org/abs/2611.37492</a></li>
+<li>Alperen Keles, "Formal Verification is Not Verifiable." <a href="https://alperenkeles.com/posts/formal-verification-is-not-verifiable/" target="_blank" rel="noopener">https://alperenkeles.com/posts/formal-verification-is-not-verifiable/</a></li>
+<li>Leslie Lamport, The TLA+ Home Page. <a href="https://lamport.azurewebsites.net/tla/tla.html" target="_blank" rel="noopener">https://lamport.azurewebsites.net/tla/tla.html</a></li>
+<li>Eric Spencer, "Interactive Microwave: TLA+ in the Browser," AI4FM blog, Apr 2026. <a href="https://ericspencer.us/ai4fm/posts/interactive-microwave-tla/" target="_blank" rel="noopener">https://ericspencer.us/ai4fm/posts/interactive-microwave-tla/</a></li>
+<li>AI4FM Research Group, Loyola University Chicago. <a href="https://ai4fm.cs.luc.edu" target="_blank" rel="noopener">https://ai4fm.cs.luc.edu</a></li>
+<li>AI4FM, LLM-based TLA+ specification generation evaluation (accepted 2026). <a href="https://ai4fm.cs.luc.edu/papers/llm-tla-evaluation/" target="_blank" rel="noopener">https://ai4fm.cs.luc.edu/papers/llm-tla-evaluation/</a></li>
+<li>H. Xin et al., "DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data," arXiv:2405.14333, 2024. <a href="https://arxiv.org/abs/2405.14333" target="_blank" rel="noopener">https://arxiv.org/abs/2405.14333</a></li>
+<li>OpenAI, gpt-oss-20b. <a href="https://huggingface.co/openai/gpt-oss-20b" target="_blank" rel="noopener">https://huggingface.co/openai/gpt-oss-20b</a></li>
+<li>E. Spencer, chattla-20b. <a href="https://huggingface.co/EricSpencer00/chattla-20b" target="_blank" rel="noopener">https://huggingface.co/EricSpencer00/chattla-20b</a></li>
+<li>AI4FM, "TLA-Prover: Fine-Tuning LLMs for Verifiable TLA+ Specification Synthesis," ICSOFT 2026. <a href="https://ai4fm.cs.luc.edu/papers/tla-prover/" target="_blank" rel="noopener">https://ai4fm.cs.luc.edu/papers/tla-prover/</a></li>
+<li>AI4FM, tla-w4-diamond-gold dataset (source of the elevator example, row 2). <a href="https://huggingface.co/datasets/EricSpencer00/tla-w4-diamond-gold" target="_blank" rel="noopener">https://huggingface.co/datasets/EricSpencer00/tla-w4-diamond-gold</a></li>
+<li>"TLA+-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA+ Specification Generation," arXiv:2607.23425, 2026. <a href="https://arxiv.org/abs/2607.23425" target="_blank" rel="noopener">https://arxiv.org/abs/2607.23425</a></li>
+</ul>
+<h3>Extra reading</h3>
+<ul>
+<li>Boris Cherny, post of Sept 22, 2026: <a href="https://x.com/bcherny/status/2102543349102338309" target="_blank" rel="noopener">https://x.com/bcherny/status/2102543349102338309</a></li>
+<li>Hillel Wayne, thread of Oct 23, 2026 on the Anthropic and Theorem Labs post: <a href="https://x.com/hillelogram/status/2113646046840558000" target="_blank" rel="noopener">https://x.com/hillelogram/status/2113646046840558000</a></li>
+<li>Hillel Wayne, <em>What TLA+ can and can't check</em>, Sept 30, 2026: <a href="https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/" target="_blank" rel="noopener">https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/</a></li>
+<li>Anthropic, formal verification research post: <a href="https://www.anthropic.com/research/formal-verification" target="_blank" rel="noopener">https://www.anthropic.com/research/formal-verification</a></li>
+<li>Alperen Keles, <em>Formal verification is not verifiable</em>: <a href="https://alperenkeles.com/posts/formal-verification-is-not-verifiable/" target="_blank" rel="noopener">https://alperenkeles.com/posts/formal-verification-is-not-verifiable/</a></li>
+<li>Datadog, continuous formal spec validation: <a href="https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation/" target="_blank" rel="noopener">https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation/</a></li>
+<li>Bisharat et al., <em>Can LLMs Write Correct TLA+ Specifications?</em>, ICSOFT 2026, DOI 10.5220/0015070400004088</li>
+<li>Spencer et al., <em>TLA-Prover</em>, ICSOFT 2026, DOI 10.5220/0015234600004088</li>
+<li>Bisharat, Spencer et al., <em>TLA+-Bench</em>, arXiv:2607.23425</li>
+</ul>
+
+<footer>
+<span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
+<span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>
+</footer>
+</div></body></html>

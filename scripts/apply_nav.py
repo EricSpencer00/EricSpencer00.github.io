@@ -37,8 +37,8 @@ VERIFICATION_RE = re.compile(r"google-site-verification", re.IGNORECASE)
 ITEMS = [
     ("index",    "index",    "/",               ()),
     ("research", "publications", "/research/",  ("research/",)),
-    ("projects", "projects", "/projects/",  ("projects/",)),
     ("blog",     "blog",     "/blog/",          ("blog/",)),
+    ("projects", "projects", "/projects/",  ("projects/",)),
     ("cv",       "cv",       "/cv/",            ("cv/", "resume/")),
 ]
 
