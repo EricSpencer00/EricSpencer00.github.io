@@ -103,8 +103,18 @@ The inspiration to write this article was inspired by Alperen Keles’ “Formal
 
 ## Sources
 
-- AI4FM, "TLA-Prover: Fine-Tuning LLMs for Verifiable TLA+ Specification Synthesis," ICSOFT 2026. https://ai4fm.cs.luc.edu/papers/tla-prover
-- E. Spencer, chattla-20b. https://huggingface.co/EricSpencer00/chattla-20b
+- Levent Alpöge, Remark (announcement note for the Lean 4 proof of the Riemann Hypothesis), Nov 20, 2026. https://alpo.ge/remark.pdf
+- Lean FRO and Mathlib Initiative, "Lean verification of the Riemann Hypothesis," Nov 21, 2026. https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+- J. L. Nielsen, "Invalidity of the Alpöge Proposed Proof of the Riemann Hypothesis," PhilArchive, 2026. https://philarchive.org/rec/NIEIOT-2
+- "Does a Trivially True Predicate Invalidate a Kernel-Checked Proof? An Independent Build and Dependency Audit of the Alpöge Lean Archive for the Riemann Hypothesis," arXiv:2611.37492, 2026. https://arxiv.org/abs/2611.37492
+- Alperen Keles, "Formal Verification is Not Verifiable." https://alperenkeles.com/posts/formal-verification-is-not-verifiable/
+- Leslie Lamport, The TLA+ Home Page. https://lamport.azurewebsites.net/tla/tla.html
+- AI4FM Research Group, Loyola University Chicago. https://ai4fm.cs.luc.edu
+- AI4FM, LLM-based TLA+ specification generation evaluation (accepted 2026). https://ai4fm.cs.luc.edu/papers/llm-tla-evaluation/
+- H. Xin et al., "DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data," arXiv:2405.14333, 2024. https://arxiv.org/abs/2405.14333
+- OpenAI, gpt-oss-20b. https://huggingface.co/openai/gpt-oss-20b
+- AI4FM, tla-w4-diamond-gold dataset (source of the elevator example, row 2). https://huggingface.co/datasets/EricSpencer00/tla-w4-diamond-gold
+- Bisharat et al., *Can LLMs Write Correct TLA+ Specifications?*, ICSOFT 2026, DOI 10.5220/0015070400004088
 
 ## Extra reading
 
@@ -115,5 +125,3 @@ The inspiration to write this article was inspired by Alperen Keles’ “Formal
 - Alperen Keles, *Formal verification is not verifiable*: https://alperenkeles.com/posts/formal-verification-is-not-verifiable/
 - Datadog, continuous formal spec validation: https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation/
 - Bisharat et al., *Can LLMs Write Correct TLA+ Specifications?*, ICSOFT 2026, DOI 10.5220/0015070400004088
-- Spencer et al., *TLA-Prover*, ICSOFT 2026, DOI 10.5220/0015234600004088
-- Bisharat, Spencer et al., *TLA+-Bench*, arXiv:2607.23425
