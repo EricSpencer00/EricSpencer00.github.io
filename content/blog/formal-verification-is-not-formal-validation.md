@@ -124,4 +124,3 @@ The inspiration to write this article was inspired by Alperen Keles’ “Formal
 - Anthropic, formal verification research post: https://www.anthropic.com/research/formal-verification
 - Alperen Keles, *Formal verification is not verifiable*: https://alperenkeles.com/posts/formal-verification-is-not-verifiable/
 - Datadog, continuous formal spec validation: https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation/
-- Bisharat et al., *Can LLMs Write Correct TLA+ Specifications?*, ICSOFT 2026, DOI 10.5220/0015070400004088
