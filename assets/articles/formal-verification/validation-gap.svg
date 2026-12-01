@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="t d">
+<title id="t">Where validation sits in a formal proof pipeline</title>
+<desc id="d">Four stages from intent to kernel check. The step from intent to specification is unchecked. The step from proof to kernel check is checked.</desc>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b6763"/></marker>
+</defs>
+<rect width="640" height="520" fill="#faf7f2"/>
+<g font-family="IBM Plex Mono, ui-monospace, monospace" fill="#1a1a1a">
+<g stroke="#6b6763" stroke-width="1.5" fill="#ffffff">
+<rect x="30" y="20" width="300" height="64" rx="6"/>
+<rect x="30" y="148" width="300" height="64" rx="6"/>
+<rect x="30" y="276" width="300" height="64" rx="6"/>
+<rect x="30" y="404" width="300" height="64" rx="6"/>
+</g>
+<g font-size="17" font-weight="600" text-anchor="middle">
+<text x="180" y="48">intent</text>
+<text x="180" y="176">specification</text>
+<text x="180" y="304">proof</text>
+<text x="180" y="432">kernel check</text>
+</g>
+<g font-size="14" fill="#6b6763" text-anchor="middle">
+<text x="180" y="68">what you need</text>
+<text x="180" y="196">Lean statement</text>
+<text x="180" y="324">17.5M lines of Lean 4</text>
+<text x="180" y="452">compiles, no sorry</text>
+</g>
+<path d="M180 84 V146" stroke="#6b1d2a" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M180 212 V274" stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<path d="M180 340 V402" stroke="#1a1a1a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+<g font-size="15" text-anchor="start">
+<text x="360" y="118" fill="#6b1d2a" font-weight="600">validation gap</text>
+<text x="360" y="138" fill="#6b1d2a">unchecked by any tool</text>
+<text x="360" y="246" fill="#6b6763">the proof must state</text>
+<text x="360" y="266" fill="#6b6763">the specification</text>
+<text x="360" y="374" fill="#2e6b3a" font-weight="600">checked</text>
+<text x="360" y="394" fill="#2e6b3a">the kernel accepts the proof</text>
+</g>
+<g font-size="14" fill="#6b6763">
+<text x="30" y="492">A trivially true predicate passes the kernel check too.</text>
+<text x="30" y="512">Schematic, not a render of the Lean archive.</text>
+</g>
+</g>
+</svg>

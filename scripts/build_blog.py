@@ -101,6 +101,7 @@ def markdown_to_html(markdown: str) -> str:
     list_type: str | None = None
     in_code = False
     code_lines: list[str] = []
+    code_lang = ""
 
     def flush_paragraph() -> None:
         if paragraph:
@@ -116,11 +117,13 @@ def markdown_to_html(markdown: str) -> str:
     for line in markdown.splitlines():
         if line.startswith("```"):
             if in_code:
-                output.append(f"<pre><code>{html.escape(chr(10).join(code_lines))}</code></pre>")
+                cls = f' class="language-{code_lang}"' if code_lang else ""
+                output.append(f"<pre><code{cls}>{html.escape(chr(10).join(code_lines))}</code></pre>")
                 code_lines.clear()
             else:
                 flush_paragraph()
                 close_list()
+                code_lang = line[3:].strip()
             in_code = not in_code
             continue
         if in_code:
@@ -131,6 +134,12 @@ def markdown_to_html(markdown: str) -> str:
         if not stripped:
             flush_paragraph()
             close_list()
+            continue
+        embed = re.fullmatch(r"\{\{embed:([a-z0-9-]+)\}\}", stripped)
+        if embed:
+            flush_paragraph()
+            close_list()
+            output.append((SOURCE / "embeds" / f"{embed.group(1)}.html").read_text(encoding="utf-8").strip())
             continue
         heading = re.match(r"^(#{1,3})\s+(.+)$", stripped)
         if heading:

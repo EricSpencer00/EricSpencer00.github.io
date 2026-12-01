@@ -10,11 +10,13 @@ TLDR: Formally verified software does not mean that your software is bug-free. F
 
 Alpoge drops 17.5 million lines of Lean4 last week, he claims to have solved the riemann hypothesis. The proof is larger than anyone has the willpower to verify by hand, but the Lean4 compiles without a ‘sorry’ meaning everything’s good?
 
+![Schematic of the validation gap: the step from intent to specification is unchecked, while the kernel check confirms the proof matches its statement](/assets/articles/formal-verification/validation-gap.svg)
+
 In my experience, I could write bookends of correct-looking spec, a ton of horse in the middle, and hide behind a reviewer’s effort to pass on a “LGTM.” Arguing about the visible, small things to fuss over is easier than trying to understand the hidden, larger picture and critique the direction of something. So, how do you validate such a large specification?
 
 Originally, formal verification had the aura of being intimately close to a system. You would need to learn how to not only create or monitor your system, but also write the proof for it as well. This task was tedious but was recommended for nearly any software that touched money, lives, or the real world. Its different than a test, which only tests one result or outcome. Proofs capture more than assertions, whereas assertions could introduce false positives and true negatives from the other side, proofs ensure there’s no overlap between true and false. Think about this small test case:
 
-```
+```text
 // returns true if number is even
 assertTrue(isEven(64))
 assertTrue(isEven(8))
@@ -29,7 +31,11 @@ The same goes for Alpoge’s Lean proof, if you cannot validate that the intent 
 
 All this to say: formal verification needs validating. Your intention must be properly modeled into a specification, that specification must match your intention 1 to 1. Then that specification must be run through a proof checker, which must also be bug free. Finally, your specification can be implemented, just watch out for any issues between the syntax and the bare metal of your machine. Whether formally verified kernels close that last gap is a separate question.
 
-I work a lot with measuring LLM’s effectiveness on TLA+, the temporal logic of actions specification programming language. Temporal means liveness and safety are crucial (i.e. an action that is not intended to happen can never happen given this specification. Think of a microwave and how it will never have radiation emitting while the door is open, [see the interactive microwave model](https://ericspencer.us/ai4fm/posts/interactive-microwave-tla/)). My lab measured how effective models were at generating TLA+ specifications that passed the syntax checker (SANY) and the model checker (TLC).
+I work a lot with measuring LLM’s effectiveness on TLA+, the temporal logic of actions specification programming language. Temporal means liveness and safety are crucial: an action that is not intended to happen can never happen given this specification. Think of a microwave that never emits radiation while its door is open.
+
+{{embed:microwave}}
+
+My lab measured how effective models were at generating TLA+ specifications that passed the syntax checker (SANY) and the model checker (TLC).
 
 The results were poor. Imagine the models of today failed to produce syntactically correct Python more than 80% of the time. While SANY cleared 80% in some cases, TLC never broke 50%. TLC passing is probably the only reason you even use TLA+. The models were tested in late 2025, but still are not 100% even until late 2026.
 
@@ -60,7 +66,7 @@ PassengerConservation == lobby + riding = 3
 ====
 ```
 
-```
+```cfg
 INIT Init
 NEXT Next
 INVARIANT PassengerConservation
@@ -83,7 +89,7 @@ PassengerConservation == TRUE
 ====
 ```
 
-```
+```cfg
 INIT Init
 NEXT Next
 INVARIANT PassengerConservation
@@ -114,3 +120,15 @@ The inspiration to write this article was inspired by Alperen Keles’ “Formal
 - AI4FM, "TLA-Prover: Fine-Tuning LLMs for Verifiable TLA+ Specification Synthesis," ICSOFT 2026. https://ai4fm.cs.luc.edu/papers/tla-prover/
 - AI4FM, tla-w4-diamond-gold dataset (source of the elevator example, row 2). https://huggingface.co/datasets/EricSpencer00/tla-w4-diamond-gold
 - "TLA+-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA+ Specification Generation," arXiv:2607.23425, 2026. https://arxiv.org/abs/2607.23425
+
+## Extra reading
+
+- Boris Cherny, post of Sept 22, 2026: https://x.com/bcherny/status/2102543349102338309
+- Hillel Wayne, thread of Oct 23, 2026 on the Anthropic and Theorem Labs post: https://x.com/hillelogram/status/2113646046840558000
+- Hillel Wayne, *What TLA+ can and can't check*, Sept 30, 2026: https://buttondown.com/hillelwayne/archive/what-tla-can-and-cant-check/
+- Anthropic, formal verification research post: https://www.anthropic.com/research/formal-verification
+- Alperen Keles, *Formal verification is not verifiable*: https://alperenkeles.com/posts/formal-verification-is-not-verifiable/
+- Datadog, continuous formal spec validation: https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation/
+- Bisharat et al., *Can LLMs Write Correct TLA+ Specifications?*, ICSOFT 2026, DOI 10.5220/0015070400004088
+- Spencer et al., *TLA-Prover*, ICSOFT 2026, DOI 10.5220/0015234600004088
+- Bisharat, Spencer et al., *TLA+-Bench*, arXiv:2607.23425
