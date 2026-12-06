@@ -153,13 +153,7 @@ def build_news_page():
 def build_about():
     text = (CONTENT / "about.txt").read_text(encoding="utf-8")
     paras = [p.strip() for p in text.split("\n\n") if p.strip() and not p.strip().startswith("#")]
-    out = []
-    for i, p in enumerate(paras):
-        if p.startswith("<ul"):
-            out.append(p)
-        else:
-            out.append(f'<p class="lead">{p}</p>' if i == 0 else f"<p>{p}</p>")
-    return "\n".join(out)
+    return "\n".join(f'<p class="lead">{p}</p>' if i == 0 else f"<p>{p}</p>" for i, p in enumerate(paras))
 
 def build_selected():
     rows = []
@@ -321,8 +315,6 @@ h2 .pill{{font-family:"IBM Plex Mono",monospace;font-size:10px;text-transform:no
 h3{{font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:20px 0 4px}}
 p{{margin:12px 0}}
 .lead{{font-size:17px;line-height:1.65;letter-spacing:-0.01em}}
-.about-list{{margin:0 0 0 20px;padding:0;line-height:1.65}}
-.about-list li{{margin:4px 0}}
 .proj{{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;line-height:1.8;display:flex;gap:10px;align-items:baseline;padding:2px 0;white-space:nowrap;overflow:hidden}}
 .proj a.nm{{flex:0 0 auto;font-weight:600;color:var(--ink);border:0}}
 .proj a.nm:hover{{color:var(--accent);text-decoration:none}}
@@ -428,7 +420,7 @@ a.pill{{font-size:12px}}
 </div>
 {about}
 <div class="socials">
-<a href="https://siebelschool.illinois.edu/academics/graduate/professional-mcs" target="_blank" rel="noopener"><span class="ic"><img src="/assets/logos/uiuc.svg" width="14" height="18" alt="" loading="lazy"></span>UIUC · Master of Computer Science</a>
+<a href="https://siebelschool.illinois.edu/academics/graduate/professional-mcs" target="_blank" rel="noopener"><span class="ic"><img src="/assets/logos/uiuc.svg" width="14" height="18" alt="" loading="lazy"></span>UIUC</a>
 <a href="https://luc.edu" target="_blank" rel="noopener"><span class="ic"><img src="/assets/logos/loyola-72.webp" width="18" height="18" alt="" loading="lazy"></span>Loyola Chicago</a>
 <a href="https://ai4fm.cs.luc.edu/" target="_blank" rel="noopener"><span class="ic"><img src="/assets/logos/ai4fm-mono-64.webp" width="16" height="16" alt="" loading="lazy"></span>AI4FM</a>
 <a href="https://hornesci.com" target="_blank" rel="noopener"><span class="ic"><img src="/assets/logos/hornesci.svg" width="18" height="18" alt="" loading="lazy"></span>HorneSci</a>

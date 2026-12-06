@@ -1,10 +1,3 @@
-# About section: a lead paragraph, then a list. Links and <b>/<i> allowed.
-# A block starting with <ul> is emitted as-is; other blocks become <p>.
+# About section: one paragraph of HTML. Links and <b>/<i> allowed.
 
-<ul class="about-list">
-<li><b>MCS</b> at <a href="https://siebelschool.illinois.edu/academics/graduate/professional-mcs" target="_blank" rel="noopener">University of Illinois Urbana-Champaign</a>, starting Spring 2027.</li>
-<li><b>Founding Engineer</b> at <a href="https://hornesci.com" target="_blank" rel="noopener">HorneSci</a>.</li>
-<li><b>Formal Methods Researcher</b> at <a href="https://luc.edu" target="_blank" rel="noopener">Loyola University Chicago</a> and the <a href="https://ai4fm.cs.luc.edu/" target="_blank" rel="noopener">AI4FM / FMitF group</a>, working on LLM-generated <code>TLA+</code>.</li>
-<li>Any app I make that earns money is under <a href="https://fromamerica-llc.com" target="_blank" rel="noopener">FROM AMERICA LLC</a>.</li>
-<li><a href="https://en.wikipedia.org/wiki/Erd%C5%91s_number" target="_blank" rel="noopener">Erdős number</a>: 5.</li>
-</ul>
+Formal methods researcher at <a href="https://luc.edu" target="_blank" rel="noopener"><b>Loyola University Chicago</b></a>, working with the <a href="https://ai4fm.cs.luc.edu/" target="_blank" rel="noopener">AI4FM / FMitF group</a> on systematic evaluation of LLM-generated <code>TLA+</code>. Founding Engineer at <a href="https://hornesci.com" target="_blank" rel="noopener"><b>HorneSci</b></a>. Incoming <b>Master of Computer Science</b> student at the <a href="https://siebelschool.illinois.edu/academics/graduate/professional-mcs" target="_blank" rel="noopener"><b>University of Illinois Urbana-Champaign</b></a>, starting <b>Spring 2027</b>. Any app I make that earns money is published under <a href="https://fromamerica-llc.com" target="_blank" rel="noopener">FROM AMERICA LLC</a>. <a href="https://en.wikipedia.org/wiki/Erd%C5%91s_number" target="_blank" rel="noopener">Erdős number</a>: 5.
