@@ -1,0 +1,89 @@
+[
+  {
+    "id": "2610.29767",
+    "date": "2026-10-21",
+    "published": "2026-10-21T14:02:02Z",
+    "title": "ALIAS: Evaluating Performance and Memorization in LLM-Written TLA+ Specifications",
+    "authors": [
+      "Arslan Bisharat",
+      "Mujtaba Nazari",
+      "Khushboo Bhadauria",
+      "Brian Ortiz",
+      "Eric Spencer",
+      "Beatriz Santos",
+      "TaiNing Wang",
+      "George K. Thiruvathukal",
+      "Konstantin Laufer",
+      "Mohammed Abuhamad"
+    ],
+    "url": "https://arxiv.org/abs/2610.29767"
+  },
+  {
+    "id": "2610.19489",
+    "date": "2026-10-14",
+    "published": "2026-10-14T03:11:30Z",
+    "title": "How the Dirty Set Moves: Characterizing Schedule Reuse in Incremental Sparse Matrix Multiplication",
+    "authors": [
+      "Hunter Horne",
+      "Eric Spencer",
+      "Alex Henningfield",
+      "Arslan Bisharat"
+    ],
+    "url": "https://arxiv.org/abs/2610.19489"
+  },
+  {
+    "id": "2607.23425",
+    "date": "2026-07-26",
+    "published": "2026-07-26T02:49:56Z",
+    "title": "TLA+-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA Specification Generation",
+    "authors": [
+      "Arslan Bisharat",
+      "Eric Spencer",
+      "Brian Ortiz",
+      "Khushboo Bhadauria",
+      "Mujtaba Nazari",
+      "Beatriz Santos",
+      "Anisa Ramos",
+      "TaiNing Wang",
+      "George K. Thiruvathukal",
+      "Konstantin Läufer",
+      "Mohammed Abuhamad"
+    ],
+    "url": "https://arxiv.org/abs/2607.23425"
+  },
+  {
+    "id": "2606.06133",
+    "date": "2026-06-04",
+    "published": "2026-06-04T13:17:06Z",
+    "title": "TLA-Prover: Verifiable TLA+ Specification Synthesis via Preference-Optimized Low-Rank Adaptation",
+    "authors": [
+      "Eric Spencer",
+      "Arslan Bisharat",
+      "Brian Ortiz",
+      "Khushboo Bhadauria",
+      "Mujtaba Nazari",
+      "TaiNing Wang",
+      "George K. Thiruvathukal",
+      "Konstantin Laufer",
+      "Mohammed Abuhamad"
+    ],
+    "url": "https://arxiv.org/abs/2606.06133"
+  },
+  {
+    "id": "2606.05792",
+    "date": "2026-06-04",
+    "published": "2026-06-04T07:22:01Z",
+    "title": "Can LLMs Write Correct TLA+ Specifications? Evaluating Natural-Language-to-TLA+ Generation",
+    "authors": [
+      "Arslan Bisharat",
+      "Brian Ortiz",
+      "Eric Spencer",
+      "Khushboo Bhadauria",
+      "TaiNing Wang",
+      "George K. Thiruvathukal",
+      "Konstantin Laufer",
+      "Mohammed Abuhamad"
+    ],
+    "url": "https://arxiv.org/abs/2606.05792"
+  }
+]

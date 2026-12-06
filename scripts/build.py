@@ -7,6 +7,7 @@ Run by GitHub Actions on every push; do not edit index.html directly.
 from pathlib import Path
 import html as htmllib
 import json
+import re
 
 from build_blog import load_posts
 from apply_portfolio_theme import FONT_STYLESHEET
@@ -44,12 +45,35 @@ def project_link_map():
 
 # ── section builders ──────────────────────────────────────────────────────────
 
+def arxiv_entries(listed_urls):
+    """arXiv papers from content/arxiv.json (scripts/arxiv_feed.py), minus any already in news.txt."""
+    path = CONTENT / "arxiv.json"
+    if not path.exists():
+        return []
+    listed = {re.sub(r"v\d+$", "", u.rstrip("/").rsplit("/", 1)[-1]) for u in listed_urls if "arxiv.org" in u}
+    out = []
+    for paper in json.loads(path.read_text(encoding="utf-8")):
+        if paper["id"] in listed:
+            continue
+        out.append({
+            "date": paper["date"],
+            "html": f"<b>{htmllib.escape(paper['title'])}</b>",
+            "url": paper["url"],
+            "label": "[paper]",
+        })
+    return out
+
+
 def build_news():
+    news = [parse(line, 4) for line in lines("news.txt")]
+    entries = [{"date": d, "html": t, "url": u, "label": l} for d, t, u, l in news]
+    entries += arxiv_entries([u for _, _, u, _ in news])
+    entries.sort(key=lambda entry: entry["date"], reverse=True)
     rows = []
-    for line in lines("news.txt"):
-        date, text, url, label = parse(line, 4)
+    for entry in entries:
+        url, label = entry["url"], entry["label"] or "[link]"
         pill = f' <a href="{htmllib.escape(url, quote=True)}" target="_blank" rel="noopener" class="pill">{label}</a>' if url else ""
-        rows.append(f'<div class="news"><span class="d">{date}</span><span class="t">{text}{pill}</span></div>')
+        rows.append(f'<div class="news"><span class="d">{entry["date"]}</span><span class="t">{entry["html"]}{pill}</span></div>')
     rows.append('<p class="small"><a href="/news/">see all news</a></p>')
     return "\n".join(rows)
 
@@ -57,12 +81,13 @@ def build_news():
 def news_history():
     history = json.loads((CONTENT / "news-history.json").read_text(encoding="utf-8"))
     entries = []
-    for line in lines("news.txt"):
-        date, text, url, label = parse(line, 4)
+    news = [parse(line, 4) for line in lines("news.txt")]
+    for date, text, url, label in news:
         entry = {"date": date, "html": text, "url": url}
         entry.update(history["updates"].get(url, {}))
         entries.append(entry)
     entries.extend(history["entries"])
+    entries.extend({"date": e["date"], "html": e["html"], "url": e["url"]} for e in arxiv_entries([u for _, _, u, _ in news]))
     return sorted(entries, key=lambda entry: entry["date"])
 
 
