@@ -64,13 +64,16 @@ def arxiv_entries(listed_urls):
     return out
 
 
+HOME_NEWS_LIMIT = 5
+
+
 def build_news():
     news = [parse(line, 4) for line in lines("news.txt")]
     entries = [{"date": d, "html": t, "url": u, "label": l} for d, t, u, l in news]
     entries += arxiv_entries([u for _, _, u, _ in news])
     entries.sort(key=lambda entry: entry["date"], reverse=True)
     rows = []
-    for entry in entries:
+    for entry in entries[:HOME_NEWS_LIMIT]:
         url, label = entry["url"], entry["label"] or "[link]"
         pill = f' <a href="{htmllib.escape(url, quote=True)}" target="_blank" rel="noopener" class="pill">{label}</a>' if url else ""
         rows.append(f'<div class="news"><span class="d">{entry["date"]}</span><span class="t">{entry["html"]}{pill}</span></div>')
