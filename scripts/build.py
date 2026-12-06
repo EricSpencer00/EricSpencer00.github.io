@@ -150,7 +150,13 @@ def build_news_page():
 def build_about():
     text = (CONTENT / "about.txt").read_text(encoding="utf-8")
     paras = [p.strip() for p in text.split("\n\n") if p.strip() and not p.strip().startswith("#")]
-    return "\n".join(f'<p class="lead">{p}</p>' if i == 0 else f"<p>{p}</p>" for i, p in enumerate(paras))
+    out = []
+    for i, p in enumerate(paras):
+        if p.startswith("<ul"):
+            out.append(p)
+        else:
+            out.append(f'<p class="lead">{p}</p>' if i == 0 else f"<p>{p}</p>")
+    return "\n".join(out)
 
 def build_selected():
     rows = []
@@ -312,6 +318,8 @@ h2 .pill{{font-family:"IBM Plex Mono",monospace;font-size:10px;text-transform:no
 h3{{font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:20px 0 4px}}
 p{{margin:12px 0}}
 .lead{{font-size:17px;line-height:1.65;letter-spacing:-0.01em}}
+.about-list{{margin:0 0 0 20px;padding:0;line-height:1.65}}
+.about-list li{{margin:4px 0}}
 .proj{{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;line-height:1.8;display:flex;gap:10px;align-items:baseline;padding:2px 0;white-space:nowrap;overflow:hidden}}
 .proj a.nm{{flex:0 0 auto;font-weight:600;color:var(--ink);border:0}}
 .proj a.nm:hover{{color:var(--accent);text-decoration:none}}
