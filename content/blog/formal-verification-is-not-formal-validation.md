@@ -8,7 +8,7 @@ published: true
 
 TLDR: Formally verified software does not mean that your software is bug-free. Formal validation ensures that your intent matches your specification. All that a formally verified specification passing assures is that your specification was correct, not that it was formally validated.
 
-Alpoge drops 17.5 million lines of Lean4 last week, he claims to have solved the riemann hypothesis. The proof is larger than anyone has the willpower to verify by hand, but the Lean4 compiles without a ‘sorry’ meaning everything’s good?
+Alpoge drops 17 million lines of Lean4 last week, he claims to have solved the riemann hypothesis. The proof is larger than anyone has the willpower to verify by hand, but the Lean4 compiles without a ‘sorry’ meaning everything’s good?
 
 ![A page torn in two: handwritten intent on the left, the typed specification on the right with the check mark, and a hatched gap no tool checks](/assets/articles/formal-verification/validation-gap.svg)
 
@@ -27,7 +27,7 @@ If you somehow messed up the implementation of the above, you may have the possi
 
 My point is, if you trust the test passing, you fool yourself had you not also checked the test itself matched the intent. When your Claude agent builds your website and creates 1,535 tests that all pass CI/CD but doesn’t test if the landing page renders, you may have had bad tests written for you.
 
-The same goes for Alpoge’s Lean proof, if you cannot validate that the intent matches the specification (and therefore the specification into the implementation), then you cannot say that RH is solved. It’s why Nielsen critiqued Alpoge’s semantics of the proof. Lean’s geometric predicates accepted all arguments instead of a subset through a faulty implementation of intention (Mathlib’s maintainers say Alpoge’s implementation was actually correct).
+The same goes for Alpoge’s Lean proof, if you cannot validate that the intent matches the specification (and therefore the specification into the implementation), then you cannot say that RH is solved. It’s why Nielsen critiqued Alpoge’s semantics of the proof. Nielsen argues that Lean’s geometric predicates accepted all arguments instead of a subset, a faulty implementation of intention (the Lean FRO and Mathlib Initiative certified the statement and proof as correct).
 
 All this to say: formal verification needs validating. Your intention must be properly modeled into a specification, that specification must match your intention 1 to 1. Then that specification must be run through a proof checker, which must also be bug free. Finally, your specification can be implemented, just watch out for any issues between the syntax and the bare metal of your machine. Whether formally verified kernels close that last gap is a separate question.
 
@@ -39,7 +39,7 @@ My lab measured how effective models were at generating TLA+ specifications that
 
 The results were poor. Imagine the models of today failed to produce syntactically correct Python more than 80% of the time. While SANY cleared 80% in some cases, TLC never broke 50%. TLC passing is probably the only reason you even use TLA+. The models were tested in late 2025, but still are not 100% even until late 2026.
 
-Earlier this year I was inspired by the DeepSeek-Prover by their research team. This fine tuned model would take your natural language and implement it into Lean4 code. The gap existed for TLA+. So, using a ton of resources from my school’s GPU clusters, I fine tuned my own model: chattla-20b, which was OpenAI’s gpt-oss-20b fine tuned on my lab’s public dataset. I got “better” results than untuned models, but my eval was still a subset of all the possible problems TLA+ could ever model. True deterministic TLA+ generation through an LLM was, in my intuition, impossible.
+Earlier this year I was inspired by the DeepSeek-Prover by their research team. This fine tuned model would take a formal Lean4 statement and write a proof of it. The gap existed for TLA+. So, using a ton of resources from my school’s GPU clusters, I fine tuned my own model: chattla-20b, which was OpenAI’s gpt-oss-20b fine tuned on my lab’s public dataset. I got “better” results than untuned models, but my eval was still a subset of all the possible problems TLA+ could ever model. True deterministic TLA+ generation through an LLM was, in my intuition, impossible.
 
 At the time, all I cared about was the syntax and model checkers to pass. In my mind, high percentage of SANY and TLC passing was a good thing, and it was. But overfitting to just this goal can provide some very obvious disadvantages which lets me tie this back to my point.
 
