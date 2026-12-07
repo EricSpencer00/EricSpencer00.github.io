@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import sys
 
-from build_project_routes import is_live_project_source
+from build_project_routes import LIVE_PROJECTS, is_live_project_source
 from build_blog import load_posts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,6 +84,10 @@ def pages():
         # Their public route mirrors are updated separately and retain their
         # product-specific navigation.
         if is_live_project_source(path):
+            continue
+        # The top-level route mirrors of those builds must stay byte-for-byte
+        # equal to their sources, so they keep their own navigation too.
+        if relative.parts and relative.parts[0] in LIVE_PROJECTS:
             continue
         # The catalog and public-build hub own labelled navigation with their
         # active state. News deliberately offers a single back link to its
