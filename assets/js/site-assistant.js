@@ -5,6 +5,25 @@ const PAGE_LIMIT = 8;
 const CONTEXT_LIMIT = 7200;
 let engine;
 let loading;
+// The retrieval index is several hundred KB, so it is fetched the first time a
+// visitor opens the assistant instead of on every page view.
+const KNOWLEDGE_URL = "/assets/data/site-knowledge.js";
+let knowledge;
+
+function loadKnowledge() {
+  if (window.ERIC_SITE_KNOWLEDGE?.passages) return Promise.resolve(window.ERIC_SITE_KNOWLEDGE);
+  knowledge ||= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = KNOWLEDGE_URL;
+    script.async = true;
+    script.onload = () => window.ERIC_SITE_KNOWLEDGE?.passages
+      ? resolve(window.ERIC_SITE_KNOWLEDGE)
+      : reject(new Error("The site index is empty."));
+    script.onerror = () => { knowledge = null; script.remove(); reject(new Error("The site index did not load.")); };
+    document.head.append(script);
+  });
+  return knowledge;
+}
 
 function words(value) {
   return (value.toLowerCase().match(/[a-z0-9+.#-]{2,}/g) || [])
@@ -153,10 +172,18 @@ function createAssistant() {
   }
 
   async function ask(question) {
-    const passages = relevant(question);
     say(question, "user");
     input.value = "";
     input.disabled = submit.disabled = true;
+    try {
+      await loadKnowledge();
+    } catch (error) {
+      say("The site sources did not load. Please try again.");
+      input.disabled = submit.disabled = false;
+      input.focus();
+      return;
+    }
+    const passages = relevant(question);
     try {
       const local = await startModel();
       if (!passages.length) {
@@ -184,7 +211,10 @@ function createAssistant() {
   launcher.addEventListener("click", () => {
     panel.hidden = !panel.hidden;
     launcher.setAttribute("aria-expanded", String(!panel.hidden));
-    if (!panel.hidden) input.focus();
+    if (!panel.hidden) {
+      input.focus();
+      loadKnowledge().catch(() => {});
+    }
   });
   close.addEventListener("click", () => {
     panel.hidden = true;
@@ -198,4 +228,4 @@ function createAssistant() {
   });
 }
 
-if (window.ERIC_SITE_KNOWLEDGE?.passages?.length) createAssistant();
+createAssistant();

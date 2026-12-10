@@ -4,13 +4,21 @@
 from __future__ import annotations
 
 import html
+import json
 import re
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "content" / "blog"
 OUTPUT = ROOT / "blog"
+SITE = "https://ericspencer.us"
+PERSON_ID = f"{SITE}/#eric"
+# The template itself is never a page: it stays noindex, and each post built
+# from it is switched to indexable here.
+TEMPLATE_ROBOTS = '<meta name="robots" content="noindex, nofollow">'
+POST_ROBOTS = '<meta name="robots" content="index, follow">'
 
 
 @dataclass(frozen=True)
@@ -179,8 +187,71 @@ def markdown_to_html(markdown: str) -> str:
     return "\n".join(output)
 
 
+def modified_date(post: Post) -> str:
+    """Date of the last commit to the post's source, never before its publish date."""
+    for path in sorted(SOURCE.glob("*.md")):
+        if parse_front_matter_slug(path) != post.slug:
+            continue
+        try:
+            stamp = subprocess.run(
+                ["git", "log", "-1", "--format=%cs", "--", str(path)],
+                cwd=ROOT, capture_output=True, text=True, check=True,
+            ).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            stamp = ""
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", stamp) and stamp > post.date:
+            return stamp
+        break
+    return post.date
+
+
+def parse_front_matter_slug(path: Path) -> str | None:
+    if not path.exists():
+        return None
+    match = re.search(r"^slug:\s*(\S+)\s*$", path.read_text(encoding="utf-8"), re.MULTILINE)
+    return match.group(1).strip("\"'") if match else path.stem
+
+
+def article_head(post: Post) -> str:
+    """Article tags and BlogPosting structured data for one post."""
+    url = f"{SITE}/blog/{post.slug}/"
+    modified = modified_date(post)
+    image = f"{SITE}/assets/og/blog-{post.slug}.jpg"
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "@id": f"{url}#post",
+        "headline": post.title,
+        "description": post.description,
+        "url": url,
+        "mainEntityOfPage": url,
+        "datePublished": post.date,
+        "dateModified": modified,
+        "author": {"@type": "Person", "@id": PERSON_ID, "name": "Eric Spencer", "url": f"{SITE}/"},
+        "publisher": {"@type": "Person", "@id": PERSON_ID, "name": "Eric Spencer"},
+        "inLanguage": "en-US",
+        "isPartOf": {"@type": "Blog", "name": "Eric Spencer's blog", "url": f"{SITE}/blog/"},
+    }
+    if (ROOT / "assets" / "og" / f"blog-{post.slug}.jpg").exists():
+        data["image"] = image
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return (
+        f'<meta property="article:published_time" content="{post.date}">\n'
+        f'<meta property="article:modified_time" content="{modified}">\n'
+        f'<meta property="article:author" content="{SITE}/">\n'
+        f'<script type="application/ld+json">\n{payload}\n</script>\n'
+    )
+
+
 def render_post(post: Post) -> str:
     template = (OUTPUT / "_template.html").read_text(encoding="utf-8")
+    if TEMPLATE_ROBOTS not in template:
+        raise ValueError("blog/_template.html: expected the noindex robots tag")
+    template = template.replace(TEMPLATE_ROBOTS, POST_ROBOTS, 1)
+    og_url = '<meta property="og:url" content="https://ericspencer.us/blog/YOUR-SLUG/">\n'
+    if og_url not in template:
+        raise ValueError("blog/_template.html: missing og:url line")
+    template = template.replace(og_url, og_url + article_head(post), 1)
     replacements = {
         "POST TITLE": html.escape(post.title),
         "POST DESCRIPTION": html.escape(post.description, quote=True),

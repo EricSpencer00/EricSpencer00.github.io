@@ -14,6 +14,8 @@ Alpoge drops 17 million lines of Lean4 last week, he claims to have solved the r
 
 In my experience, I could write bookends of correct-looking spec, a ton of horse in the middle, and hide behind a reviewer’s effort to pass on a “LGTM.” Arguing about the visible, small things to fuss over is easier than trying to understand the hidden, larger picture and critique the direction of something. So, how do you validate such a large specification?
 
+# A passing check is not the same as a correct one
+
 Originally, formal verification had the aura of being intimately close to a system. You would need to learn how to not only create or monitor your system, but also write the proof for it as well. This task was tedious but was recommended for nearly any software that touched money, lives, or the real world. Its different than a test, which only tests one result or outcome. Proofs capture more than assertions, whereas assertions could introduce false positives and true negatives from the other side, proofs ensure there’s no overlap between true and false. Think about this small test case:
 
 ```text
@@ -31,6 +33,8 @@ The same goes for Alpoge’s Lean proof, if you cannot validate that the intent 
 
 All this to say: formal verification needs validating. Your intention must be properly modeled into a specification, that specification must match your intention 1 to 1. Then that specification must be run through a proof checker, which must also be bug free. Finally, your specification can be implemented, just watch out for any issues between the syntax and the bare metal of your machine. Whether formally verified kernels close that last gap is a separate question.
 
+# Measuring LLMs on TLA+
+
 I work a lot with measuring LLM’s effectiveness on TLA+, the temporal logic of actions specification programming language. Temporal means liveness and safety are crucial: an action that is not intended to happen can never happen given this specification. Think of a microwave that never emits radiation while its door is open.
 
 {{embed:microwave}}
@@ -42,6 +46,8 @@ The results were poor. Imagine the models of today failed to produce syntactical
 Earlier this year I was inspired by the DeepSeek-Prover by their research team. This fine tuned model would take a formal Lean4 statement and write a proof of it. The gap existed for TLA+. So, using a ton of resources from my school’s GPU clusters, I fine tuned my own model: chattla-20b, which was OpenAI’s gpt-oss-20b fine tuned on my lab’s public dataset. I got “better” results than untuned models, but my eval was still a subset of all the possible problems TLA+ could ever model. True deterministic TLA+ generation through an LLM was, in my intuition, impossible.
 
 At the time, all I cared about was the syntax and model checkers to pass. In my mind, high percentage of SANY and TLC passing was a good thing, and it was. But overfitting to just this goal can provide some very obvious disadvantages which lets me tie this back to my point.
+
+# Two specs that both pass
 
 Consider this natural language specification:
 
@@ -96,6 +102,8 @@ INVARIANT PassengerConservation
 I apologize if this is your first time seeing TLA+, but briefly follow that these actions of logic are simply exploring the state space of the possible elevator positions and numbers of people. I would like to point out that both implementations do not fail TLC.
 
 The last line is especially important, we want to ensure that this building’s population count accounts for people in the elevator. In specification 1, we properly model that the lobby and elevator should contain 3. However, in specification 2, the check is vacuous. A syntax check passes both, but the intentions differ on which is actually correct, i.e. validated.
+
+# What a higher pass rate cost
 
 Saying that my intended goal was achieved was correct. I did get higher amounts of TLC passing, but at the cost of throwing away accuracy and validation of the specifications. If you’re interested in how this was almost fixed, I brought it back to simple principles. I caught not only if the TLC passed, but if you purposely got it to fail, did it fail correctly? Putting ‘3’ into your isEven function should return False, So, you know you have grandly messed up had your function returned True.
 

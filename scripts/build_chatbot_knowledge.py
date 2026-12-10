@@ -23,12 +23,15 @@ from build_blog import load_posts
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "data" / "site-knowledge.js"
-KNOWLEDGE_TAG = '<script defer src="/assets/data/site-knowledge.js" data-site-knowledge></script>'
+# The index is not loaded by the page: site-assistant.js fetches it the first
+# time a visitor opens the assistant, so page views do not pay for it.
 BOOTSTRAP = (
     '<!-- site-assistant -->\n'
-    f'{KNOWLEDGE_TAG}\n'
     '<script type="module" src="/assets/js/site-assistant.js" '
     'data-site-assistant></script>\n'
+)
+KNOWLEDGE_SCRIPT = re.compile(
+    r'[ \t]*<script\b[^>]*\bdata-site-knowledge\b[^>]*>\s*</script>\n?', re.I
 )
 SKIP_PARTS = {".git", ".claude", "ai4fm", "backup-site", "tests", "assets"}
 SKIP_TAGS = {"script", "style", "noscript", "svg", "template"}
@@ -132,13 +135,8 @@ def inject_bootstrap() -> int:
     if "</body>" not in source.lower():
         return 0
     if 'data-site-assistant' in source:
-        # Upgrade the earlier blocking script in place. Deferred classic scripts
-        # and modules execute in document order, so the data is ready when the
-        # assistant module starts without blocking the page's first paint.
-        updated = re.sub(
-            r'<script\b[^>]*\bdata-site-knowledge\b[^>]*>\s*</script>',
-            KNOWLEDGE_TAG, source, count=1, flags=re.I,
-        )
+        # Drop the eager index tag that earlier builds put on the page.
+        updated = KNOWLEDGE_SCRIPT.sub("", source)
     else:
         updated = re.sub(r"</body>", BOOTSTRAP + "</body>", source, count=1, flags=re.I)
     if updated == source:

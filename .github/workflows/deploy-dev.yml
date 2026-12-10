@@ -21,6 +21,10 @@ jobs:
           python-version: "3.12"
       - name: Build index.html from content/*.txt
         run: python3 scripts/build.py
+      - name: Write the repo and model lists into the homepage
+        run: node scripts/prerender_open_source.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Build project route mirrors
         run: python3 scripts/build_project_routes.py
       - name: Build blog HTML from Markdown
@@ -90,8 +94,8 @@ jobs:
           # fetching the HTML and can leave URL-only results in an index.
           printf 'User-agent: *\nAllow: /\n' > robots.txt
           rm -f sitemap.xml
-      - name: Keep the copy review desk local
-        run: rm -rf editor
+      - name: Keep the copy review desk and the blog template local
+        run: rm -rf editor blog/_template.html
       - uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.DEV_DEPLOY_SSH_KEY }}

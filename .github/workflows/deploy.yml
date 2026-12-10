@@ -38,9 +38,12 @@ jobs:
         run: rm -rf ai4fm
       - name: Build static pages
         if: github.repository != 'EricSpencer00/dev.EricSpencer00.github.io'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/build_project_routes.py
           python3 scripts/build.py
+          node scripts/prerender_open_source.mjs
           python3 scripts/build_blog.py
           python3 scripts/build_research.py
           python3 scripts/build_resume_pages.py
@@ -130,8 +133,9 @@ jobs:
       # second copy of the homepage at /backup-site/ — which competed with the
       # real site in search. Keep it in the repo, keep it off the web. tests/
       # is the same deal: harnesses that drive a page in an iframe, not pages.
+      # blog/_template.html is the source build_blog.py fills in, not a page.
       - name: Strip non-published directories from the artifact
-        run: rm -rf backup-site tests editor
+        run: rm -rf backup-site tests editor blog/_template.html
 
       # This embeds an experimental preview, not the production generator.
       - name: Keep the palindrome development preview off production

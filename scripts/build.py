@@ -249,7 +249,7 @@ def build_page(news, about, selected, blog, experience):
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eric Spencer — Formal Methods &amp; LLM Researcher, Chicago</title>
-<meta name="description" content="Formal methods and LLM researcher at Loyola University Chicago (AI4FM), founder of FROM AMERICA LLC. ChatTLA+ models, TLA+ spec generation, the Resilient compiler.">
+<meta name="description" content="Founding engineer at HorneSci, formal methods researcher at Loyola (AI4FM), and incoming UIUC MCS student. ChatTLA+ models and TLA+ spec generation.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/">
@@ -259,7 +259,7 @@ def build_page(news, about, selected, blog, experience):
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Eric Spencer — Formal Methods &amp; LLM Researcher, Chicago">
-<meta property="og:description" content="Formal methods and LLM researcher at Loyola University Chicago (AI4FM), founder of FROM AMERICA LLC.">
+<meta property="og:description" content="Founding engineer at HorneSci and formal methods researcher at Loyola University Chicago (AI4FM).">
 <meta property="og:url" content="https://ericspencer.us/">
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:image" content="https://ericspencer.us/assets/og/home.jpg">
@@ -270,14 +270,14 @@ def build_page(news, about, selected, blog, experience):
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Eric Spencer — Formal Methods &amp; LLM Researcher, Chicago">
-<meta name="twitter:description" content="Formal methods and LLM researcher at Loyola University Chicago (AI4FM), founder of FROM AMERICA LLC.">
+<meta name="twitter:description" content="Founding engineer at HorneSci and formal methods researcher at Loyola University Chicago (AI4FM).">
 <meta name="twitter:image" content="https://ericspencer.us/assets/og/home.jpg">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@graph":[
 {{"@type":"WebSite","@id":"https://ericspencer.us/#site","url":"https://ericspencer.us/","name":"Eric Spencer","inLanguage":"en-US","publisher":{{"@id":"https://ericspencer.us/#eric"}}}},
 {{"@type":"ProfilePage","@id":"https://ericspencer.us/#page","url":"https://ericspencer.us/","name":"Eric Spencer — Formal Methods & LLM Researcher, Chicago","isPartOf":{{"@id":"https://ericspencer.us/#site"}},"primaryImageOfPage":{{"@id":"https://ericspencer.us/#pfp"}},"mainEntity":{{"@id":"https://ericspencer.us/#eric"}}}},
 {{"@type":"ImageObject","@id":"https://ericspencer.us/#pfp","url":"https://ericspencer.us/assets/img/eric-spencer.jpg","contentUrl":"https://ericspencer.us/assets/img/eric-spencer.jpg","width":460,"height":460,"caption":"Eric Spencer"}},
-{{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","alternateName":"EricSpencer00","url":"https://ericspencer.us/","image":{{"@id":"https://ericspencer.us/#pfp"}},"sameAs":["https://github.com/EricSpencer00","https://huggingface.co/EricSpencer00","https://www.linkedin.com/in/ericspencer00/","https://dblp.org/pid/439/8284.html"],"owns":[{{"@id":"https://sideswing.tech/#app"}},{{"@id":"https://picai.us/#app"}},{{"@id":"https://vocal.best/#app"}},{{"@id":"https://stemacle.com/#app"}},{{"@id":"https://stockgenie.app/#app"}},{{"@id":"https://ipaidforthisshirt.com/#site"}},{{"@id":"https://famousmoji.com/#site"}}],"jobTitle":"Founder | AI researcher","knowsAbout":["Formal methods","TLA+","Large language models","Model checking","Systems programming","Compilers"],"affiliation":{{"@type":"CollegeOrUniversity","name":"Loyola University Chicago","url":"https://luc.edu"}},"worksFor":[{{"@type":"Organization","name":"HorneSci","url":"https://hornesci.com"}},{{"@type":"Organization","name":"FROM AMERICA LLC","url":"https://fromamerica-llc.com"}}],"address":{{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"}}}},
+{{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","alternateName":"EricSpencer00","url":"https://ericspencer.us/","image":{{"@id":"https://ericspencer.us/#pfp"}},"sameAs":["https://github.com/EricSpencer00","https://huggingface.co/EricSpencer00","https://www.linkedin.com/in/ericspencer00/","https://dblp.org/pid/439/8284.html","https://scholar.google.com/citations?user=-7jEJJYAAAAJ"],"owns":[{{"@id":"https://sideswing.tech/#app"}},{{"@id":"https://picai.us/#app"}},{{"@id":"https://vocal.best/#app"}},{{"@id":"https://stemacle.com/#app"}},{{"@id":"https://stockgenie.app/#app"}},{{"@id":"https://ipaidforthisshirt.com/#site"}},{{"@id":"https://famousmoji.com/#site"}}],"jobTitle":"Founder | AI researcher","knowsAbout":["Formal methods","TLA+","Large language models","Model checking","Systems programming","Compilers"],"affiliation":{{"@type":"CollegeOrUniversity","name":"Loyola University Chicago","url":"https://luc.edu"}},"worksFor":[{{"@type":"Organization","name":"HorneSci","url":"https://hornesci.com"}},{{"@type":"Organization","name":"FROM AMERICA LLC","url":"https://fromamerica-llc.com"}}],"address":{{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"}}}},
 {{"@type":"MobileApplication","@id":"https://sideswing.tech/#app","name":"SideSwing","url":"https://sideswing.tech/","applicationCategory":"GameApplication","operatingSystem":"iOS","author":{{"@id":"https://ericspencer.us/#eric"}}}},
 {{"@type":"WebApplication","@id":"https://picai.us/#app","name":"Picaius","url":"https://picai.us/","applicationCategory":"MultimediaApplication","operatingSystem":"Web, iOS","author":{{"@id":"https://ericspencer.us/#eric"}}}},
 {{"@type":"MobileApplication","@id":"https://vocal.best/#app","name":"VoCal","url":"https://vocal.best/","applicationCategory":"HealthApplication","operatingSystem":"iOS","author":{{"@id":"https://ericspencer.us/#eric"}}}},
@@ -449,9 +449,11 @@ a.pill{{font-size:12px}}
 <p class="loading" id="hf-loading">Loading Hugging Face models&hellip;</p>
 </div>
 
-<!-- The two lists above are built from the GitHub and Hugging Face APIs at view
-     time. Crawlers that do not run scripts would otherwise see nothing here, so
-     the headline artifacts are also stated in plain HTML. -->
+<!-- The two lists above are written in at build time by
+     scripts/prerender_open_source.mjs and refreshed from the GitHub and Hugging
+     Face APIs at view time. If the build could not reach an API, crawlers that
+     do not run scripts would see nothing there, so the headline artifacts are
+     also stated in plain HTML. -->
 <noscript>
 <h2>Open Source</h2>
 <div class="proj"><a class="nm" href="https://huggingface.co/EricSpencer00/chattla-20b" target="_blank" rel="noopener">chattla-20b</a><span class="dt"></span><span class="ds">gpt-oss-20b fine-tuned to write verifiable TLA+ specifications.</span></div>
