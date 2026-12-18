@@ -10,7 +10,6 @@ published: true
 @ Today 10:34 AM
 < my opinions on ai in writing
 < this should really be called what I think about usage of ai in things you want other people to view and interact with
-? but formatted in bold?
 < I'm sure youre familiar with when a message just doesnt "get to the point" but looks technically correct. its got clear guidelines and its lengthy. 5 requirements, but formatted in bold? if someone were writing this, theyve spent a considerable amount of time formatting and checking all their facts. but they miss one big thing, the point
 < if youve been lucky enough to not be thrown a "slop grenade" then id explain it as the above. its a message that takes time to read and parse out the meaning of. and it usually misses a reason for existing. it justifies its existence with length instead of brevity. since brevity would expose that it shouldnt exist.
 < slop grenades arent just disrespectful to the person youre sending them to, but also disrespectful to their time as well
