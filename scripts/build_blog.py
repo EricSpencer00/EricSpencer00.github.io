@@ -112,12 +112,20 @@ THREAD_STYLE = """<style>
 .thread .message-text{overflow-wrap:anywhere;text-align:left}
 .thread .message-received .message-text a{color:var(--accent)}
 .thread.messages .message-received+.message-sent,.thread.messages .message-sent+.message-received{margin-top:10px}
+.thread .message-photo .message-bubble{padding:0;background:none;border-radius:18px;overflow:hidden}
+.thread .message-photo img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
 .thread .messages-title{margin:24px 0 8px;font-size:12px;color:var(--dim)}
 @media(max-width:560px){.thread .message{max-width:86%}}
 </style>"""
 
 
 def bubble_markup(kind: str, body: str) -> str:
+    if re.fullmatch(r"<img [^>]*>", body):
+        # A photo is its own bubble, edge to edge, with no tail.
+        return (
+            f'<div class="message {kind} message-photo"><div class="message-content">'
+            f'<div class="message-bubble">{body}</div></div></div>'
+        )
     return (
         f'<div class="message {kind} message-tail"><div class="message-content">'
         f'<div class="message-bubble"><div class="message-text">{body}</div></div></div></div>'
