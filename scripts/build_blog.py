@@ -28,6 +28,8 @@ class Post:
     date: str
     description: str
     body: str
+    image: str = ""
+    image_alt: str = ""
 
 
 def parse_front_matter(path: Path) -> Post | None:
@@ -57,7 +59,15 @@ def parse_front_matter(path: Path) -> Post | None:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fields["date"]):
         raise ValueError(f"{path}: date must use YYYY-MM-DD")
 
-    return Post(slug, fields["title"], fields["date"], fields["description"], match.group(2).strip())
+    return Post(
+        slug,
+        fields["title"],
+        fields["date"],
+        fields["description"],
+        match.group(2).strip(),
+        fields.get("image", ""),
+        fields.get("image_alt", ""),
+    )
 
 
 def load_posts() -> list[Post]:
@@ -333,13 +343,24 @@ def render_post(post: Post) -> str:
 def render_index(posts: list[Post]) -> str:
     path = OUTPUT / "index.html"
     index = path.read_text(encoding="utf-8")
-    rows = "\n".join(
-        f'<div class="post-row"><span class="post-d">{post.date}</span>'
-        f'<div class="post-body"><div class="post-title"><a href="/blog/{post.slug}/">'
-        f"{html.escape(post.title)}</a></div><p class=\"post-desc\">"
-        f"{html.escape(post.description)}</p></div></div>"
-        for post in posts
-    ) or '<p style="color:var(--dim);font-size:14px;font-style:italic">No posts yet.</p>'
+    row_parts = []
+    for post in posts:
+        photo = ""
+        if post.image:
+            alt = html.escape(post.image_alt or post.title, quote=True)
+            src = html.escape(post.image, quote=True)
+            photo = (
+                f'<a class="post-photo" href="/blog/{post.slug}/">'
+                f'<img src="{src}" alt="{alt}" width="1200" height="450" '
+                f'loading="lazy" decoding="async"></a>'
+            )
+        row_parts.append(
+            f'<div class="post-row"><span class="post-d">{post.date}</span>'
+            f'<div class="post-body"><div class="post-title"><a href="/blog/{post.slug}/">'
+            f'{html.escape(post.title)}</a></div><p class="post-desc">'
+            f'{html.escape(post.description)}</p>{photo}</div></div>'
+        )
+    rows = "\n".join(row_parts) or '<p style="color:var(--dim);font-size:14px;font-style:italic">No posts yet.</p>'
     start = "<!-- POSTS_START -->"
     end = "<!-- POSTS_END -->"
     if start not in index or end not in index:
