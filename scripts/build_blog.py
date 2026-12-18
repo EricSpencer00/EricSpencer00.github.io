@@ -111,6 +111,7 @@ THREAD_STYLE = """<style>
 .thread .message{max-width:78%}
 .thread .message-text{overflow-wrap:anywhere;text-align:left}
 .thread .message-received .message-text a{color:var(--accent)}
+.thread.messages .message-received+.message-sent,.thread.messages .message-sent+.message-received{margin-top:10px}
 .thread .messages-title{margin:24px 0 8px;font-size:12px;color:var(--dim)}
 @media(max-width:560px){.thread .message{max-width:86%}}
 </style>"""
