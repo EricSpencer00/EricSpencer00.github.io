@@ -110,74 +110,10 @@ THREAD_STYLE = """<style>
 .thread .messages{padding:0;background:transparent}
 .thread .message{max-width:78%}
 .thread .message-text{overflow-wrap:anywhere;text-align:left}
-.thread .message-sent .message-text{text-align:right}
 .thread .message-received .message-text a{color:var(--accent)}
 .thread .messages-title{margin:24px 0 8px;font-size:12px;color:var(--dim)}
-.thread .choices{margin-top:22px;animation:thread-in .5s ease both}
-.thread .choices .message{margin-top:8px}
-.thread .choice{font:inherit;border:0;margin:0;cursor:pointer;text-align:right;transition:transform .15s ease,filter .15s ease}
-.thread .choice:hover{filter:brightness(1.08)}
-.thread .choice:active{transform:scale(.97)}
-.thread .choice:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.thread .message-appear-from-bottom{animation:thread-in .35s ease both}
-@keyframes thread-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:560px){.thread .message{max-width:86%}}
-@media(prefers-reduced-motion:reduce){.thread *{animation:none!important;transition:none!important}}
 </style>"""
-
-THREAD_SCRIPT = """<script>
-(function () {
-  var thread = document.querySelector('.thread');
-  var choices = thread && thread.querySelector('.choices');
-  if (!choices) return;
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wait = function (ms) { return calm ? Promise.resolve() : new Promise(function (done) { setTimeout(done, ms); }); };
-  var parse = function (markup) { var box = document.createElement('div'); box.innerHTML = markup; return box; };
-  var TYPING = '<div class="message message-received message-typing"><div class="message-content"><div class="message-bubble"><div class="message-typing-indicator"><div></div><div></div><div></div></div></div></div></div>';
-  var SENT = '<div class="messages-title"><time></time></div><div class="message message-sent message-tail message-appear-from-bottom"><div class="message-content"><div class="message-bubble"><div class="message-text"></div></div></div></div>';
-  var busy = false;
-
-  var place = function (node) {
-    thread.insertBefore(node, choices);
-    choices.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
-  };
-
-  var reveal = async function (source) {
-    var nodes = Array.prototype.slice.call(source.content.children);
-    for (var i = 0; i < nodes.length; i++) {
-      var node = nodes[i];
-      if (node.classList.contains('messages-title')) { place(node); continue; }
-      var typing = parse(TYPING).firstElementChild;
-      place(typing);
-      await wait(700);
-      typing.replaceWith(node);
-      choices.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
-      await wait(250);
-    }
-  };
-
-  choices.addEventListener('click', async function (event) {
-    var button = event.target.closest('.choice');
-    if (!button || busy) return;
-    var source = thread.querySelector('template[data-choice="' + button.dataset.choice + '"]');
-    if (!source) return;
-    busy = true;
-    try {
-      var sent = parse(SENT);
-      sent.querySelector('time').textContent = 'Today ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      sent.querySelector('.message-text').textContent = button.textContent.trim();
-      button.closest('.message').remove();
-      Array.prototype.slice.call(sent.children).forEach(place);
-      await wait(250);
-      await reveal(source);
-      source.remove();
-      if (!choices.querySelector('.choice')) choices.remove();
-    } finally {
-      busy = false;
-    }
-  });
-})();
-</script>"""
 
 
 def bubble_markup(kind: str, body: str) -> str:
@@ -188,49 +124,27 @@ def bubble_markup(kind: str, body: str) -> str:
 
 
 def render_texts(block: str) -> str:
-    """Render a text thread from a {{texts}} block.
-
-    Lines before the first `?` are visible. `@ <time>` adds a timestamp, `< <text>`
-    is a received bubble. Each `? <question>` is a tappable choice, and the lines
-    under it stay out of the page until that choice is tapped.
-    """
-    visible: list[str] = []
-    pieces: list[tuple[str, list[str]]] = []
+    """Render a text thread from a {{texts}} block: `@ <time>` is a timestamp,
+    `< <text>` a received bubble, `> <text>` a sent bubble."""
+    kinds = {"< ": "message-received", "> ": "message-sent"}
+    nodes: list[str] = []
     for raw in block.splitlines():
         line = raw.strip()
         if not line:
             continue
-        if line.startswith("? "):
-            pieces.append((line[2:].strip(), []))
-            continue
         if line.startswith("@ "):
-            node = f'<div class="messages-title"><time>{html.escape(line[2:].strip())}</time></div>'
-        elif line.startswith("< "):
-            node = bubble_markup("message-received", inline_markdown(line[2:].strip()))
+            nodes.append(f'<div class="messages-title"><time>{html.escape(line[2:].strip())}</time></div>')
+        elif line[:2] in kinds:
+            nodes.append(bubble_markup(kinds[line[:2]], inline_markdown(line[2:].strip())))
         else:
-            raise ValueError(f"texts: line must start with '@ ', '< ' or '? ': {line!r}")
-        (pieces[-1][1] if pieces else visible).append(node)
-
-    buttons: list[str] = []
-    templates: list[str] = []
-    for index, (question, nodes) in enumerate(pieces):
-        buttons.append(
-            '<div class="message message-sent message-tail"><div class="message-content">'
-            f'<button type="button" class="message-bubble choice" data-choice="{index}">'
-            f'<span class="message-text">{inline_markdown(question)}</span></button></div></div>'
-        )
-        templates.append(f'<template data-choice="{index}">\n' + "\n".join(nodes) + "\n</template>")
-
-    parts = [
+            raise ValueError(f"texts: line must start with '@ ', '< ' or '> ': {line!r}")
+    return "\n".join([
         '<link rel="stylesheet" href="/assets/vendor/framework7/messages.css">',
         THREAD_STYLE,
         '<section class="thread messages ios" aria-label="Text messages">',
-        *visible,
-    ]
-    if buttons:
-        parts += ['<div class="choices" role="group" aria-label="Questions">', *buttons, "</div>", *templates]
-    parts += ["</section>", THREAD_SCRIPT]
-    return "\n".join(parts)
+        *nodes,
+        "</section>",
+    ])
 
 
 def markdown_to_html(markdown: str) -> str:
