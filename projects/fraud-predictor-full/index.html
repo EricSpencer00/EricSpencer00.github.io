@@ -155,8 +155,7 @@ gtag('config', 'G-30FQRTZWJ8');
 <h2>Data download<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#1]</h3>
-<pre class="code"><code>
-import pandas as pd
+<pre class="code"><code>import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -169,8 +168,7 @@ import xgboost
 </code></pre>
 <hr class="dash">
 <h3>[#2]</h3>
-<pre class="code"><code>
-# 1. Install Kaggle CLI
+<pre class="code"><code># 1. Install Kaggle CLI
 !pip install kaggle
 
 # 2. Write your credentials to ~/.kaggle/kaggle.json
@@ -202,12 +200,10 @@ print(&quot;Data downloaded successfully.&quot;)
 print(data.head())
 
 </code></pre>
-<p>Output:</p>
 <h2>Basic info and data visualizations<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#3]</h3>
-<pre class="code"><code>
-print(data.info())
+<pre class="code"><code>print(data.info())
 print(data.head())
 # Check the class distribution
 print(data[&quot;Class&quot;].value_counts())  # 0 = Non-fraud, 1 = Fraud
@@ -220,25 +216,21 @@ print(data[&quot;Class&quot;].value_counts())  # 0 = Non-fraud, 1 = Fraud
 </ul>
 <hr class="dash">
 <h3>[#4]</h3>
-<pre class="code"><code>
-sns.countplot(x=&#x27;Class&#x27;, data=data)
+<pre class="code"><code>sns.countplot(x=&#x27;Class&#x27;, data=data)
 print(data[&quot;Class&quot;].value_counts())
 plt.title(&quot;Fraud vs Non-Fraud Distribution&quot;)
 plt.show()
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#5]</h3>
-<pre class="code"><code>
-sns.boxplot(x=&#x27;Class&#x27;, y=&#x27;Amount&#x27;, data=data)
+<pre class="code"><code>sns.boxplot(x=&#x27;Class&#x27;, y=&#x27;Amount&#x27;, data=data)
 plt.title(&quot;Transaction Amount by Fraud Class&quot;)
 plt.show()
 </code></pre>
 <p>Output: classifications for fraud past ~2000 transactions can potentially be eliminated.</p>
 <hr class="dash">
 <h3>[#6]</h3>
-<pre class="code"><code>
-# Create a heatmap to visualize the distribution
+<pre class="code"><code># Create a heatmap to visualize the distribution
 plt.figure(figsize=(10, 6))
 sns.heatmap(pd.crosstab(data[&#x27;Class&#x27;], pd.cut(data[&#x27;Amount&#x27;], bins=10)), annot=True, fmt=&#x27;d&#x27;, cmap=&#x27;Blues&#x27;)
 plt.title(&#x27;Distribution of Fraud vs. Non-Fraud by Transaction Amount&#x27;)
@@ -249,8 +241,7 @@ plt.show()
 <p>Output: distribution of transaction amount.</p>
 <hr class="dash">
 <h3>[#7]</h3>
-<pre class="code"><code>
-plt.figure(figsize=(10,5))
+<pre class="code"><code>plt.figure(figsize=(10,5))
 sns.histplot(data[&quot;Amount&quot;], bins=50, kde=True)
 plt.title(&quot;Distribution of Transaction Amounts&quot;)
 plt.xlabel(&quot;Transaction Amount ($)&quot;)
@@ -261,8 +252,7 @@ plt.show()
 <h2>Feature correlation plot<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#8]</h3>
-<pre class="code"><code>
-plt.figure(figsize=(12,6))
+<pre class="code"><code>plt.figure(figsize=(12,6))
 sns.heatmap(data.corr(), cmap=&quot;coolwarm&quot;, annot=False)
 plt.title(&quot;Feature Correlation Heatmap&quot;)
 plt.show()
@@ -270,8 +260,7 @@ plt.show()
 <p>Output: higher correlation is marked red, lower correlation light blue, and negative correlation blue.</p>
 <hr class="dash">
 <h3>[#9]</h3>
-<pre class="code"><code>
-from sklearn.decomposition import PCA
+<pre class="code"><code>from sklearn.decomposition import PCA
 import matplotlib.pyplot as plt
 
 features = [f&#x27;V{i}&#x27; for i in range(1, 29)]
@@ -292,11 +281,9 @@ plt.xlabel(&#x27;PCA Component 1&#x27;)
 plt.ylabel(&#x27;PCA Component 2&#x27;)
 plt.show()
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#10]</h3>
-<pre class="code"><code>
-# Visualize how this PCA matches up with our $ values
+<pre class="code"><code># Visualize how this PCA matches up with our $ values
 amount_values = data.loc[X.index, &#x27;Amount&#x27;]
 
 # Create a scatter plot
@@ -310,8 +297,7 @@ plt.show()
 <p>Output: t-SNE or UMAP are the next things to try.</p>
 <hr class="dash">
 <h3>[#11]</h3>
-<pre class="code"><code>
-from sklearn.manifold import TSNE
+<pre class="code"><code>from sklearn.manifold import TSNE
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -334,11 +320,9 @@ plt.xlabel(&#x27;t-SNE Component 1&#x27;)
 plt.ylabel(&#x27;t-SNE Component 2&#x27;)
 plt.show()
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#12]</h3>
-<pre class="code"><code>
-import umap.umap_ as umap
+<pre class="code"><code>import umap.umap_ as umap
 
 # Use the same sampled data
 reducer = umap.UMAP(n_components=2, random_state=42)
@@ -357,8 +341,7 @@ plt.show()
 <h2>Split data<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#13]</h3>
-<pre class="code"><code>
-# split the data between test and train, drop all NaN values
+<pre class="code"><code># split the data between test and train, drop all NaN values
 X = data.drop(&#x27;Class&#x27;, axis=1)
 y = data[&#x27;Class&#x27;]
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -369,12 +352,10 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 print(X.isna().sum())
 print(y.isna().sum())
 </code></pre>
-<p>Output:</p>
 <h2>Oversampling the imbalanced fraud data with SMOTE<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#14]</h3>
-<pre class="code"><code>
-smote = SMOTE(random_state=42)
+<pre class="code"><code>smote = SMOTE(random_state=42)
 
 # Drop all NaN values
 X_train = X_train.dropna()
@@ -386,21 +367,17 @@ X_train_smote, y_train_smote = smote.fit_resample(X_train, y_train)
 print(&quot;Class distribution before SMOTE:&quot;, Counter(y_train))
 print(&quot;Class distribution after SMOTE:&quot;, Counter(y_train_smote))
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#15]</h3>
-<pre class="code"><code>
-# create a graph to visualize the new data spread
+<pre class="code"><code># create a graph to visualize the new data spread
 plt.figure(figsize=(10,5))
 sns.countplot(x=y_train_smote)
 plt.title(&quot;Fraud vs Non-Fraud Distribution &quot;)
 plt.show()
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#16]</h3>
-<pre class="code"><code>
-# Create a new graph to visualize the PCA components V1-V28
+<pre class="code"><code># Create a new graph to visualize the PCA components V1-V28
 features = [f&#x27;V{i}&#x27; for i in range(1, 29)]
 X = X_train_smote[features]
 y = y_train_smote
@@ -415,20 +392,17 @@ plt.xlabel(&#x27;PCA Component 1&#x27;)
 plt.ylabel(&#x27;PCA Component 2&#x27;)
 plt.show()
 </code></pre>
-<p>Output:</p>
 <h2>Normalization<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#17]</h3>
-<pre class="code"><code>
-# data Standardization
+<pre class="code"><code># data Standardization
 scaler = StandardScaler()
 X_train_smote_scaled = scaler.fit_transform(X_train_smote)
 X_test_scaled = scaler.transform(X_test)
 </code></pre>
 <hr class="dash">
 <h3>[#18]</h3>
-<pre class="code"><code>
-# Create a new graph after normalizing
+<pre class="code"><code># Create a new graph after normalizing
 features = [f&#x27;V{i}&#x27; for i in range(1, 29)]
 X = X_train_smote_scaled
 y = y_train_smote
@@ -443,11 +417,9 @@ plt.xlabel(&#x27;PCA Component 1&#x27;)
 plt.ylabel(&#x27;PCA Component 2&#x27;)
 plt.show()
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#19]</h3>
-<pre class="code"><code>
-# Create new graphs that show individual data
+<pre class="code"><code># Create new graphs that show individual data
 features = [f&#x27;V{i}&#x27; for i in range(1, 29)]
 X = X_train_smote_scaled
 y = y_train_smote
@@ -471,7 +443,6 @@ plt.xlabel(&#x27;PCA Component 1&#x27;)
 plt.ylabel(&#x27;PCA Component 2&#x27;)
 plt.show()
 </code></pre>
-<p>Output:</p>
 <h2>Training models<span class="ln"></span></h2>
 <p>The models trained are:</p>
 <ul>
@@ -484,8 +455,7 @@ plt.show()
 <h2>Logistic regression<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#20]</h3>
-<pre class="code"><code>
-# Using a Logistic Regression model we will train the data points for classificaiton
+<pre class="code"><code># Using a Logistic Regression model we will train the data points for classificaiton
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, roc_auc_score, roc_curve, ConfusionMatrixDisplay, precision_recall_curve, auc
 
@@ -505,11 +475,9 @@ disp.plot()
 plt.show()
 print(&quot;Classification Report:\n&quot;, classification_report(y_test, y_pred))
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#21]</h3>
-<pre class="code"><code>
-# ROC and PR auc
+<pre class="code"><code># ROC and PR auc
 print(&quot;ROC AUC:&quot;, roc_auc_score(y_test, y_pred))
 precision, recall, thresholds = precision_recall_curve(y_test, y_pred)
 pr_auc = auc(recall, precision)
@@ -519,8 +487,7 @@ print(&quot;PR AUC:&quot;, pr_auc)
 <h2>Random forest<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#22]</h3>
-<pre class="code"><code>
-from sklearn.ensemble import RandomForestClassifier
+<pre class="code"><code>from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
 # train
@@ -528,13 +495,11 @@ model = RandomForestClassifier()
 model.fit(X_train_smote_scaled, y_train_smote)
 </code></pre>
 <p>Output:</p>
-<pre class="code"><code>
-RandomForestClassifier()
+<pre class="code"><code>RandomForestClassifier()
 </code></pre>
 <hr class="dash">
 <h3>[#23]</h3>
-<pre class="code"><code>
-# predict
+<pre class="code"><code># predict
 y_pred_rf = model.predict(X_test_scaled)
 
 # print results
@@ -546,11 +511,9 @@ disp.plot()
 plt.show()
 print(&quot;Classification Report:\n&quot;, classification_report(y_test, y_pred_rf))
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#24]</h3>
-<pre class="code"><code>
-# ROC and PR auc
+<pre class="code"><code># ROC and PR auc
 print(&quot;ROC AUC:&quot;, roc_auc_score(y_test, y_pred_rf))
 precision, recall, thresholds = precision_recall_curve(y_test, y_pred_rf)
 pr_auc = auc(recall, precision)
@@ -560,8 +523,7 @@ print(&quot;PR AUC:&quot;, pr_auc)
 <h2>Support vector machine<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#25]</h3>
-<pre class="code"><code>
-# Use an SVM to predict fraud in addition to SMOTE
+<pre class="code"><code># Use an SVM to predict fraud in addition to SMOTE
 from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
@@ -570,13 +532,11 @@ model = SVC(class_weight=&#x27;balanced&#x27;)
 model.fit(X_train_smote_scaled, y_train_smote)
 </code></pre>
 <p>Output:</p>
-<pre class="code"><code>
-SVC(class_weight=&#x27;balanced&#x27;)
+<pre class="code"><code>SVC(class_weight=&#x27;balanced&#x27;)
 </code></pre>
 <hr class="dash">
 <h3>[#26]</h3>
-<pre class="code"><code>
-# predict
+<pre class="code"><code># predict
 y_pred_svm = model.predict(X_test_scaled)
 
 # results
@@ -588,22 +548,18 @@ disp.plot()
 plt.show()
 print(&quot;Classification Report:\n&quot;, classification_report(y_test, y_pred_svm))
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#27]</h3>
-<pre class="code"><code>
-# ROC and PR auc
+<pre class="code"><code># ROC and PR auc
 print(&quot;ROC AUC:&quot;, roc_auc_score(y_test, y_pred_svm))
 precision, recall, thresholds = precision_recall_curve(y_test, y_pred_svm)
 pr_auc = auc(recall, precision)
 print(&quot;PR AUC:&quot;, pr_auc)
 </code></pre>
-<p>Output:</p>
 <h2>KNN<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#28]</h3>
-<pre class="code"><code>
-# Train using a KNN on the standardized, SMOTE data
+<pre class="code"><code># Train using a KNN on the standardized, SMOTE data
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 from sklearn.model_selection import train_test_split
@@ -634,8 +590,7 @@ y_pred_knn = knn_model.predict(X_test_imputed)
 </code></pre>
 <hr class="dash">
 <h3>[#29]</h3>
-<pre class="code"><code>
-# Evaluate the model
+<pre class="code"><code># Evaluate the model
 print(&quot;Accuracy:&quot;, accuracy_score(y_test, y_pred_knn))
 
 # print results
@@ -646,30 +601,25 @@ disp.plot()
 plt.show()
 print(&quot;Classification Report:\n&quot;, classification_report(y_test, y_pred_knn))
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#30]</h3>
-<pre class="code"><code>
-# ROC and PR auc
+<pre class="code"><code># ROC and PR auc
 print(&quot;ROC AUC:&quot;, roc_auc_score(y_test, y_pred_knn))
 precision, recall, thresholds = precision_recall_curve(y_test, y_pred_knn)
 pr_auc = auc(recall, precision)
 print(&quot;PR AUC:&quot;, pr_auc)
 </code></pre>
-<p>Output:</p>
 <h2>XGBoost<span class="ln"></span></h2>
 <hr class="dash">
 <h3>[#31]</h3>
-<pre class="code"><code>
-from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+<pre class="code"><code>from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 from xgboost import XGBClassifier
 # train
 xg_model = XGBClassifier(use_label_encoder=False, eval_metric=&#x27;logloss&#x27;)
 xg_model.fit(X_train_smote_scaled, y_train_smote)
 </code></pre>
 <p>Output:</p>
-<pre class="code"><code>
-XGBClassifier(base_score=None, booster=None, callbacks=None,
+<pre class="code"><code>XGBClassifier(base_score=None, booster=None, callbacks=None,
               colsample_bylevel=None, colsample_bynode=None,
               colsample_bytree=None, device=None, early_stopping_rounds=None,
               enable_categorical=False, eval_metric=&#x27;logloss&#x27;,
@@ -683,8 +633,7 @@ XGBClassifier(base_score=None, booster=None, callbacks=None,
 </code></pre>
 <hr class="dash">
 <h3>[#32]</h3>
-<pre class="code"><code>
-# predict
+<pre class="code"><code># predict
 y_pred_xg = xg_model.predict(X_test_scaled)
 
 # print results
@@ -696,17 +645,14 @@ disp.plot()
 plt.show()
 print(&quot;Classification Report:\n&quot;, classification_report(y_test, y_pred_xg))
 </code></pre>
-<p>Output:</p>
 <hr class="dash">
 <h3>[#33]</h3>
-<pre class="code"><code>
-# ROC and PR auc
+<pre class="code"><code># ROC and PR auc
 print(&quot;ROC AUC:&quot;, roc_auc_score(y_test, y_pred_xg))
 precision, recall, thresholds = precision_recall_curve(y_test, y_pred_xg)
 pr_auc = auc(recall, precision)
 print(&quot;PR AUC:&quot;, pr_auc)
 </code></pre>
-<p>Output:</p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>
