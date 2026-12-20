@@ -3,8 +3,6 @@ title: Formal Verification is Not Formal Validation
 date: 2026-11-30
 description: A verified spec proves the spec holds. It does not show the spec says what you meant, and a green checker run does not answer that.
 slug: formal-verification-is-not-formal-validation
-image: /assets/blog/covers/formal-verification-is-not-formal-validation.webp
-image_alt: Brushed steel vernier caliper and brass compass across two sheets of gridded vellum paper
 published: true
 ---
 

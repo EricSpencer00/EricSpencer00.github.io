@@ -18,6 +18,8 @@ PERSON_ID = f"{SITE}/#eric"
 # The template itself is never a page: it stays noindex, and each post built
 # from it is switched to indexable here.
 TEMPLATE_ROBOTS = '<meta name="robots" content="noindex, nofollow">'
+# The first site image in a post's body is its listing photo.
+LEAD_IMAGE = re.compile(r"!\[([^\]]*)\]\((/assets/[^)\s]+)\)")
 POST_ROBOTS = '<meta name="robots" content="index, follow">'
 
 
@@ -28,8 +30,6 @@ class Post:
     date: str
     description: str
     body: str
-    image: str = ""
-    image_alt: str = ""
 
 
 def parse_front_matter(path: Path) -> Post | None:
@@ -65,8 +65,6 @@ def parse_front_matter(path: Path) -> Post | None:
         fields["date"],
         fields["description"],
         match.group(2).strip(),
-        fields.get("image", ""),
-        fields.get("image_alt", ""),
     )
 
 
@@ -346,13 +344,13 @@ def render_index(posts: list[Post]) -> str:
     row_parts = []
     for post in posts:
         photo = ""
-        if post.image:
-            alt = html.escape(post.image_alt or post.title, quote=True)
-            src = html.escape(post.image, quote=True)
+        lead = LEAD_IMAGE.search(post.body)
+        if lead:
+            alt = html.escape(lead.group(1) or post.title, quote=True)
+            src = html.escape(lead.group(2), quote=True)
             photo = (
                 f'<a class="post-photo" href="/blog/{post.slug}/">'
-                f'<img src="{src}" alt="{alt}" width="1200" height="450" '
-                f'loading="lazy" decoding="async"></a>'
+                f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async"></a>'
             )
         row_parts.append(
             f'<div class="post-row"><span class="post-d">{post.date}</span>'

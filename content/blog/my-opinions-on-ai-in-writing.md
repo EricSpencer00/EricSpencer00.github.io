@@ -3,8 +3,6 @@ title: my opinions on ai in writing
 date: 2026-12-17
 description: this should really be called what I think about usage of ai in things you want other people to view and interact with
 slug: my-opinions-on-ai-in-writing
-image: /assets/blog/covers/my-opinions-on-ai-in-writing.webp
-image_alt: Matte black fountain pen on cream cotton paper beside a face-down phone
 published: true
 ---
 

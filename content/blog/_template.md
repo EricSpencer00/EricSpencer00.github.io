@@ -2,8 +2,6 @@
 title: Your post title
 date: 2026-07-12
 description: A short description for the blog index and search engines.
-# image: /assets/blog/covers/your-slug.webp
-# image_alt: Short description of the cover photo for the blog index.
 published: false
 ---
 

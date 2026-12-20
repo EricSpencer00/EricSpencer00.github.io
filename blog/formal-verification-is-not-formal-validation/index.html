@@ -11,6 +11,12 @@
 <meta property="og:title" content="Formal Verification is Not Formal Validation | Eric Spencer">
 <meta property="og:description" content="A verified spec proves the spec holds. It does not show the spec says what you meant, and a green checker run does not answer that.">
 <meta property="og:url" content="https://ericspencer.us/blog/formal-verification-is-not-formal-validation/">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:author" content="https://ericspencer.us/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://ericspencer.us/blog/formal-verification-is-not-formal-validation/#post","headline":"Formal Verification is Not Formal Validation","description":"A verified spec proves the spec holds. It does not show the spec says what you meant, and a green checker run does not answer that.","url":"https://ericspencer.us/blog/formal-verification-is-not-formal-validation/","mainEntityOfPage":"https://ericspencer.us/blog/formal-verification-is-not-formal-validation/","datePublished":"2026-11-30","dateModified":"2026-12-18","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer"},"inLanguage":"en-US","isPartOf":{"@type":"Blog","name":"Eric Spencer's blog","url":"https://ericspencer.us/blog/"},"image":"https://ericspencer.us/assets/og/blog-formal-verification-is-not-formal-validation.jpg"}
+</script>
 <meta property="og:site_name" content="Eric Spencer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,9 +42,10 @@ h2{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em
 h3{font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:28px 0 6px}
 p{margin:14px 0;font-size:16px;line-height:1.75}
 code,kbd,pre{font-family:"IBM Plex Mono",ui-monospace,monospace}
-code{background:#edebe7;background:oklch(0.94 0.005 80);padding:1px 5px;border-radius:4px;font-size:13px}
+:not(pre)>code{background:#edebe7;background:oklch(0.94 0.005 80);padding:1px 5px;border-radius:4px;font-size:13px}
 pre{background:#030609;background:oklch(0.12 0.01 240);color:#d5cdc0;color:oklch(0.85 0.02 80);padding:14px 18px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.6;margin:16px 0}
-pre code{background:none;padding:0;color:inherit}
+body pre pre code,body pre code,body pre code *{background:transparent!important;padding:0!important;border-radius:0!important;color:inherit!important;font-size:inherit!important}
+pre ::selection{background:#3b4252;color:#f5f1ea}
 blockquote{margin:16px 0;padding:8px 18px;border-left:2px solid var(--rule);color:var(--dim);font-style:italic}
 ul,ol{margin:12px 0;padding-left:24px}li{margin:5px 0}
 img{max-width:100%;border-radius:6px;margin:16px 0}
@@ -53,9 +60,10 @@ footer{margin-top:60px;border-top:1px solid var(--rule);padding-top:16px;font-si
 <hr>
 
 <p>TLDR: Formally verified software does not mean that your software is bug-free. Formal validation ensures that your intent matches your specification. All that a formally verified specification passing assures is that your specification was correct, not that it was formally validated.</p>
-<p>Alpoge drops 17.5 million lines of Lean4 last week, he claims to have solved the riemann hypothesis. The proof is larger than anyone has the willpower to verify by hand, but the Lean4 compiles without a ‘sorry’ meaning everything’s good?</p>
-<p><img src="/assets/articles/formal-verification/validation-gap.svg" alt="Schematic of the validation gap: the step from intent to specification is unchecked, while the kernel check confirms the proof matches its statement"></p>
+<p>Alpoge drops 17 million lines of Lean4 last week, he claims to have solved the riemann hypothesis. The proof is larger than anyone has the willpower to verify by hand, but the Lean4 compiles without a ‘sorry’ meaning everything’s good?</p>
+<p><img src="/assets/articles/formal-verification/validation-gap.svg" alt="A page torn in two: handwritten intent on the left, the typed specification on the right with the check mark, and a hatched gap no tool checks"></p>
 <p>In my experience, I could write bookends of correct-looking spec, a ton of horse in the middle, and hide behind a reviewer’s effort to pass on a “LGTM.” Arguing about the visible, small things to fuss over is easier than trying to understand the hidden, larger picture and critique the direction of something. So, how do you validate such a large specification?</p>
+<h2>A passing check is not the same as a correct one</h2>
 <p>Originally, formal verification had the aura of being intimately close to a system. You would need to learn how to not only create or monitor your system, but also write the proof for it as well. This task was tedious but was recommended for nearly any software that touched money, lives, or the real world. Its different than a test, which only tests one result or outcome. Proofs capture more than assertions, whereas assertions could introduce false positives and true negatives from the other side, proofs ensure there’s no overlap between true and false. Think about this small test case:</p>
 <pre><code class="language-text">// returns true if number is even
 assertTrue(isEven(64))
@@ -63,8 +71,9 @@ assertTrue(isEven(8))
 assertTrue(isEven(256))</code></pre>
 <p>If you somehow messed up the implementation of the above, you may have the possibility of returning true for odd numbers. Or perhaps you may have only returned true for powers of 2. You would need to test both sides of an assertion and a comprehensive sample of each to be sure that your implementation was correct.</p>
 <p>My point is, if you trust the test passing, you fool yourself had you not also checked the test itself matched the intent. When your Claude agent builds your website and creates 1,535 tests that all pass CI/CD but doesn’t test if the landing page renders, you may have had bad tests written for you.</p>
-<p>The same goes for Alpoge’s Lean proof, if you cannot validate that the intent matches the specification (and therefore the specification into the implementation), then you cannot say that RH is solved. It’s why Nielsen critiqued Alpoge’s semantics of the proof. Lean’s geometric predicates accepted all arguments instead of a subset through a faulty implementation of intention (Mathlib’s maintainers say Alpoge’s implementation was actually correct).</p>
+<p>The same goes for Alpoge’s Lean proof, if you cannot validate that the intent matches the specification (and therefore the specification into the implementation), then you cannot say that RH is solved. It’s why Nielsen critiqued Alpoge’s semantics of the proof. Nielsen argues that Lean’s geometric predicates accepted all arguments instead of a subset, a faulty implementation of intention (the Lean FRO and Mathlib Initiative certified the statement and proof as correct).</p>
 <p>All this to say: formal verification needs validating. Your intention must be properly modeled into a specification, that specification must match your intention 1 to 1. Then that specification must be run through a proof checker, which must also be bug free. Finally, your specification can be implemented, just watch out for any issues between the syntax and the bare metal of your machine. Whether formally verified kernels close that last gap is a separate question.</p>
+<h2>Measuring LLMs on TLA+</h2>
 <p>I work a lot with measuring LLM’s effectiveness on TLA+, the temporal logic of actions specification programming language. Temporal means liveness and safety are crucial: an action that is not intended to happen can never happen given this specification. Think of a microwave that never emits radiation while its door is open.</p>
 <div class="mw" id="mw">
 <style>
@@ -139,12 +148,11 @@ assertTrue(isEven(256))</code></pre>
 </div>
 <p>My lab measured how effective models were at generating TLA+ specifications that passed the syntax checker (SANY) and the model checker (TLC).</p>
 <p>The results were poor. Imagine the models of today failed to produce syntactically correct Python more than 80% of the time. While SANY cleared 80% in some cases, TLC never broke 50%. TLC passing is probably the only reason you even use TLA+. The models were tested in late 2025, but still are not 100% even until late 2026.</p>
-<p>Earlier this year I was inspired by the DeepSeek-Prover by their research team. This fine tuned model would take your natural language and implement it into Lean4 code. The gap existed for TLA+. So, using a ton of resources from my school’s GPU clusters, I fine tuned my own model: chattla-20b, which was OpenAI’s gpt-oss-20b fine tuned on my lab’s public dataset. I got “better” results than untuned models, but my eval was still a subset of all the possible problems TLA+ could ever model. True deterministic TLA+ generation through an LLM was, in my intuition, impossible.</p>
+<p>Earlier this year I was inspired by the DeepSeek-Prover by their research team. This fine tuned model would take a formal Lean4 statement and write a proof of it. The gap existed for TLA+. So, using a ton of resources from my school’s GPU clusters, I fine tuned my own model: chattla-20b, which was OpenAI’s gpt-oss-20b fine tuned on my lab’s public dataset. I got “better” results than untuned models, but my eval was still a subset of all the possible problems TLA+ could ever model. True deterministic TLA+ generation through an LLM was, in my intuition, impossible.</p>
 <p>At the time, all I cared about was the syntax and model checkers to pass. In my mind, high percentage of SANY and TLC passing was a good thing, and it was. But overfitting to just this goal can provide some very obvious disadvantages which lets me tie this back to my point.</p>
+<h2>Two specs that both pass</h2>
 <p>Consider this natural language specification:</p>
-<blockquote>An elevator bank in a skyscraper routes waiting passengers through a bounded dispatch queue with backpressure: passengers move from the lobby pool into cars, and cars later discharge them at their floors, but no passenger is ever created or lost in transit. New boarding requests are admitted only while a car has spare room. One car controller can crash silently and simply stop accepting boardings, but the passengers it already holds remain accounted for. Across every step the total number of people equals those still in the lobby plus those currently riding. The safety concern is strict conservation of people.</blockquote>
-<blockquote></blockquote>
-<blockquote>SAFETY PROPERTY: the count of people in the lobby plus the count riding in cars always equals the fixed building population.</blockquote>
+<blockquote>An elevator bank in a skyscraper routes waiting passengers through a bounded dispatch queue with backpressure: passengers move from the lobby pool into cars, and cars later discharge them at their floors, but no passenger is ever created or lost in transit. New boarding requests are admitted only while a car has spare room. One car controller can crash silently and simply stop accepting boardings, but the passengers it already holds remain accounted for. Across every step the total number of people equals those still in the lobby plus those currently riding. The safety concern is strict conservation of people. SAFETY PROPERTY: the count of people in the lobby plus the count riding in cars always equals the fixed building population.</blockquote>
 <p>Spec 1:</p>
 <pre><code class="language-tla">---- MODULE W4Od6m4p2t0 ----
 EXTENDS Integers
@@ -179,6 +187,7 @@ NEXT Next
 INVARIANT PassengerConservation</code></pre>
 <p>I apologize if this is your first time seeing TLA+, but briefly follow that these actions of logic are simply exploring the state space of the possible elevator positions and numbers of people. I would like to point out that both implementations do not fail TLC.</p>
 <p>The last line is especially important, we want to ensure that this building’s population count accounts for people in the elevator. In specification 1, we properly model that the lobby and elevator should contain 3. However, in specification 2, the check is vacuous. A syntax check passes both, but the intentions differ on which is actually correct, i.e. validated.</p>
+<h2>What a higher pass rate cost</h2>
 <p>Saying that my intended goal was achieved was correct. I did get higher amounts of TLC passing, but at the cost of throwing away accuracy and validation of the specifications. If you’re interested in how this was almost fixed, I brought it back to simple principles. I caught not only if the TLC passed, but if you purposely got it to fail, did it fail correctly? Putting ‘3’ into your isEven function should return False, So, you know you have grandly messed up had your function returned True.</p>
 <p>The inspiration to write this article was inspired by Alperen Keles’ “Formal Verification is Not Verifiable” (<a href="https://alperenkeles.com/posts/formal-verification-is-not-verifiable/)" target="_blank" rel="noopener">https://alperenkeles.com/posts/formal-verification-is-not-verifiable/)</a> where I add my experiences with TLA+.</p>
 <h3>Sources</h3>
@@ -189,15 +198,12 @@ INVARIANT PassengerConservation</code></pre>
 <li>"Does a Trivially True Predicate Invalidate a Kernel-Checked Proof? An Independent Build and Dependency Audit of the Alpöge Lean Archive for the Riemann Hypothesis," arXiv:2611.37492, 2026. <a href="https://arxiv.org/abs/2611.37492" target="_blank" rel="noopener">https://arxiv.org/abs/2611.37492</a></li>
 <li>Alperen Keles, "Formal Verification is Not Verifiable." <a href="https://alperenkeles.com/posts/formal-verification-is-not-verifiable/" target="_blank" rel="noopener">https://alperenkeles.com/posts/formal-verification-is-not-verifiable/</a></li>
 <li>Leslie Lamport, The TLA+ Home Page. <a href="https://lamport.azurewebsites.net/tla/tla.html" target="_blank" rel="noopener">https://lamport.azurewebsites.net/tla/tla.html</a></li>
-<li>Eric Spencer, "Interactive Microwave: TLA+ in the Browser," AI4FM blog, Apr 2026. <a href="https://ericspencer.us/ai4fm/posts/interactive-microwave-tla/" target="_blank" rel="noopener">https://ericspencer.us/ai4fm/posts/interactive-microwave-tla/</a></li>
 <li>AI4FM Research Group, Loyola University Chicago. <a href="https://ai4fm.cs.luc.edu" target="_blank" rel="noopener">https://ai4fm.cs.luc.edu</a></li>
 <li>AI4FM, LLM-based TLA+ specification generation evaluation (accepted 2026). <a href="https://ai4fm.cs.luc.edu/papers/llm-tla-evaluation/" target="_blank" rel="noopener">https://ai4fm.cs.luc.edu/papers/llm-tla-evaluation/</a></li>
 <li>H. Xin et al., "DeepSeek-Prover: Advancing Theorem Proving in LLMs through Large-Scale Synthetic Data," arXiv:2405.14333, 2024. <a href="https://arxiv.org/abs/2405.14333" target="_blank" rel="noopener">https://arxiv.org/abs/2405.14333</a></li>
 <li>OpenAI, gpt-oss-20b. <a href="https://huggingface.co/openai/gpt-oss-20b" target="_blank" rel="noopener">https://huggingface.co/openai/gpt-oss-20b</a></li>
-<li>E. Spencer, chattla-20b. <a href="https://huggingface.co/EricSpencer00/chattla-20b" target="_blank" rel="noopener">https://huggingface.co/EricSpencer00/chattla-20b</a></li>
-<li>AI4FM, "TLA-Prover: Fine-Tuning LLMs for Verifiable TLA+ Specification Synthesis," ICSOFT 2026. <a href="https://ai4fm.cs.luc.edu/papers/tla-prover/" target="_blank" rel="noopener">https://ai4fm.cs.luc.edu/papers/tla-prover/</a></li>
 <li>AI4FM, tla-w4-diamond-gold dataset (source of the elevator example, row 2). <a href="https://huggingface.co/datasets/EricSpencer00/tla-w4-diamond-gold" target="_blank" rel="noopener">https://huggingface.co/datasets/EricSpencer00/tla-w4-diamond-gold</a></li>
-<li>"TLA+-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA+ Specification Generation," arXiv:2607.23425, 2026. <a href="https://arxiv.org/abs/2607.23425" target="_blank" rel="noopener">https://arxiv.org/abs/2607.23425</a></li>
+<li>Bisharat et al., <em>Can LLMs Write Correct TLA+ Specifications?</em>, ICSOFT 2026, DOI 10.5220/0015070400004088</li>
 </ul>
 <h3>Extra reading</h3>
 <ul>
@@ -207,9 +213,6 @@ INVARIANT PassengerConservation</code></pre>
 <li>Anthropic, formal verification research post: <a href="https://www.anthropic.com/research/formal-verification" target="_blank" rel="noopener">https://www.anthropic.com/research/formal-verification</a></li>
 <li>Alperen Keles, <em>Formal verification is not verifiable</em>: <a href="https://alperenkeles.com/posts/formal-verification-is-not-verifiable/" target="_blank" rel="noopener">https://alperenkeles.com/posts/formal-verification-is-not-verifiable/</a></li>
 <li>Datadog, continuous formal spec validation: <a href="https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation/" target="_blank" rel="noopener">https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation/</a></li>
-<li>Bisharat et al., <em>Can LLMs Write Correct TLA+ Specifications?</em>, ICSOFT 2026, DOI 10.5220/0015070400004088</li>
-<li>Spencer et al., <em>TLA-Prover</em>, ICSOFT 2026, DOI 10.5220/0015234600004088</li>
-<li>Bisharat, Spencer et al., <em>TLA+-Bench</em>, arXiv:2607.23425</li>
 </ul>
 
 <footer>
