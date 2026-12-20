@@ -8,8 +8,8 @@
         "image": "/assets/news/chattla-talk.webp",
         "title": "ChatTLA+ · Loyola presentation",
         "url": "https://ai4fm.cs.luc.edu/_static/ChatTLA-presentation-2026.pdf",
-        "width": 1200,
-        "height": 675,
+        "width": 720,
+        "height": 405,
         "kind": "Slides"
       }
     },
@@ -27,8 +27,8 @@
         "image": "/assets/news/llm-tla.webp",
         "title": "Can LLMs Write Correct TLA+ Specifications?",
         "url": "https://arxiv.org/pdf/2606.05792v1",
-        "width": 848,
-        "height": 1200,
+        "width": 509,
+        "height": 720,
         "kind": "Paper"
       }
     },
@@ -40,8 +40,8 @@
         "image": "/assets/news/gsirs-poster.webp",
         "title": "LLMs and TLA+ · GSIRS 2026",
         "url": "https://ndownloader.figshare.com/files/63644781",
-        "width": 801,
-        "height": 1200,
+        "width": 480,
+        "height": 720,
         "kind": "Poster"
       }
     },
@@ -215,8 +215,8 @@
         "image": "/assets/news/tla-bench.webp",
         "title": "TLA+-Bench",
         "url": "https://arxiv.org/pdf/2607.23425v1",
-        "width": 928,
-        "height": 1200,
+        "width": 557,
+        "height": 720,
         "kind": "Paper"
       }
     }
@@ -227,8 +227,8 @@
         "image": "/assets/news/tla-prover.webp",
         "title": "TLA-Prover",
         "url": "https://arxiv.org/pdf/2606.06133v1",
-        "width": 849,
-        "height": 1200,
+        "width": 510,
+        "height": 720,
         "kind": "Paper"
       },
       "html": "TLA-Prover just got accepted to ICSOFT 2026. this is the model I’ve been working on for generating TLA+ specs"

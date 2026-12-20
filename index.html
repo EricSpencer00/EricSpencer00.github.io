@@ -629,8 +629,16 @@ gtag('config', 'G-30FQRTZWJ8');
   }
 
   wireDisclosures(document);
-  render();
-  renderHF();
+  // The build already wrote both lists into the page, so the live refresh is a
+  // background update: run it once the page has settled instead of competing
+  // with first paint. Without a prerender (placeholders still present) load now.
+  const refresh = () => { render(); renderHF(); };
+  const prerendered = !document.getElementById('gh-loading') && !document.getElementById('hf-loading');
+  const later = fn => 'requestIdleCallback' in window
+    ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1500);
+  if (!prerendered) refresh();
+  else if (document.readyState === 'complete') later(refresh);
+  else addEventListener('load', () => later(refresh));
 })();
 </script>
 <!-- site-assistant -->

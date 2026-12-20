@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Refresh committed news previews from their original PDFs.
 
+Previews render at 720 px on the long side: twice the size the news page shows them.
+
 Requires Poppler (pdftoppm) and Pillow. Run locally, not during site deployment.
 """
 import json
@@ -28,7 +30,7 @@ def main():
                 pdf.write_bytes(response.read())
             prefix = Path(scratch) / stem
             subprocess.run([
-                "pdftoppm", "-f", "1", "-singlefile", "-scale-to", "1200",
+                "pdftoppm", "-f", "1", "-singlefile", "-scale-to", "720",
                 "-png", str(pdf), str(prefix),
             ], check=True)
             with Image.open(prefix.with_suffix(".png")) as image:
@@ -36,7 +38,7 @@ def main():
                     raise ValueError(f"Update preview dimensions in news-history.json for {stem}")
                 target = ROOT / attachment["image"].lstrip("/")
                 target.parent.mkdir(parents=True, exist_ok=True)
-                image.convert("RGB").save(target, quality=85)
+                image.convert("RGB").save(target, quality=82, method=6)
                 print(target.relative_to(ROOT))
 
 
