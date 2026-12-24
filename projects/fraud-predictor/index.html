@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Machine Learning Fraud Identifier | Eric Spencer</title>
-<meta name="description" content="Compares machine-learning models on an anonymized, PCA-transformed fraud dataset.">
+<meta name="description" content="My group project for COMP 379: Machine Learning analyzed different ML algorithms for detecting fraud within an anonymized dataset.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/fraud-predictor/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Machine Learning Fraud Identifier | Eric Spencer">
-<meta property="og:description" content="Compares machine-learning models on an anonymized, PCA-transformed fraud dataset.">
+<meta property="og:description" content="My group project for COMP 379: Machine Learning analyzed different ML algorithms for detecting fraud within an anonymized dataset.">
 <meta property="og:url" content="https://ericspencer.us/projects/fraud-predictor/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-fraud-predictor.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Machine Learning Fraud Identifier | Eric Spencer">
-<meta name="twitter:description" content="Compares machine-learning models on an anonymized, PCA-transformed fraud dataset.">
+<meta name="twitter:description" content="My group project for COMP 379: Machine Learning analyzed different ML algorithms for detecting fraud within an anonymized dataset.">
 <meta property="linkedin:title" content="Machine Learning Fraud Identifier | Eric Spencer">
-<meta property="linkedin:description" content="Compares machine-learning models on an anonymized, PCA-transformed fraud dataset.">
+<meta property="linkedin:description" content="My group project for COMP 379: Machine Learning analyzed different ML algorithms for detecting fraud within an anonymized dataset.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"Machine Learning Fraud Identifier",
-"description":"Compares machine-learning models on an anonymized, PCA-transformed fraud dataset.",
-"url":"https://ericspencer.us/projects/fraud-predictor/",
-"image":"https://ericspencer.us/assets/og/projects-fraud-predictor.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-05-05",
-"mainEntityOfPage":"https://ericspencer.us/projects/fraud-predictor/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Machine Learning Fraud Identifier","description":"My group project for COMP 379: Machine Learning analyzed different ML algorithms for detecting fraud within an anonymized dataset.","url":"https://ericspencer.us/projects/fraud-predictor/","image":"https://ericspencer.us/assets/og/projects-fraud-predictor.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-05-05","mainEntityOfPage":"https://ericspencer.us/projects/fraud-predictor/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"Machine Learning Fraud Identifier"}]}]}
 </script>
 <style>
 :root{
@@ -143,18 +135,17 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">Machine Learning Fraud Identifier<span class="ln"></span></h1>
-<p class="meta">Compares machine-learning models on an anonymized, PCA-transformed fraud dataset.</p>
+<p class="meta"><time datetime="2025-05-05">2025-05-05</time></p>
 <p class="meta">repo: <span>https://github.com/EricSpencer00/fraud-predictor</span></p>
 <hr class="dash">
-<p>A group project for COMP 379: Machine Learning. It compares several machine learning algorithms for fraud detection on a dataset that has been anonymized and transformed with PCA.</p>
+<p>My group project for COMP 379: Machine Learning analyzed different ML algorithms for detecting fraud within a dataset that was anonymized and PCA'ed. </p>
 <p><a href="https://colab.research.google.com/drive/1dP9ev-j5ZRE3_MmWzLhHxXAbEtG5qKbT?usp=sharing" target="_blank" rel="noopener">https://colab.research.google.com/drive/1dP9ev-j5ZRE3_MmWzLhHxXAbEtG5qKbT?usp=sharing</a></p>
 <h2>Imports<span class="ln"></span></h2>
-<pre class="code"><code>
-import os
+<pre class="code"><code>import os
 import subprocess
 
 import numpy as np
@@ -171,69 +162,63 @@ from sklearn.ensemble        import RandomForestClassifier
 from sklearn.svm             import SVC
 from xgboost                 import XGBClassifier
 from lightgbm                import LGBMClassifier
-from sklearn.neighbors       import KNeighborsClassifier
-</code></pre>
-<h2>Download the dataset<span class="ln"></span></h2>
-<pre class="code"><code>
-def download_dataset():
-    &quot;&quot;&quot;Download the Kaggle creditcardfraud dataset if not present.&quot;&quot;&quot;
-    if not os.path.exists(&#x27;creditcard.csv&#x27;):
-        print(&quot;→ Downloading dataset via Kaggle CLI...&quot;)
+from sklearn.neighbors       import KNeighborsClassifier</code></pre>
+<h2>Download the Dataset<span class="ln"></span></h2>
+<pre class="code"><code>def download_dataset():
+    """Download the Kaggle creditcardfraud dataset if not present."""
+    if not os.path.exists('creditcard.csv'):
+        print("→ Downloading dataset via Kaggle CLI...")
         subprocess.run([
-            &#x27;kaggle&#x27;, &#x27;datasets&#x27;, &#x27;download&#x27;,
-            &#x27;-d&#x27;, &#x27;mlg-ulb/creditcardfraud&#x27;,
-            &#x27;-p&#x27;, &#x27;.&#x27;, &#x27;--unzip&#x27;
+            'kaggle', 'datasets', 'download',
+            '-d', 'mlg-ulb/creditcardfraud',
+            '-p', '.', '--unzip'
         ], check=True)
     else:
-        print(&quot;→ creditcard.csv already exists, skipping download.&quot;)
+        print("→ creditcard.csv already exists, skipping download.")
 
 # Run the download
-download_dataset()
-</code></pre>
-<h2>Load and preview the data<span class="ln"></span></h2>
-<pre class="code"><code>
-def load_data():
-    &quot;&quot;&quot;Load the CSV into a pandas DataFrame.&quot;&quot;&quot;
-    return pd.read_csv(&#x27;creditcard.csv&#x27;)
+download_dataset()</code></pre>
+<h2>Load and Preview the Data<span class="ln"></span></h2>
+<pre class="code"><code>def load_data():
+    """Load the CSV into a pandas DataFrame."""
+    return pd.read_csv('creditcard.csv')
 
 # Load and preview
 df = load_data()
-df.head()
-</code></pre>
-<h2>Model comparison function<span class="ln"></span></h2>
-<pre class="code"><code>
-def compare_models(df):
+df.head()</code></pre>
+<h2>Model Comparison Function<span class="ln"></span></h2>
+<pre class="code"><code>def compare_models(df):
     # 1) Features &amp; target
-    features = [f&#x27;V{i}&#x27; for i in range(1,29)] + [&#x27;Amount&#x27;, &#x27;Time&#x27;]
+    features = [f'V{i}' for i in range(1,29)] + ['Amount', 'Time']
     X = df[features].values
-    y = df[&#x27;Class&#x27;].values
+    y = df['Class'].values
 
     # 2) Classifiers to compare
     models = {
-        &quot;LogisticRegression&quot;: LogisticRegression(max_iter=1000, class_weight=&#x27;balanced&#x27;),
-        &quot;RandomForest&quot;      : RandomForestClassifier(n_estimators=100, class_weight=&#x27;balanced&#x27;),
-        &quot;XGBoost&quot;           : XGBClassifier(use_label_encoder=False, eval_metric=&#x27;logloss&#x27;),
-        &quot;LightGBM&quot;          : LGBMClassifier(),
-        &quot;SVM (RBF)&quot;         : SVC(kernel=&#x27;rbf&#x27;, probability=True, class_weight=&#x27;balanced&#x27;),
-        &quot;KNN&quot;               : KNeighborsClassifier(n_neighbors=5)
+        "LogisticRegression": LogisticRegression(max_iter=1000, class_weight='balanced'),
+        "RandomForest"      : RandomForestClassifier(n_estimators=100, class_weight='balanced'),
+        "XGBoost"           : XGBClassifier(use_label_encoder=False, eval_metric='logloss'),
+        "LightGBM"          : LGBMClassifier(),
+        "SVM (RBF)"         : SVC(kernel='rbf', probability=True, class_weight='balanced'),
+        "KNN"               : KNeighborsClassifier(n_neighbors=5)
     }
 
     # 3) Pipeline builder
     def make_pipeline(clf):
         return Pipeline([
-            (&quot;smote&quot;,      SMOTE(random_state=42)),
-            (&quot;scaler&quot;,     StandardScaler()),
-            (&quot;classifier&quot;, clf)
+            ("smote",      SMOTE(random_state=42)),
+            ("scaler",     StandardScaler()),
+            ("classifier", clf)
         ])
 
     # 4) Scoring metrics
     scoring = {
-        &quot;accuracy&quot; : &quot;accuracy&quot;,
-        &quot;precision&quot;: &quot;precision&quot;,
-        &quot;recall&quot;   : &quot;recall&quot;,
-        &quot;f1&quot;       : &quot;f1&quot;,
-        &quot;roc_auc&quot;  : &quot;roc_auc&quot;,
-        &quot;pr_auc&quot;   : &quot;average_precision&quot;
+        "accuracy" : "accuracy",
+        "precision": "precision",
+        "recall"   : "recall",
+        "f1"       : "f1",
+        "roc_auc"  : "roc_auc",
+        "pr_auc"   : "average_precision"
     }
 
     # 5) Stratified 5-fold CV
@@ -241,39 +226,96 @@ def compare_models(df):
     results = []
 
     for name, clf in models.items():
-        print(f&quot;Evaluating {name}...&quot;)
+        print(f"Evaluating {name}...")
         pipe = make_pipeline(clf)
         cv_res = cross_validate(pipe, X, y,
                                 cv=cv, scoring=scoring,
                                 return_train_score=False, n_jobs=-1)
         # Aggregate mean scores
-        row = {metric: np.mean(cv_res[f&quot;test_{metric}&quot;]) for metric in scoring}
-        row[&quot;model&quot;] = name
+        row = {metric: np.mean(cv_res[f"test_{metric}"]) for metric in scoring}
+        row["model"] = name
         results.append(row)
 
     # 6) Results DataFrame
-    df_res = pd.DataFrame(results).set_index(&quot;model&quot;)
-    df_res = df_res.sort_values(&quot;roc_auc&quot;, ascending=False)
-    return df_res
-</code></pre>
-<h2>Run model comparison<span class="ln"></span></h2>
-<pre class="code"><code>
-# Run comparison and display results
+    df_res = pd.DataFrame(results).set_index("model")
+    df_res = df_res.sort_values("roc_auc", ascending=False)
+    return df_res</code></pre>
+<h2>Run Model Comparison<span class="ln"></span></h2>
+<pre class="code"><code># Run comparison and display results
 results_df = compare_models(df)
-print(&quot;=== Model Comparison Results ===&quot;)
-results_df
-</code></pre>
-<h3>Example output table</h3>
-<p>Mean scores across a stratified 5-fold cross-validation, ordered by ROC AUC:</p>
-<ul>
-<li>LogisticRegression: accuracy 0.990948, precision 0.148254, recall 0.89025, F1 0.25403, ROC AUC 0.978925, PR AUC 0.75097</li>
-<li>XGBoost: accuracy 0.999466, precision 0.850421, recall 0.83944, F1 0.84474, ROC AUC 0.977823, PR AUC 0.85753</li>
-<li>RandomForest: accuracy 0.999530, precision 0.892663, recall 0.82723, F1 0.85865, ROC AUC 0.968977, PR AUC 0.85102</li>
-<li>SVM (RBF): accuracy 0.997630, precision 0.409137, recall 0.82117, F1 0.54560, ROC AUC 0.964244, PR AUC 0.70854</li>
-<li>LightGBM: accuracy 0.999038, precision 0.684689, recall 0.83129, F1 0.74998, ROC AUC 0.962026, PR AUC 0.81331</li>
-<li>KNN: accuracy 0.998318, precision 0.509715, recall 0.81709, F1 0.62733, ROC AUC 0.914223, PR AUC 0.62561</li>
-</ul>
-<p>The Jupyter notebook above was Eric Spencer's individual contribution to the group project, along with the dataset visualizations in the <a href="/projects/fraud-predictor-full/">notebook report</a>.</p>
+print("=== Model Comparison Results ===")
+results_df</code></pre>
+<h3>Example Output Table</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Accuracy</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>ROC AUC</th>
+<th>PR AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LogisticRegression</td>
+<td>0.990948</td>
+<td>0.148254</td>
+<td>0.89025</td>
+<td>0.25403</td>
+<td>0.978925</td>
+<td>0.75097</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td>0.999466</td>
+<td>0.850421</td>
+<td>0.83944</td>
+<td>0.84474</td>
+<td>0.977823</td>
+<td>0.85753</td>
+</tr>
+<tr>
+<td>RandomForest</td>
+<td>0.999530</td>
+<td>0.892663</td>
+<td>0.82723</td>
+<td>0.85865</td>
+<td>0.968977</td>
+<td>0.85102</td>
+</tr>
+<tr>
+<td>SVM (RBF)</td>
+<td>0.997630</td>
+<td>0.409137</td>
+<td>0.82117</td>
+<td>0.54560</td>
+<td>0.964244</td>
+<td>0.70854</td>
+</tr>
+<tr>
+<td>LightGBM</td>
+<td>0.999038</td>
+<td>0.684689</td>
+<td>0.83129</td>
+<td>0.74998</td>
+<td>0.962026</td>
+<td>0.81331</td>
+</tr>
+<tr>
+<td>KNN</td>
+<td>0.998318</td>
+<td>0.509715</td>
+<td>0.81709</td>
+<td>0.62733</td>
+<td>0.914223</td>
+<td>0.62561</td>
+</tr>
+</tbody>
+</table>
+<p>The above Jupyter notebook was my individual contribution to the group project along with creating dataset visualizations in the <a href="/projects/fraud-predictor-full/">notebook report</a></p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>

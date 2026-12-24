@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yeat Large Language Model | Eric Spencer</title>
-<meta name="description" content="GPT-2 fine-tuned on Yeat&#x27;s public lyrics from Genius, generating new lyrics in the same voice.">
+<meta name="description" content="Yeat LLM lets you generate new song lyrics that are derived from all of Yeat&#x27;s public lyrics from Genius.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/yeat-llm/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Yeat Large Language Model | Eric Spencer">
-<meta property="og:description" content="GPT-2 fine-tuned on Yeat&#x27;s public lyrics from Genius, generating new lyrics in the same voice.">
+<meta property="og:description" content="Yeat LLM lets you generate new song lyrics that are derived from all of Yeat&#x27;s public lyrics from Genius.">
 <meta property="og:url" content="https://ericspencer.us/projects/yeat-llm/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-yeat-llm.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Yeat Large Language Model | Eric Spencer">
-<meta name="twitter:description" content="GPT-2 fine-tuned on Yeat&#x27;s public lyrics from Genius, generating new lyrics in the same voice.">
+<meta name="twitter:description" content="Yeat LLM lets you generate new song lyrics that are derived from all of Yeat&#x27;s public lyrics from Genius.">
 <meta property="linkedin:title" content="Yeat Large Language Model | Eric Spencer">
-<meta property="linkedin:description" content="GPT-2 fine-tuned on Yeat&#x27;s public lyrics from Genius, generating new lyrics in the same voice.">
+<meta property="linkedin:description" content="Yeat LLM lets you generate new song lyrics that are derived from all of Yeat&#x27;s public lyrics from Genius.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"Yeat Large Language Model",
-"description":"Fine tuning GPT-2 to talk like Yeat",
-"url":"https://ericspencer.us/projects/yeat-llm/",
-"image":"https://ericspencer.us/assets/og/projects-yeat-llm.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2026-01-14",
-"mainEntityOfPage":"https://ericspencer.us/projects/yeat-llm/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Yeat Large Language Model","description":"Yeat LLM lets you generate new song lyrics that are derived from all of Yeat's public lyrics from Genius.","url":"https://ericspencer.us/projects/yeat-llm/","image":"https://ericspencer.us/assets/og/projects-yeat-llm.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2026-01-14","mainEntityOfPage":"https://ericspencer.us/projects/yeat-llm/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"Yeat Large Language Model"}]}]}
 </script>
 <style>
 :root{
@@ -143,33 +135,31 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">Yeat Large Language Model<span class="ln"></span></h1>
-<p class="meta">Fine tuning GPT-2 to talk like Yeat</p>
+<p class="meta"><time datetime="2026-01-14">2026-01-14</time></p>
 <p class="meta">repo: <a href="https://github.com/EricSpencer00/yeat-llm" target="_blank" rel="noopener">https://github.com/EricSpencer00/yeat-llm</a></p>
 <hr class="dash">
-<p>Yeat LLM generates song lyrics from a model trained on all of Yeat's public lyrics from Genius. Sample output:</p>
-<pre class="code"><code>
-twizzy)
-It&#x27;s up
+<p>Yeat LLM lets you generate new song lyrics that are derived from all of Yeat's public lyrics from Genius. </p>
+<pre class="code"><code>twizzy)
+It's up
 I got so high (Yeah, yeah)
-I been going on snappin&#x27;, yeah
+I been going on snappin', yeah
 Yeah (Yeah, yeah)
 Up on the sky
-Goin&#x27; down (Goin&#x27; out)
-Up on the ceiling (Goin&#x27; up, goin&#x27;)
-Up off the coast (Goin&#x27; up, goin&#x27;)
-Goin&#x27; down, goin&#x27; down (Goin&#x27;)
-Goin&#x27; down (Goin&#x27;)
-Goin&#x27; down (Goin&#x27;)
-Goin&#x27; down, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27; down (Goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;)
-Goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin&#x27;, goin
-</code></pre>
-<p>Set up the Python environment as described <a href="https://github.com/EricSpencer00/yeat-llm/blob/main/README.md" target="_blank" rel="noopener">here</a>.</p>
-<p>Scraping needs a Genius API key. With the key in place, make requests via <a href="https://github.com/EricSpencer00/yeat-llm/blob/main/scrape_lyrics.py" target="_blank" rel="noopener">scrape_lyrics.py</a>, which writes the lyrics into the <code>/songs</code> directory. Then <a href="https://github.com/EricSpencer00/yeat-llm/blob/main/train_model.py" target="_blank" rel="noopener">train the model</a>. The trained model is queried through <a href="https://github.com/EricSpencer00/yeat-llm/blob/main/yeat_bot.py" target="_blank" rel="noopener">yeat_bot.py</a>.</p>
-<p>Neither the original lyrics nor the trained models are public, for copyright reasons. The same pipeline builds a model for a different artist by changing which artist is scraped.</p>
+Goin' down (Goin' out)
+Up on the ceiling (Goin' up, goin')
+Up off the coast (Goin' up, goin')
+Goin' down, goin' down (Goin')
+Goin' down (Goin')
+Goin' down (Goin')
+Goin' down, goin', goin', goin', goin', goin', goin', goin', goin' down (Goin', goin', goin', goin', goin', goin', goin')
+Goin', goin', goin', goin', goin', goin', goin', goin', goin', goin', goin', goin</code></pre>
+<p>Setup your Python environment as described <a href="https://github.com/EricSpencer00/yeat-llm/blob/main/README.md" target="_blank" rel="noopener">here</a>.</p>
+<p>Get a Genius API key to allow easy scraping from the site. Then, make requests via <a href="https://github.com/EricSpencer00/yeat-llm/blob/main/scrape_lyrics.py" target="_blank" rel="noopener">/scrape_lyrics.py</a>. Afterwards, all of your lyrics will be inside the /songs directory. Then, <a href="https://github.com/EricSpencer00/yeat-llm/blob/main/train_model.py" target="_blank" rel="noopener">train your model</a>. Your model can then be interacted with via <a href="https://github.com/EricSpencer00/yeat-llm/blob/main/yeat_bot.py" target="_blank" rel="noopener">yeat_bot.py</a>. </p>
+<p>None of the original lyrics or models I have were made public for copyright reasons. Create similar models for different artists by changing which artist you use. </p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>

@@ -21,7 +21,6 @@
     "publication_date": "2026-10-21",
     "url": "https://arxiv.org/abs/2610.29767",
     "doi": "10.48550/arXiv.2610.29767",
-    "summary": "Across 111 TLA+-Bench tasks, we examine whether lower scores after identifier renaming reveal memorization. Behavior-based grading shows that the score changes also reflect name-based grading and the cost of unfamiliar names. Renaming alone therefore does not isolate memorization.",
     "links": [
       {
         "label": "Paper on arXiv",
@@ -36,7 +35,12 @@
   {
     "id": "dirty-set",
     "title": "How the Dirty Set Moves: Characterizing Schedule Reuse in Incremental Sparse Matrix Multiplication",
-    "authors": ["Hunter Horne", "Eric Spencer", "Alex Henningfield", "Arslan Bisharat"],
+    "authors": [
+      "Hunter Horne",
+      "Eric Spencer",
+      "Alex Henningfield",
+      "Arslan Bisharat"
+    ],
     "year": 2026,
     "venue": "arXiv preprint, arXiv:2610.19489",
     "status": "Preprint",
@@ -44,17 +48,33 @@
     "publication_date": "2026-10-14",
     "url": "https://arxiv.org/abs/2610.19489",
     "doi": "10.48550/arXiv.2610.19489",
-    "summary": "In incremental sparse matrix multiplication, only a few input rows change per step, and we call those rows the dirty set. A direct column-wise incremental update beats a tiled executor that keeps its preparation and cached schedules in 779 of 837 workloads, and it is 2.1-8.2x faster than the best of eight full-recomputation codes. Tiling only pays off when tiles merge many entries into each output write.",
     "links": [
-      {"label": "Paper on arXiv", "url": "https://arxiv.org/abs/2610.19489"}
+      {
+        "label": "Paper on arXiv",
+        "url": "https://arxiv.org/abs/2610.19489"
+      }
     ],
-    "sources": ["https://arxiv.org/abs/2610.19489"],
+    "sources": [
+      "https://arxiv.org/abs/2610.19489"
+    ],
     "verified_on": "2026-10-19"
   },
   {
     "id": "tla-bench",
     "title": "TLA+-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA+ Specification Generation",
-    "authors": ["Arslan Bisharat", "Eric Spencer", "Brian Ortiz", "Khushboo Bhadauria", "Mujtaba Nazari", "Beatriz Santos", "Anisa Ramos", "TaiNing Wang", "George K. Thiruvathukal", "Konstantin Läufer", "Mohammed Abuhamad"],
+    "authors": [
+      "Arslan Bisharat",
+      "Eric Spencer",
+      "Brian Ortiz",
+      "Khushboo Bhadauria",
+      "Mujtaba Nazari",
+      "Beatriz Santos",
+      "Anisa Ramos",
+      "TaiNing Wang",
+      "George K. Thiruvathukal",
+      "Konstantin Läufer",
+      "Mohammed Abuhamad"
+    ],
     "year": 2026,
     "venue": "arXiv preprint, arXiv:2607.23425",
     "status": "Preprint",
@@ -62,19 +82,43 @@
     "publication_date": "2026-07-26",
     "url": "https://arxiv.org/abs/2607.23425",
     "doi": "10.48550/arXiv.2607.23425",
-    "summary": "We built a benchmark that checks generated specifications by running them. It contains 403 model-checked specifications and 897 parse-only specifications from 13 public repositories. On a fixed set of model outputs, changing the grading rules moves the measured correctness rate from 10.0% to 1.7%. The paper makes those choices explicit so that a reported score says what was actually checked.",
     "links": [
-      {"label": "Paper on arXiv", "url": "https://arxiv.org/abs/2607.23425"},
-      {"label": "Dataset, grader & model outputs", "url": "https://github.com/LUC-AI4FM/tla_benchmark/tree/reviewer-release"}
+      {
+        "label": "Paper on arXiv",
+        "url": "https://arxiv.org/abs/2607.23425"
+      },
+      {
+        "label": "Dataset, grader & model outputs",
+        "url": "https://github.com/LUC-AI4FM/tla_benchmark/tree/reviewer-release"
+      }
     ],
-    "sources": ["https://arxiv.org/abs/2607.23425", "https://ai4fm.cs.luc.edu/papers/tla-bench/", "https://github.com/LUC-AI4FM/tla_benchmark/tree/reviewer-release"],
+    "sources": [
+      "https://arxiv.org/abs/2607.23425",
+      "https://ai4fm.cs.luc.edu/papers/tla-bench/",
+      "https://github.com/LUC-AI4FM/tla_benchmark/tree/reviewer-release"
+    ],
     "verified_on": "2026-09-22"
   },
   {
     "id": "chattla-gpt-oss-paper",
-    "follow_up": {"date": "2026-10-29", "text": "I’m testing TLA-skills: a skill file with checker feedback. Passing SANY and TLC is a first check; the specification still needs to be non-vacuous and match the intended behavior.", "url": "https://luc-ai4fm.github.io/tla-skills/", "label": "TLA-skills and results"},
+    "follow_up": {
+      "date": "2026-10-29",
+      "text": "I’m testing TLA-skills: a skill file with checker feedback. Passing SANY and TLC is a first check; the specification still needs to be non-vacuous and match the intended behavior.",
+      "url": "https://luc-ai4fm.github.io/tla-skills/",
+      "label": "TLA-skills and results"
+    },
     "title": "TLA-Prover: Verifiable TLA+ Specification Synthesis via Preference-Optimized Low-Rank Adaptation",
-    "authors": ["Eric Spencer", "Arslan Bisharat", "Brian Ortiz", "Mujtaba Nazari", "Khushboo Bhadauria", "TaiNing Wang", "George K. Thiruvathukal", "Konstantin Läufer", "Mohammed Abuhamad"],
+    "authors": [
+      "Eric Spencer",
+      "Arslan Bisharat",
+      "Brian Ortiz",
+      "Mujtaba Nazari",
+      "Khushboo Bhadauria",
+      "TaiNing Wang",
+      "George K. Thiruvathukal",
+      "Konstantin Läufer",
+      "Mohammed Abuhamad"
+    ],
     "year": 2026,
     "venue": "ICSOFT 2026, pp. 627–636",
     "status": "Published",
@@ -82,21 +126,48 @@
     "publication_date": "2026",
     "url": "https://arxiv.org/abs/2606.06133",
     "doi": "10.5220/0015234600004088",
-    "summary": "We trained a 20-billion-parameter model to generate TLA+ specifications, using supervised fine-tuning followed by repair-based reinforcement learning with TLC feedback. The paper reports 9 of 30 held-out problems passing both model checking and the Diamond check, which tests whether an altered invariant produces a violation. These are results for the paper's benchmark and evaluation procedure; they do not establish correctness on arbitrary systems.",
     "links": [
-      {"label": "Published paper", "url": "https://doi.org/10.5220/0015234600004088"},
-      {"label": "Preprint", "url": "https://arxiv.org/abs/2606.06133"},
-      {"label": "Training code", "url": "https://github.com/LUC-AI4FM/TLA-Prove"},
-      {"label": "ChatTLA model", "url": "https://huggingface.co/EricSpencer00/chattla-20b"},
-      {"label": "Training data & benchmark notes", "url": "/projects/chattla-dataset/"}
+      {
+        "label": "Published paper",
+        "url": "https://doi.org/10.5220/0015234600004088"
+      },
+      {
+        "label": "Preprint",
+        "url": "https://arxiv.org/abs/2606.06133"
+      },
+      {
+        "label": "Training code",
+        "url": "https://github.com/LUC-AI4FM/TLA-Prove"
+      },
+      {
+        "label": "ChatTLA model",
+        "url": "https://huggingface.co/EricSpencer00/chattla-20b"
+      },
+      {
+        "label": "Training data & benchmark",
+        "url": "https://github.com/EricSpencer00/chattla-dataset-anon"
+      }
     ],
-    "sources": ["https://api.crossref.org/works/10.5220/0015234600004088", "https://arxiv.org/abs/2606.06133", "https://github.com/LUC-AI4FM/TLA-Prove"],
+    "sources": [
+      "https://api.crossref.org/works/10.5220/0015234600004088",
+      "https://arxiv.org/abs/2606.06133",
+      "https://github.com/LUC-AI4FM/TLA-Prove"
+    ],
     "verified_on": "2026-09-22"
   },
   {
     "id": "eric-paper",
     "title": "Can LLMs Write Correct TLA+ Specifications? Evaluating Natural-Language-to-TLA+ Generation",
-    "authors": ["Arslan Bisharat", "Brian Ortiz", "Eric Spencer", "Khushboo Bhadauria", "TaiNing Wang", "George K. Thiruvathukal", "Konstantin Läufer", "Mohammed Abuhamad"],
+    "authors": [
+      "Arslan Bisharat",
+      "Brian Ortiz",
+      "Eric Spencer",
+      "Khushboo Bhadauria",
+      "TaiNing Wang",
+      "George K. Thiruvathukal",
+      "Konstantin Läufer",
+      "Mohammed Abuhamad"
+    ],
     "year": 2026,
     "venue": "ICSOFT 2026, pp. 39–50",
     "status": "Published",
@@ -104,13 +175,25 @@
     "publication_date": "2026",
     "url": "https://arxiv.org/abs/2606.05792",
     "doi": "10.5220/0015070400004088",
-    "summary": "We evaluated 30 language models against a corpus of 205 TLA+ specifications, checking their output with SANY and TLC. The study found a substantial gap between producing valid syntax and satisfying the modeled properties: the best reported rates were 26.6% and 8.6%, respectively. Larger models did not consistently do better. This evaluation motivated the later work on verifier feedback during training.",
     "links": [
-      {"label": "Published paper", "url": "https://doi.org/10.5220/0015070400004088"},
-      {"label": "Preprint", "url": "https://arxiv.org/abs/2606.05792"},
-      {"label": "FormaLLM code & corpus", "url": "https://github.com/LUC-AI4FM/FormaLLM"}
+      {
+        "label": "Published paper",
+        "url": "https://doi.org/10.5220/0015070400004088"
+      },
+      {
+        "label": "Preprint",
+        "url": "https://arxiv.org/abs/2606.05792"
+      },
+      {
+        "label": "FormaLLM code & corpus",
+        "url": "https://github.com/LUC-AI4FM/FormaLLM"
+      }
     ],
-    "sources": ["https://api.crossref.org/works/10.5220/0015070400004088", "https://arxiv.org/abs/2606.05792", "https://ai4fm.cs.luc.edu/papers/llm-tla-evaluation/"],
+    "sources": [
+      "https://api.crossref.org/works/10.5220/0015070400004088",
+      "https://arxiv.org/abs/2606.05792",
+      "https://ai4fm.cs.luc.edu/papers/llm-tla-evaluation/"
+    ],
     "verified_on": "2026-09-22"
   }
 ]

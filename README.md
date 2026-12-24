@@ -66,6 +66,13 @@ python3 scripts/check_project_pages.py --fix   # rewrite mirrors from the page
 many words were the mirror's own, so a copy that was edited by hand is not lost
 without a word.
 
+## Retired writeups
+
+`content/retired-pages.txt` lists project pages taken down because their text
+was AI-generated. `scripts/build_legacy_redirects.py` turns each one into a
+noindex redirect to the project itself. To bring a page back, write it and
+delete its line.
+
 ## Blog workflow
 
 Write posts as `content/blog/your-slug.md` with front matter:

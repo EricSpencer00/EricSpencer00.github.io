@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GluCoPilot | Eric Spencer</title>
-<meta name="description" content="A glucose insights app that reads several health sources, built on gpt-oss-120b for the September 2025 OpenAI hackathon.">
+<meta name="description" content="GluCoPilot taps into multiple health sources to provide insights on your glucose numbers. Built for the September 2025 OpenAI hackathon.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/glucopilot/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="GluCoPilot | Eric Spencer">
-<meta property="og:description" content="A glucose insights app that reads several health sources, built on gpt-oss-120b for the September 2025 OpenAI hackathon.">
+<meta property="og:description" content="GluCoPilot taps into multiple health sources to provide insights on your glucose numbers. Built for the September 2025 OpenAI hackathon.">
 <meta property="og:url" content="https://ericspencer.us/projects/glucopilot/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-glucopilot.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="GluCoPilot | Eric Spencer">
-<meta name="twitter:description" content="A glucose insights app that reads several health sources, built on gpt-oss-120b for the September 2025 OpenAI hackathon.">
+<meta name="twitter:description" content="GluCoPilot taps into multiple health sources to provide insights on your glucose numbers. Built for the September 2025 OpenAI hackathon.">
 <meta property="linkedin:title" content="GluCoPilot | Eric Spencer">
-<meta property="linkedin:description" content="A glucose insights app that reads several health sources, built on gpt-oss-120b for the September 2025 OpenAI hackathon.">
+<meta property="linkedin:description" content="GluCoPilot taps into multiple health sources to provide insights on your glucose numbers. Built for the September 2025 OpenAI hackathon.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"GluCoPilot",
-"description":"AI Glucose Insights App",
-"url":"https://ericspencer.us/projects/glucopilot/",
-"image":"https://ericspencer.us/assets/og/projects-glucopilot.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-09-11",
-"mainEntityOfPage":"https://ericspencer.us/projects/glucopilot/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"GluCoPilot","description":"GluCoPilot taps into multiple health sources to provide insights on your glucose numbers. Built for the September 2025 OpenAI hackathon.","url":"https://ericspencer.us/projects/glucopilot/","image":"https://ericspencer.us/assets/og/projects-glucopilot.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-09-11","mainEntityOfPage":"https://ericspencer.us/projects/glucopilot/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"GluCoPilot"}]}]}
 </script>
 <style>
 :root{
@@ -143,20 +135,19 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">GluCoPilot<span class="ln"></span></h1>
-<p class="meta">AI Glucose Insights App</p>
+<p class="meta"><time datetime="2025-09-11">2025-09-11</time></p>
 <p class="meta">repo: <a href="https://github.com/EricSpencer00/GluCoPilot" target="_blank" rel="noopener">https://github.com/EricSpencer00/GluCoPilot</a></p>
 <hr class="dash">
-<p>GluCoPilot was built for the September 2025 OpenAI Hackathon for GPT-OSS:120b, which opened free inference on the model through HuggingFace. The hackathon was intended to produce fine-tuned use cases for the open-source model. Like many other entries, this one is a wrapper around the model rather than a fine-tune; the only tuning applied to 120b is prompt engineering.</p>
-<p>GluCoPilot draws on several health sources to produce commentary on a user's glucose readings across the day. Owners of a Dexcom-based continuous glucose monitor (a Stelo or a G7, for example) can pull live data through the manufacturer's APIs. The app combines that with Apple Health and MyFitnessPal, then arranges the aggregate into a 24 hour time series that 120b analyzes. If glucose runs high at 4pm and the Apple Watch record shows little movement at that hour, the model suggests more activity in that window. If a Sprite at 7pm did not cause a spike because of the activity that preceded it, the model notes that too.</p>
-<p>This is a research prototype, not medical advice and not a tool for dosing, treatment, or emergency decisions.</p>
-<p>In practice the app is limited by how little data reaches it. Logging is the hurdle: a CGM and an Apple Watch record themselves, while MyFitnessPal depends on manual entry and carries missing and inaccurate values. Food bought without a label or a barcode has no nutritional record to look up at all.</p>
-<p>On the architecture. The project started as React Native with a Python backend, using the Dexcom library pydexcom. Apple Health integration, among other things, prompted a move to Swift with a lighter Python backend. The Swift frontend authenticates through Dexcom OAuth, and the backend makes rate-limited API calls to the HuggingFace inference servers. Apple Health, Dexcom, and MyFitnessPal data aggregate on the frontend once those services are connected. A single JSON prompt carrying roughly 100k tokens of context then goes to the model.</p>
-<p>The output is too general in some cases: because the model is forced to always return five results, it produces one or two useful insights and then repeats boilerplate suggestions.</p>
-<p>Devpost submission: <a href="https://devpost.com/software/glucopilot" target="_blank" rel="noopener">https://devpost.com/software/glucopilot</a></p>
+<p>During the September 2025 OpenAI Hackathon for GPT-OSS:120b, they opened up inference to the model on HuggingFace for free. The hackathon had the intention of producing fine-tuned use cases for the oss model. I, along with many other contestants, just treated the hackathon as an opportunity to make an AI wrapper project. The only fine tuning I did with 120b was some prompt engineering.</p>
+<p>GluCoPilot is an app that taps into multiple health sources to provide insights on your glucose numbers throughout the day. Users with a Dexcom-based continuous glucose monitor (CGMs such as Stelo or g7) can access their live data through the company's APIs. The app uses this data source along with others, such as Apple Health and MyFitnessPal, to aggregate all of a user's health data. Then, this data is time series'd into a 24 hour window that 120b can analyze and provide suggestions for improvement. For example, if a user's glucose is too high at 4pm, and your Apple Watch shows little activity during that time, the AI insights will suggest more activity during that time. If you drank a Sprite at 7pm and managed to not spike your glucose due to the amount of activity you did, the AI will recognize it and applaude you. </p>
+<p>Now, in practice the app would have flaws due to the entire architecture not being provided enough data. The problem with data logging and tracking for things like food is that the act of logging is a hurdle. CGMs and Apple Watches are perfect UX, while MyFitnessPal suffers from missing and inaccurate data. If you're trying to eat healthier and cleaner, the things you buy likely don't have labels or barcodes to identify their nutritional makeup. </p>
+<p>To get further into the architecture. The App started off as a React Native project with a Python backend (utilizing my favorite Dexcom library, pydexcom). However, I wanted Apple Health integration among other things, so I switched to Swift and lighter Python backend. 
+In a nutshell, the frontend Swift would authenticate using Dexcom OAuth and the backend would use rate limited API calls to the HuggingFace inference servers. All Apple Health, Dexcom, and MyFitnessPal data would aggregate itself on the frontend after adding those services. Then, a single JSON prompt with about 100k tokens of context would be sent to the AI for analysis. I would rate the accuracy of the AI at about 65%. It was too general in some cases. Since I forced it to always return 5 results, it gave 1 or 2 good insights and then the same boilerplate suggestions afterwards.</p>
+<p>See my Devpost submission here: <a href="https://devpost.com/software/glucopilot" target="_blank" rel="noopener">https://devpost.com/software/glucopilot</a></p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>

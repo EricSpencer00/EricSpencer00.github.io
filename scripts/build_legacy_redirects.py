@@ -15,6 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://ericspencer.us"
+RETIRED = ROOT / "content" / "retired-pages.txt"
+# Not the "redirect stub" marker: that one means "a copy of a page that still
+# exists", and the sitemap lists the page a stub points at.
+RETIRED_MARKER = "<!-- retired page -->"
 
 HUBS = {
     ROOT / "projects.html": ("Projects | Eric Spencer", "/projects/"),
@@ -53,6 +57,43 @@ def redirect(title: str, path: str) -> str:
 '''
 
 
+def retired_pages() -> list[tuple[str, str, str]]:
+    """(slug, title, destination) for each writeup that was taken down."""
+    pages = []
+    for number, line in enumerate(RETIRED.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = [part.strip() for part in line.split("|")]
+        if (len(parts) != 3 or not all(parts)
+                or not parts[2].startswith(("/", "https://"))):
+            raise ValueError(f"retired-pages.txt line {number} must be slug|title|destination")
+        pages.append((parts[0], parts[1], parts[2]))
+    return pages
+
+
+def retired(slug: str, title: str, destination: str) -> str:
+    """A noindex page at the old address that sends the visitor onward."""
+    safe_title = html.escape(title)
+    safe_destination = html.escape(destination, quote=True)
+    return f'''<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{safe_title} | Eric Spencer</title>
+<meta name="description" content="{safe_title} has moved.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{SITE}/projects/{slug}/">
+<meta http-equiv="refresh" content="0; url={safe_destination}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{RETIRED_MARKER}
+</head><body><main>
+<h1>{safe_title}</h1>
+<p>This page has moved to <a href="{safe_destination}">{safe_destination}</a>.</p>
+<script>location.replace({destination!r});</script>
+</main></body></html>
+'''
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -72,6 +113,16 @@ def main() -> int:
             if not args.check:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(redirect(title, target), encoding="utf-8")
+    for slug, title, destination in retired_pages():
+        path = ROOT / "projects" / slug / "index.html"
+        actual = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+        refresh = f'content="0; url={html.escape(destination, quote=True)}"'
+        if RETIRED_MARKER in actual and refresh in actual:
+            continue
+        stale.append(path)
+        if not args.check:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(retired(slug, title, destination), encoding="utf-8")
     if stale and args.check:
         print(
             "legacy hub redirects are stale:\n"

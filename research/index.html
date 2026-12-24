@@ -160,7 +160,6 @@
         }
       ],
       "datePublished": "2026-10-21",
-      "description": "Across 111 TLA+-Bench tasks, we examine whether lower scores after identifier renaming reveal memorization. Behavior-based grading shows that the score changes also reflect name-based grading and the cost of unfamiliar names. Renaming alone therefore does not isolate memorization.",
       "isPartOf": {
         "@type": "CreativeWork",
         "name": "arXiv preprint, arXiv:2610.29767"
@@ -202,7 +201,6 @@
         }
       ],
       "datePublished": "2026-10-14",
-      "description": "In incremental sparse matrix multiplication, only a few input rows change per step, and we call those rows the dirty set. A direct column-wise incremental update beats a tiled executor that keeps its preparation and cached schedules in 779 of 837 workloads, and it is 2.1-8.2x faster than the best of eight full-recomputation codes. Tiling only pays off when tiles merge many entries into each output write.",
       "isPartOf": {
         "@type": "CreativeWork",
         "name": "arXiv preprint, arXiv:2610.19489"
@@ -272,7 +270,6 @@
         }
       ],
       "datePublished": "2026-07-26",
-      "description": "We built a benchmark that checks generated specifications by running them. It contains 403 model-checked specifications and 897 parse-only specifications from 13 public repositories. On a fixed set of model outputs, changing the grading rules moves the measured correctness rate from 10.0% to 1.7%. The paper makes those choices explicit so that a reported score says what was actually checked.",
       "isPartOf": {
         "@type": "CreativeWork",
         "name": "arXiv preprint, arXiv:2607.23425"
@@ -334,7 +331,6 @@
         }
       ],
       "datePublished": "2026",
-      "description": "We trained a 20-billion-parameter model to generate TLA+ specifications, using supervised fine-tuning followed by repair-based reinforcement learning with TLC feedback. The paper reports 9 of 30 held-out problems passing both model checking and the Diamond check, which tests whether an altered invariant produces a violation. These are results for the paper's benchmark and evaluation procedure; they do not establish correctness on arbitrary systems.",
       "isPartOf": {
         "@type": "CreativeWork",
         "name": "ICSOFT 2026, pp. 627–636"
@@ -392,7 +388,6 @@
         }
       ],
       "datePublished": "2026",
-      "description": "We evaluated 30 language models against a corpus of 205 TLA+ specifications, checking their output with SANY and TLC. The study found a substantial gap between producing valid syntax and satisfying the modeled properties: the best reported rates were 26.6% and 8.6%, respectively. Larger models did not consistently do better. This evaluation motivated the later work on verifier feedback during training.",
       "isPartOf": {
         "@type": "CreativeWork",
         "name": "ICSOFT 2026, pp. 39–50"
@@ -562,48 +557,42 @@ gtag('config', 'G-30FQRTZWJ8');
 </script>
 </head><body class="portfolio-page"><div class="wrap">
 <p class="name-hero">Eric Spencer</p>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/" class="active">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/" class="active">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
 <main>
 <h1 class="page-title">Publications</h1>
 <p class="lead">Papers, talks, and tools from the <a href="https://ai4fm.cs.luc.edu/" target="_blank" rel="noopener">AI4FM / FMitF group</a> at Loyola University Chicago.</p>
-<p>I work on generating TLA+ specifications with language models and checking what those models actually get right. The papers below cover evaluation, training with model-checker feedback, and the datasets needed to reproduce the results. For runnable examples, see my <a href="/projects/tla-plus/">TLA+ projects and tools</a>.</p>
 <h2 id="papers">Papers<span class="ln"></span></h2>
 <!-- BEGIN GENERATED PUBLICATIONS -->
 <article class="publication" id="alias">
 <h3>ALIAS: Evaluating Performance and Memorization in LLM-Written TLA+ Specifications</h3>
 <p class="small">Arslan Bisharat, Mujtaba Nazari, Khushboo Bhadauria, Brian Ortiz, Eric Spencer, Beatriz Santos, TaiNing Wang, George K. Thiruvathukal, Konstantin Läufer, Mohammed Abuhamad.</p>
 <p class="small">2026 · arXiv preprint, arXiv:2610.29767 · Coauthor. <a href="https://doi.org/10.48550/arXiv.2610.29767">DOI: 10.48550/arXiv.2610.29767</a></p>
-<p>Across 111 TLA+-Bench tasks, we examine whether lower scores after identifier renaming reveal memorization. Behavior-based grading shows that the score changes also reflect name-based grading and the cost of unfamiliar names. Renaming alone therefore does not isolate memorization.</p>
 <p class="linkrow"><a href="https://arxiv.org/abs/2610.29767">Paper on arXiv</a></p>
 </article>
 <article class="publication" id="dirty-set">
 <h3>How the Dirty Set Moves: Characterizing Schedule Reuse in Incremental Sparse Matrix Multiplication</h3>
 <p class="small">Hunter Horne, Eric Spencer, Alex Henningfield, Arslan Bisharat.</p>
 <p class="small">2026 · arXiv preprint, arXiv:2610.19489 · Coauthor. <a href="https://doi.org/10.48550/arXiv.2610.19489">DOI: 10.48550/arXiv.2610.19489</a></p>
-<p>In incremental sparse matrix multiplication, only a few input rows change per step, and we call those rows the dirty set. A direct column-wise incremental update beats a tiled executor that keeps its preparation and cached schedules in 779 of 837 workloads, and it is 2.1-8.2x faster than the best of eight full-recomputation codes. Tiling only pays off when tiles merge many entries into each output write.</p>
 <p class="linkrow"><a href="https://arxiv.org/abs/2610.19489">Paper on arXiv</a></p>
 </article>
 <article class="publication" id="tla-bench">
 <h3>TLA+-Bench: An Execution-Grounded Benchmark and Dataset for Natural-Language to TLA+ Specification Generation</h3>
 <p class="small">Arslan Bisharat, Eric Spencer, Brian Ortiz, Khushboo Bhadauria, Mujtaba Nazari, Beatriz Santos, Anisa Ramos, TaiNing Wang, George K. Thiruvathukal, Konstantin Läufer, Mohammed Abuhamad.</p>
 <p class="small">2026 · arXiv preprint, arXiv:2607.23425 · Coauthor. <a href="https://doi.org/10.48550/arXiv.2607.23425">DOI: 10.48550/arXiv.2607.23425</a></p>
-<p>We built a benchmark that checks generated specifications by running them. It contains 403 model-checked specifications and 897 parse-only specifications from 13 public repositories. On a fixed set of model outputs, changing the grading rules moves the measured correctness rate from 10.0% to 1.7%. The paper makes those choices explicit so that a reported score says what was actually checked.</p>
 <p class="linkrow"><a href="https://arxiv.org/abs/2607.23425">Paper on arXiv</a> · <a href="https://github.com/LUC-AI4FM/tla_benchmark/tree/reviewer-release">Dataset, grader &amp; model outputs</a></p>
 </article>
 <article class="publication" id="chattla-gpt-oss-paper">
 <h3>TLA-Prover: Verifiable TLA+ Specification Synthesis via Preference-Optimized Low-Rank Adaptation</h3>
 <p class="small">Eric Spencer, Arslan Bisharat, Brian Ortiz, Mujtaba Nazari, Khushboo Bhadauria, TaiNing Wang, George K. Thiruvathukal, Konstantin Läufer, Mohammed Abuhamad.</p>
 <p class="small">2026 · ICSOFT 2026, pp. 627–636 · First author. <a href="https://doi.org/10.5220/0015234600004088">DOI: 10.5220/0015234600004088</a></p>
-<p>We trained a 20-billion-parameter model to generate TLA+ specifications, using supervised fine-tuning followed by repair-based reinforcement learning with TLC feedback. The paper reports 9 of 30 held-out problems passing both model checking and the Diamond check, which tests whether an altered invariant produces a violation. These are results for the paper&#x27;s benchmark and evaluation procedure; they do not establish correctness on arbitrary systems.</p>
-<p class="linkrow"><a href="https://doi.org/10.5220/0015234600004088">Published paper</a> · <a href="https://arxiv.org/abs/2606.06133">Preprint</a> · <a href="https://github.com/LUC-AI4FM/TLA-Prove">Training code</a> · <a href="https://huggingface.co/EricSpencer00/chattla-20b">ChatTLA model</a> · <a href="/projects/chattla-dataset/">Training data &amp; benchmark notes</a></p>
+<p class="linkrow"><a href="https://doi.org/10.5220/0015234600004088">Published paper</a> · <a href="https://arxiv.org/abs/2606.06133">Preprint</a> · <a href="https://github.com/LUC-AI4FM/TLA-Prove">Training code</a> · <a href="https://huggingface.co/EricSpencer00/chattla-20b">ChatTLA model</a> · <a href="https://github.com/EricSpencer00/chattla-dataset-anon">Training data &amp; benchmark</a></p>
 <p><strong>Follow-up · 2026-10-29</strong> I’m testing TLA-skills: a skill file with checker feedback. Passing SANY and TLC is a first check; the specification still needs to be non-vacuous and match the intended behavior. <a href="https://luc-ai4fm.github.io/tla-skills/">TLA-skills and results</a></p>
 </article>
 <article class="publication" id="eric-paper">
 <h3>Can LLMs Write Correct TLA+ Specifications? Evaluating Natural-Language-to-TLA+ Generation</h3>
 <p class="small">Arslan Bisharat, Brian Ortiz, Eric Spencer, Khushboo Bhadauria, TaiNing Wang, George K. Thiruvathukal, Konstantin Läufer, Mohammed Abuhamad.</p>
 <p class="small">2026 · ICSOFT 2026, pp. 39–50 · Coauthor. <a href="https://doi.org/10.5220/0015070400004088">DOI: 10.5220/0015070400004088</a></p>
-<p>We evaluated 30 language models against a corpus of 205 TLA+ specifications, checking their output with SANY and TLC. The study found a substantial gap between producing valid syntax and satisfying the modeled properties: the best reported rates were 26.6% and 8.6%, respectively. Larger models did not consistently do better. This evaluation motivated the later work on verifier feedback during training.</p>
 <p class="linkrow"><a href="https://doi.org/10.5220/0015070400004088">Published paper</a> · <a href="https://arxiv.org/abs/2606.05792">Preprint</a> · <a href="https://github.com/LUC-AI4FM/FormaLLM">FormaLLM code &amp; corpus</a></p>
 </article>
 <!-- END GENERATED PUBLICATIONS -->
@@ -612,7 +601,7 @@ gtag('config', 'G-30FQRTZWJ8');
 <div class="news"><span class="d">2026-04-11</span><span class="t">Co-author on the <b>GSIRS 2026</b> poster about systematic evaluation of LLM&rarr;TLA+ synthesis. <a href="https://ai4fm.cs.luc.edu/posts/gsirs-llm-tla-poster-2026/" target="_blank" rel="noopener" class="pill">[link]</a></span></div>
 <h2 id="models">Models &amp; Datasets<span class="ln"></span></h2>
 <div class="news"><span class="d">2026</span><span class="t"><a href="https://huggingface.co/EricSpencer00/chattla-20b"><b>chattla-20b model and model card</b></a> &mdash; the ChatTLA model release on Hugging Face. See the card for checkpoint details and the <a href="#chattla-gpt-oss-paper">TLA-Prover paper</a> for its reported evaluation.</span></div>
-<div class="news"><span class="d">2026</span><span class="t"><a href="/projects/chattla-dataset/"><b>ChatTLA+ training corpus and benchmark</b></a> &mdash; an explanation of the 209-row SFT corpus and 30-problem benchmark. The <a href="https://github.com/EricSpencer00/chattla-dataset-anon">dataset repository</a> retains its review-era anonymized name.</span></div>
+<div class="news"><span class="d">2026</span><span class="t"><a href="https://github.com/EricSpencer00/chattla-dataset-anon"><b>ChatTLA+ training corpus and benchmark</b></a> &mdash; 209-row SFT corpus and 30-problem benchmark.</span></div>
 <div class="news"><span class="d">2026</span><span class="t"><a href="https://github.com/LUC-AI4FM/tla_benchmark/tree/reviewer-release"><b>TLA+-Bench dataset and reproduction code</b></a> &mdash; the separate 1,300-specification release used in <a href="#tla-bench">TLA+-Bench</a>.</span></div>
 <h2 id="tools">Tools<span class="ln"></span></h2>
 <div class="news"><span class="d">2026</span><span class="t"><b>FormaLLM</b> &mdash; toolkit for evaluating LLMs on formal-specification synthesis. <a href="https://github.com/LUC-AI4FM/FormaLLM" target="_blank" rel="noopener" class="pill">[repo]</a></span></div>

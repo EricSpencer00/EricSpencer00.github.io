@@ -2,8 +2,8 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A ~/.zshrc walkthrough | Eric Spencer</title>
-<meta name="description" content="A line-by-line walkthrough of the .zshrc that runs every time a terminal opens on a MacBook Pro.">
+<title>My ~/.zshrc file | Eric Spencer</title>
+<meta name="description" content="My ~/.zshrc file, ran every time that I open a terminal on my Macbook Pro.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/my-zshrc/">
@@ -12,34 +12,26 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
-<meta property="og:title" content="A ~/.zshrc walkthrough | Eric Spencer">
-<meta property="og:description" content="A line-by-line walkthrough of the .zshrc that runs every time a terminal opens on a MacBook Pro.">
+<meta property="og:title" content="My ~/.zshrc file | Eric Spencer">
+<meta property="og:description" content="My ~/.zshrc file, ran every time that I open a terminal on my Macbook Pro.">
 <meta property="og:url" content="https://ericspencer.us/projects/my-zshrc/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-my-zshrc.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A ~/.zshrc walkthrough | Eric Spencer — ericspencer.us">
+<meta property="og:image:alt" content="My ~/.zshrc file | Eric Spencer — ericspencer.us">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ericspencer.us/assets/og/projects-my-zshrc.jpg">
-<meta name="twitter:image:alt" content="A ~/.zshrc walkthrough | Eric Spencer — ericspencer.us">
+<meta name="twitter:image:alt" content="My ~/.zshrc file | Eric Spencer — ericspencer.us">
 <meta property="linkedin:image" content="https://ericspencer.us/assets/og/projects-my-zshrc.jpg">
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="A ~/.zshrc walkthrough | Eric Spencer">
-<meta name="twitter:description" content="A line-by-line walkthrough of the .zshrc that runs every time a terminal opens on a MacBook Pro.">
-<meta property="linkedin:title" content="A ~/.zshrc walkthrough | Eric Spencer">
-<meta property="linkedin:description" content="A line-by-line walkthrough of the .zshrc that runs every time a terminal opens on a MacBook Pro.">
+<meta name="twitter:title" content="My ~/.zshrc file | Eric Spencer">
+<meta name="twitter:description" content="My ~/.zshrc file, ran every time that I open a terminal on my Macbook Pro.">
+<meta property="linkedin:title" content="My ~/.zshrc file | Eric Spencer">
+<meta property="linkedin:description" content="My ~/.zshrc file, ran every time that I open a terminal on my Macbook Pro.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"A ~/.zshrc walkthrough",
-"description":"Runs every time a terminal opens",
-"url":"https://ericspencer.us/projects/my-zshrc/",
-"image":"https://ericspencer.us/assets/og/projects-my-zshrc.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-03-20",
-"mainEntityOfPage":"https://ericspencer.us/projects/my-zshrc/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"My ~/.zshrc file","description":"My ~/.zshrc file, ran every time that I open a terminal on my Macbook Pro.","url":"https://ericspencer.us/projects/my-zshrc/","image":"https://ericspencer.us/assets/og/projects-my-zshrc.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-03-20","mainEntityOfPage":"https://ericspencer.us/projects/my-zshrc/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"My ~/.zshrc file"}]}]}
 </script>
 <style>
 :root{
@@ -143,67 +135,65 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
-<h1 class="article-title">A ~/.zshrc walkthrough<span class="ln"></span></h1>
-<p class="meta">Runs every time a terminal opens</p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
+<h1 class="article-title">My ~/.zshrc file<span class="ln"></span></h1>
+<p class="meta"><time datetime="2025-03-20">2025-03-20</time></p>
 <hr class="dash">
-<p>Runs every time a terminal opens on a MacBook Pro.</p>
-<pre class="code"><code>
-PROMPT=&#x27;%F{green}$USER%f $ &#x27;
-echo &quot;8b    d8  dP\&quot;Yb   88888 88
-88b  d88 dP   Yb     88 88
-88YbdP88 Yb   dP o.  88 88
-88 YY 88  YbodP  \&quot;bod8\&quot; 88\n&quot;
+<p>Ran every time that I open a terminal on my Macbook Pro.</p>
+<pre class="code"><code>PROMPT='%F{green}$USER%f $ '
+echo "8b    d8  dP\"Yb   88888 88 
+88b  d88 dP   Yb     88 88 
+88YbdP88 Yb   dP o.  88 88 
+88 YY 88  YbodP  \"bod8\" 88 \n"
 
 # Customized shell prompt in PS1
-export PS1=&quot;%F{28}$USER%F{reset} %# &quot;
+export PS1="%F{28}$USER%F{reset} %# "
 
 # Ruby Gems PATH
-export PATH=&quot;/usr/local/lib/ruby/gems/3.3.0/bin:$PATH&quot;
+export PATH="/usr/local/lib/ruby/gems/3.3.0/bin:$PATH"
 
 # Configure GPG for terminal
 export GPG_TTY=$(tty)
 
 # Android SDK and platform-tools PATH configuration
 export ANDROID_HOME=$HOME/Library/Android/sdk
-export PATH=&quot;$ANDROID_HOME/platform-tools:$ANDROID_HOME/tools:$ANDROID_HOME/tools/bin:$PATH&quot;
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/tools:$ANDROID_HOME/tools/bin:$PATH"
 
 # Java environment configuration
 export JAVA_HOME=$(/usr/libexec/java_home -v 21)
-export PATH=&quot;$JAVA_HOME/bin:$PATH&quot;
+export PATH="$JAVA_HOME/bin:$PATH"
 
 # Combine Android SDK and Java paths into a single line
-export PATH=&quot;$ANDROID_HOME/platform-tools:$ANDROID_HOME/tools:$JAVA_HOME/bin:$PATH&quot;
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/tools:$JAVA_HOME/bin:$PATH"
 
 # Useful aliases for common commands
-alias gs=&#x27;git status&#x27;
-alias gp=&#x27;git pull --rebase&#x27;
-alias ..=&#x27;cd ..&#x27;
-alias c=&#x27;clear&#x27;
-alias ls=&#x27;ls --color=auto&#x27;
-alias gpt=&#x27;cd ~/Documents/Github/Project &amp;&amp; source venv/bin/activate &amp;&amp; python3 gpt.py&#x27;
-alias py=&#x27;python3 -m venv venv&#x27;
-alias v=&#x27;source venv/bin/activate&#x27;
+alias gs='git status'
+alias gp='git pull --rebase'
+alias ..='cd ..'
+alias c='clear'
+alias ls='ls --color=auto'
+alias gpt='cd ~/Documents/Github/Project &amp;&amp; source venv/bin/activate &amp;&amp; python3 gpt.py'
+alias py='python3 -m venv venv'
+alias v='source venv/bin/activate'
 
-# Color settings for &#x27;ls&#x27; command
-export LSCOLORS=&quot;GxFxCxDxBxegedabagaced&quot;
+# Color settings for 'ls' command
+export LSCOLORS="GxFxCxDxBxegedabagaced"
 
 # Google Cloud SDK PATH
-export PATH=&quot;$PATH:$HOME/google-cloud-sdk/bin&quot;
+export PATH="$PATH:$HOME/google-cloud-sdk/bin"
 
 # Include additional paths for npm global binaries
-export PATH=&quot;$HOME/.npm-global/bin:$PATH&quot;
+export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Python SSL Certificate
 export SSL_CERT_FILE=$(python -m certifi)
-export PATH=$HOME/.npm-global/bin:$PATH
-</code></pre>
-<p>Notes:</p>
+export PATH=$HOME/.npm-global/bin:$PATH</code></pre>
+<p>Notes: </p>
 <ul>
-<li><code>gpt.py</code> is a command-line client for ChatGPT, installable from <a href="https://github.com/EricSpencer00/TerminalGPT" target="_blank" rel="noopener">TerminalGPT</a>.</li>
-<li>The <code>gp</code> alias uses <code>git pull --rebase</code> rather than a merge pull.</li>
+<li>gpt.py is a CLI for ChatGPT. You can install it via <a href="https://github.com/EricSpencer00/TerminalGPT" target="_blank" rel="noopener">TerminalGPT</a></li>
+<li>You should use --rebase with git pull</li>
 </ul>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>

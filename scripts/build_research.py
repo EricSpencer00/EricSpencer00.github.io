@@ -43,7 +43,6 @@ def render_papers(papers: list[dict]) -> str:
             f'{escape(paper["role"])}. '
             f'<a href="https://doi.org/{escape(paper["doi"], quote=True)}">'
             f'DOI: {escape(paper["doi"])}</a></p>\n'
-            f'<p>{escape(paper["summary"])}</p>\n'
             f'<p class="linkrow">{links}</p>\n'
             f'{follow_up}</article>'
         )
@@ -67,7 +66,6 @@ def publication_schema(papers: list[dict]) -> dict:
                 for name in paper["authors"]
             ],
             "datePublished": paper["publication_date"],
-            "description": paper["summary"],
             "isPartOf": {"@type": "CreativeWork", "name": paper["venue"]},
             "inLanguage": "en",
         })
@@ -118,7 +116,7 @@ def main() -> int:
         print("Research publications are current")
     else:
         path.write_text(expected, encoding="utf-8")
-        print("Built research publication summaries and structured data")
+        print("Built research publications and structured data")
     return 0
 
 

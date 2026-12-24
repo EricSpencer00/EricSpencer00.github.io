@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>flatten-repo VSC Extension | Eric Spencer</title>
-<meta name="description" content="A VS Code extension that flattens a repo into a single .txt file for pasting into an LLM context window.">
+<meta name="description" content="A Visual Studio Code extension that lets you compile all of your files into a single .txt file to give an LLM context.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/flatten-repo/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="flatten-repo VSC Extension | Eric Spencer">
-<meta property="og:description" content="A VS Code extension that flattens a repo into a single .txt file for pasting into an LLM context window.">
+<meta property="og:description" content="A Visual Studio Code extension that lets you compile all of your files into a single .txt file to give an LLM context.">
 <meta property="og:url" content="https://ericspencer.us/projects/flatten-repo/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-flatten-repo.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="flatten-repo VSC Extension | Eric Spencer">
-<meta name="twitter:description" content="A VS Code extension that flattens a repo into a single .txt file for pasting into an LLM context window.">
+<meta name="twitter:description" content="A Visual Studio Code extension that lets you compile all of your files into a single .txt file to give an LLM context.">
 <meta property="linkedin:title" content="flatten-repo VSC Extension | Eric Spencer">
-<meta property="linkedin:description" content="A VS Code extension that flattens a repo into a single .txt file for pasting into an LLM context window.">
+<meta property="linkedin:description" content="A Visual Studio Code extension that lets you compile all of your files into a single .txt file to give an LLM context.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"flatten-repo VSC Extension",
-"description":"A VS Code extension that flattens a repo into a single .txt file for pasting into an LLM context window.",
-"url":"https://ericspencer.us/projects/flatten-repo/",
-"image":"https://ericspencer.us/assets/og/projects-flatten-repo.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-03-28",
-"mainEntityOfPage":"https://ericspencer.us/projects/flatten-repo/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"flatten-repo VSC Extension","description":"A Visual Studio Code extension that lets you compile all of your files into a single .txt file to give an LLM context.","url":"https://ericspencer.us/projects/flatten-repo/","image":"https://ericspencer.us/assets/og/projects-flatten-repo.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-03-28","mainEntityOfPage":"https://ericspencer.us/projects/flatten-repo/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"flatten-repo VSC Extension"}]}]}
 </script>
 <style>
 :root{
@@ -143,45 +135,18 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">flatten-repo VSC Extension<span class="ln"></span></h1>
-<p class="meta">A VS Code extension that flattens a repo into a single .txt file for pasting into an LLM context window.</p>
+<p class="meta"><time datetime="2025-03-28">2025-03-28</time></p>
 <p class="meta">repo: <a href="https://github.com/EricSpencer00/flatten-repo" target="_blank" rel="noopener">https://github.com/EricSpencer00/flatten-repo</a></p>
 <hr class="dash">
-<p>flatten-repo exists to get a whole project into a free Gemini or Claude session once the month's Copilot credits are gone, without pasting twenty files one at a time.</p>
-<p>It is a VS Code extension. Pointed at a workspace, the <code>Flatten Project to TXT</code> command from the command palette dumps the codebase into a single <code>.txt</code> file under <code>/flattened/</code>. If the repo is too big for one model's context window, it splits into chunks based on a configurable token limit, estimated at roughly 4 characters per token. Each chunk starts with a directory tree, followed by the files in <code>=== FILE: path/to/file.ext ===</code> blocks. <code>/flattened</code> is added to <code>.gitignore</code> automatically so the dumps are not committed by accident.</p>
-<p>The useful part is the filtering. <code>node_modules</code> does not belong in the dump, and neither do test files or <code>.env</code> in most cases. All of it is configured through a single <code>.flatten_ignore</code> at the project root, which the extension generates on first run. The rules are glob-based, in three sections: <code>global</code> for permanent exclusions, <code>whitelist</code> for narrowing to specific paths, and <code>blacklist</code> for specific exceptions. A <code>settings:</code> section holds per-project token caps.</p>
-<p>A sample <code>.flatten_ignore</code>:</p>
-<pre class="code"><code>
-# Ignore rules
-global:
-node_modules
-.git
-dist
-
-# Whitelist (optional)
-whitelist:
-src/**/*.js
-
-# Blacklist (optional)
-blacklist:
-**/*.test.js
-.env
-
-# Settings (optional)
-settings:
-maxTokenLimit: 50000
-maxTokensPerFile: 25000
-</code></pre>
-<p>The same kind of config can live in <code>.vscode/settings.json</code> instead:</p>
-<pre class="code"><code>
-&quot;flattenRepo.includeExtensions&quot;: [&quot;.ts&quot;, &quot;.tsx&quot;, &quot;.js&quot;, &quot;.jsx&quot;, &quot;.py&quot;, &quot;.html&quot;, &quot;.css&quot;],
-&quot;flattenRepo.ignoreDirs&quot;: [&quot;node_modules&quot;, &quot;.git&quot;, &quot;dist&quot;],
-&quot;flattenRepo.maxChunkSize&quot;: 200000
-</code></pre>
-<p>It is command-only, with no UI for picking files interactively, and it does not flatten binaries or images.</p>
+<p>If you've ever needed to give an LLM context for multiple files as you code, then you know how tedious it is
+to copy and paste all of the files into the LLM window.</p>
+<p>This Visual Studio Code extension lets you compile all of your files into a single .txt file.</p>
+<p>Using glob patterns you can include or exclude files that wouldn't be helpful for an LLM context (such as
+build files and libraries).</p>
 <p><a href="https://github.com/EricSpencer00/flatten-repo" target="_blank" rel="noopener">GitHub Repo</a></p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>

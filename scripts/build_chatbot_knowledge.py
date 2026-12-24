@@ -36,6 +36,7 @@ KNOWLEDGE_SCRIPT = re.compile(
 SKIP_PARTS = {".git", ".claude", "ai4fm", "backup-site", "tests", "assets"}
 SKIP_TAGS = {"script", "style", "noscript", "svg", "template"}
 STUB = "<!-- redirect stub -->"
+NOINDEX = re.compile(r'<meta[^>]+name="robots"[^>]+content="[^"]*noindex', re.I)
 
 
 class VisibleText(HTMLParser):
@@ -106,7 +107,7 @@ def published_html() -> list[tuple[str, Path]]:
             if not has_published_blog and path == ROOT / "blog" / "index.html":
                 continue
             body = path.read_text(encoding="utf-8", errors="replace")
-            if STUB not in body:
+            if STUB not in body and not NOINDEX.search(body):
                 selected.append((url, path))
                 seen.add(url)
                 break

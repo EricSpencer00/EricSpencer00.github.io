@@ -1,6 +1,5 @@
 {
   "P1": [
-    "TLA+",
     "https://github.com/EricSpencer00/Resilient"
   ],
   "P1.5": [
@@ -155,44 +154,14 @@
   ],
   "additional": [
     {
-      "name": "TLA+",
-      "url": "/projects/tla-plus/",
-      "description": "TLA+ modeling and verification work, including interactive examples, research tools, and generated specifications.",
-      "language": "TLA+"
-    },
-    {
-      "name": "Agent Board",
-      "url": "/projects/agent-board/",
-      "description": "Shared ticket board with a SQLite source of truth, a kanban UI, a CLI, and a GitHub Issues mirror.",
-      "language": "Python"
-    },
-    {
-      "name": "AI Music Playground",
-      "url": "/projects/ai-music-playground/",
-      "description": "Private workspace for experiments with AI-generated music.",
-      "language": ""
-    },
-    {
-      "name": "Hermes Ops",
-      "url": "/projects/hermes-ops/",
-      "description": "Operations scripts and configuration for the Hermes agent and its delegated jobs.",
-      "language": "Shell"
-    },
-    {
-      "name": "PhoneClaw",
-      "url": "/projects/phoneclaw/",
-      "description": "A Mac bridge and old-iPhone client that route text messages to AI agents.",
-      "language": "Python / Swift"
-    },
-    {
       "name": "instxnt.xyz",
-      "url": "/projects/instxnt/",
+      "url": "https://instxnt.xyz/",
       "description": "Dashboard and storefront system for creating AI-powered online stores.",
       "language": "TypeScript"
     },
     {
       "name": "I Paid For This Shirt",
-      "url": "/projects/i-paid-for-this-shirt/",
+      "url": "https://ipaidforthisshirt.com/",
       "description": "A storefront that prints the exact price paid on the shirt.",
       "language": "Web"
     },

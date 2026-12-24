@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YouTube Downloader | Eric Spencer</title>
-<meta name="description" content="Locally hosted youtube downloader for mp3 and mp4s">
+<meta name="description" content="Sometimes there&#x27;s a really great song or video that&#x27;s not available on iTunes. This localhost webapp downloads mp3s and mp4s from YouTube.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/youtube-dl/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="YouTube Downloader | Eric Spencer">
-<meta property="og:description" content="Locally hosted youtube downloader for mp3 and mp4s">
+<meta property="og:description" content="Sometimes there&#x27;s a really great song or video that&#x27;s not available on iTunes. This localhost webapp downloads mp3s and mp4s from YouTube.">
 <meta property="og:url" content="https://ericspencer.us/projects/youtube-dl/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-youtube-dl.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="YouTube Downloader | Eric Spencer">
-<meta name="twitter:description" content="Locally hosted youtube downloader for mp3 and mp4s">
+<meta name="twitter:description" content="Sometimes there&#x27;s a really great song or video that&#x27;s not available on iTunes. This localhost webapp downloads mp3s and mp4s from YouTube.">
 <meta property="linkedin:title" content="YouTube Downloader | Eric Spencer">
-<meta property="linkedin:description" content="Locally hosted youtube downloader for mp3 and mp4s">
+<meta property="linkedin:description" content="Sometimes there&#x27;s a really great song or video that&#x27;s not available on iTunes. This localhost webapp downloads mp3s and mp4s from YouTube.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"YouTube Downloader",
-"description":"Locally hosted youtube downloader for mp3 and mp4s",
-"url":"https://ericspencer.us/projects/youtube-dl/",
-"image":"https://ericspencer.us/assets/og/projects-youtube-dl.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-04-14",
-"mainEntityOfPage":"https://ericspencer.us/projects/youtube-dl/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"YouTube Downloader","description":"Sometimes there's a really great song or video that's not available on iTunes. This localhost webapp downloads mp3s and mp4s from YouTube.","url":"https://ericspencer.us/projects/youtube-dl/","image":"https://ericspencer.us/assets/og/projects-youtube-dl.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-04-14","mainEntityOfPage":"https://ericspencer.us/projects/youtube-dl/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"YouTube Downloader"}]}]}
 </script>
 <style>
 :root{
@@ -143,81 +135,80 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">YouTube Downloader<span class="ln"></span></h1>
-<p class="meta">Locally hosted youtube downloader for mp3 and mp4s</p>
+<p class="meta"><time datetime="2025-04-14">2025-04-14</time></p>
 <p class="meta">repo: <a href="https://github.com/EricSpencer00/youtubeDL" target="_blank" rel="noopener">https://github.com/EricSpencer00/youtubeDL</a></p>
 <hr class="dash">
-<p>A localhost webapp that downloads mp3s and mp4s from YouTube, for the case where a song or video is not available on iTunes.</p>
-<p>A screenshot of the script hosted locally and served via Flask: <img src="/assets/articles/previews/youtube-dl.webp" alt="youtube-dl" width="1344" height="1068" loading="lazy" decoding="async"></p>
-<p>Without the webapp, the script alone does the same job:</p>
-<pre class="code"><code>
-import os
+<p>Sometimes there's a really great song or video that's not available on iTunes. So, this localhost webapp lets you download mp3 and mp4s from YouTube locally.</p>
+<p>Here's a photo that shows what would happen if you hosted the script locally and served it via Flask:
+<img src="/assets/articles/previews/youtube-dl.webp" alt="youtube-dl" width="1344" height="1068" loading="lazy" decoding="async"></p>
+<p>If a webapp is too cumbersome to load, try this script instead:</p>
+<pre class="code"><code>import os
 import re
 import yt_dlp
 from textblob import TextBlob
 
 def clean_title(title):
-    &quot;&quot;&quot;Removes unnecessary characters from title&quot;&quot;&quot;
-    return re.sub(r&#x27;[&lt;&gt;:&quot;/\\|?*]&#x27;, &#x27;&#x27;, title)
+    """Removes unnecessary characters from title"""
+    return re.sub(r'[&lt;&gt;:"/\\|?*]', '', title)
 
 def extract_metadata(title):
-    &quot;&quot;&quot;Uses NLP to guess the artist and song title&quot;&quot;&quot;
-    parts = title.split(&quot;-&quot;)
+    """Uses NLP to guess the artist and song title"""
+    parts = title.split("-")
     if len(parts) == 2:
         artist, song = parts[0].strip(), parts[1].strip()
     else:
         blob = TextBlob(title)
         words = blob.words
         if len(words) &gt; 2:
-            artist, song = words[0], &quot; &quot;.join(words[1:])
+            artist, song = words[0], " ".join(words[1:])
         else:
-            artist, song = &quot;Unknown&quot;, title
+            artist, song = "Unknown", title
     return artist, song
 
 def download_video(youtube_url, format_choice):
-    &quot;&quot;&quot;Downloads the YouTube video as MP3 or MP4&quot;&quot;&quot;
-
-    download_path = os.path.expanduser(&#x27;~/Downloads&#x27;)  # Save to ~/Downloads
-
-    if format_choice == &#x27;mp3&#x27;:
+    """Downloads the YouTube video as MP3 or MP4"""
+    
+    download_path = os.path.expanduser('~/Downloads')  # Save to ~/Downloads
+    
+    if format_choice == 'mp3':
         ydl_opts = {
-            &#x27;format&#x27;: &#x27;bestaudio/best&#x27;,
-            &#x27;extract_audio&#x27;: True,
-            &#x27;audio_format&#x27;: &#x27;mp3&#x27;,
-            &#x27;outtmpl&#x27;: os.path.join(download_path, &#x27;%(title)s.%(ext)s&#x27;),
-            &#x27;postprocessors&#x27;: [{
-                &#x27;key&#x27;: &#x27;FFmpegExtractAudio&#x27;,
-                &#x27;preferredcodec&#x27;: &#x27;mp3&#x27;,
-                &#x27;preferredquality&#x27;: &#x27;192&#x27;,
+            'format': 'bestaudio/best',
+            'extract_audio': True,
+            'audio_format': 'mp3',
+            'outtmpl': os.path.join(download_path, '%(title)s.%(ext)s'),
+            'postprocessors': [{
+                'key': 'FFmpegExtractAudio',
+                'preferredcodec': 'mp3',
+                'preferredquality': '192',
             }],
         }
-    elif format_choice == &#x27;mp4&#x27;:
+    elif format_choice == 'mp4':
         ydl_opts = {
-            &#x27;format&#x27;: &#x27;bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]&#x27;,
-            &#x27;outtmpl&#x27;: os.path.join(download_path, &#x27;%(title)s.%(ext)s&#x27;),
-            &#x27;merge_output_format&#x27;: &#x27;mp4&#x27;,  # Ensures MP4 output
+            'format': 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]',
+            'outtmpl': os.path.join(download_path, '%(title)s.%(ext)s'),
+            'merge_output_format': 'mp4',  # Ensures MP4 output
         }
     else:
-        print(&quot;⚠️ Invalid format choice. Please enter &#x27;mp3&#x27; or &#x27;mp4&#x27;.&quot;)
+        print("⚠️ Invalid format choice. Please enter 'mp3' or 'mp4'.")
         return
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(youtube_url, download=True)
-        title = clean_title(info[&#x27;title&#x27;])  # Get the video title
-        filename = os.path.join(download_path, f&quot;{title}.mp4&quot; if format_choice == &#x27;mp4&#x27; else f&quot;{title}.mp3&quot;)
+        title = clean_title(info['title'])  # Get the video title
+        filename = os.path.join(download_path, f"{title}.mp4" if format_choice == 'mp4' else f"{title}.mp3")
+        
+        print(f"✅ File saved as: {filename}")
 
-        print(f&quot;✅ File saved as: {filename}&quot;)
-
-if __name__ == &quot;__main__&quot;:
-    youtube_url = input(&quot;🎥 Enter YouTube URL: &quot;)
-    format_choice = input(&quot;🎵 Download as MP3 or 🎬 MP4? (mp3/mp4): &quot;).strip().lower()
-    download_video(youtube_url, format_choice)
-</code></pre>
-<p>It does not work on internet-hosted Python interpreters, because YouTube blocks IP addresses belonging to data centers. Running it on <a href="https://www.pythonanywhere.com/" target="_blank" rel="noopener">pythonanywhere.com</a> produces logs saying that none of the requests to Google were accepted.</p>
-<p>The yt-dlp library is updated constantly to keep pace with Google's attempts to prevent this kind of downloading, so the pip environment needs updating regularly.</p>
+if __name__ == "__main__":
+    youtube_url = input("🎥 Enter YouTube URL: ")
+    format_choice = input("🎵 Download as MP3 or 🎬 MP4? (mp3/mp4): ").strip().lower()
+    download_video(youtube_url, format_choice)</code></pre>
+<p>Note that the app won't work on internet-hosted Python interpreters due to the fact that YouTube blocks IP addresses that come from data centers. I found this out after trying to run this app on <a href="https://www.pythonanywhere.com" target="_blank" rel="noopener">pythonanywhere.com</a> and basically being told by the logs that none of the requests to Google were being accepted.</p>
+<p>The yt-dlp python library is constantly updated to thwart Google's attempts at preventing such downloading. So, make sure your pip environment is updated regularly. </p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>
