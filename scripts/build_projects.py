@@ -478,7 +478,7 @@ h2{{font-size:1.15rem;letter-spacing:-.02em;margin:34px 0 10px;line-height:1.25}
 <body class="portfolio-page">
 <div class="wrap">
 <p class="name">Eric Spencer</p>
-<nav aria-label="Primary"><a href="/">index</a> · <a href="/research/">publications</a> · <a href="/projects/" aria-current="page">projects</a> · <a href="/cv/">cv</a></nav>
+<nav aria-label="Primary"><a href="/">index</a> · <a href="/research/">publications</a> · <a href="/blog/">blog</a> · <a href="/projects/" aria-current="page">projects</a> · <a href="/cv/">cv</a></nav>
 <hr>
 <main>
 <h1>Projects</h1>
