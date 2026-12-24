@@ -136,53 +136,90 @@ def inline_markdown(value: str) -> str:
 TEXTS_BLOCK = re.compile(r"(?ms)^\{\{texts\}\}\s*\n(.*?)^\{\{/texts\}\}\s*$")
 
 THREAD_STYLE = """<style>
-.thread{--f7-message-sent-bg-color:#0a7cff;--f7-message-sent-text-color:#fff;--f7-message-received-bg-color:#e9e9eb;--f7-message-received-text-color:#000;margin:32px 0 0;font-size:16px;background:#fff;border-radius:18px;padding:12px 12px 22px;box-shadow:0 0 0 1px var(--rule)}
-.thread .messages{padding:0;background:transparent}
-.thread .message{max-width:78%}
-.thread .message-text{overflow-wrap:anywhere;text-align:left}
-.thread .message-received .message-text a{color:var(--accent)}
-.thread.messages .message-received+.message-sent,.thread.messages .message-sent+.message-received{margin-top:10px}
-.thread .message-photo .message-bubble{padding:0;background:none;border-radius:18px;overflow:hidden}
-.thread .message-photo img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
-.thread .messages-title{margin:24px 0 8px;font-size:12px;color:var(--dim)}
-@media(max-width:560px){.thread .message{max-width:86%}}
+.thread{--sent:#0a7cff;--received:#e9e9eb;--screen:#fff;display:flex;flex-direction:column;margin:32px 0 0;padding:14px 18px 24px;background:var(--screen);border-radius:18px;box-shadow:0 0 0 1px var(--rule);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-0.01em}
+.thread .stamp{align-self:center;margin:10px 0 8px;font-size:12px;letter-spacing:0;color:#6e6e73}
+.thread .stamp b{font-weight:600}
+.thread .msg{position:relative;max-width:75%;margin:2px 0 0;padding:7px 13px 8px;border-radius:18px;overflow-wrap:anywhere}
+.thread .first{margin-top:10px}
+.thread .stamp+.first{margin-top:0}
+.thread .received{align-self:flex-start;background:var(--received);color:#000}
+.thread .sent{align-self:flex-end;background:var(--sent);color:#fff}
+.thread .sent a{color:inherit;text-decoration:underline}
+/* The tail is a curved foot in the bubble's color with a screen-colored curve
+   cut out of it. Only the last bubble of a run has one. */
+.thread .tail::before,.thread .tail::after{content:"";position:absolute;bottom:0;height:20px}
+.thread .tail::before{width:20px}
+.thread .tail::after{width:12px;background:var(--screen)}
+.thread .received.tail::before{left:-6px;background:var(--received);border-bottom-right-radius:16px 14px}
+.thread .received.tail::after{left:-12px;border-bottom-right-radius:10px}
+.thread .sent.tail::before{right:-6px;background:var(--sent);border-bottom-left-radius:16px 14px}
+.thread .sent.tail::after{right:-12px;border-bottom-left-radius:10px}
+.thread .tail>span{position:relative;z-index:1}
+.thread .photo{display:block;width:min(75%,340px);padding:0;background:none;cursor:zoom-in}
+.portfolio-page .thread .photo img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:18px;box-shadow:none}
+.thread .photo:focus-visible{outline:3px solid var(--sent);outline-offset:2px}
+.photo-view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.92);cursor:zoom-out}
+.photo-view[open]{display:grid;place-items:center}
+.portfolio-page .photo-view img{max-width:96vw!important;max-height:88vh;width:auto;height:auto;margin:0;border:0;border-radius:4px;box-shadow:none}
+.photo-view button{position:fixed;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:24px/1 -apple-system,sans-serif;cursor:pointer}
+@media(max-width:560px){.thread{margin-left:-6px;margin-right:-6px;padding:10px 14px 20px}.thread .msg{max-width:80%}}
 </style>"""
 
+# Without the script, or on a modified click, a photo is a plain link to its file.
+PHOTO_SCRIPT = """<script>
+document.querySelectorAll('.thread .photo').forEach(function(link){
+  link.addEventListener('click',function(event){
+    if(event.metaKey||event.ctrlKey||event.shiftKey||!window.HTMLDialogElement)return;
+    event.preventDefault();
+    var photo=link.querySelector('img'),view=document.createElement('dialog'),full=new Image(),close=document.createElement('button');
+    view.className='photo-view';view.setAttribute('aria-label','Photo');
+    full.src=link.href;full.alt=photo.alt;
+    close.type='button';close.setAttribute('aria-label','Close');close.textContent='\u00d7';
+    view.append(full,close);document.body.append(view);
+    view.addEventListener('click',function(){view.close()});
+    view.addEventListener('close',function(){view.remove()});
+    view.showModal();
+  });
+});
+</script>"""
 
-def bubble_markup(kind: str, body: str) -> str:
-    if re.fullmatch(r"<img [^>]*>", body):
+
+def bubble_markup(kind: str, body: str, first: bool, last: bool) -> str:
+    """One bubble. `first` and `last` are its place in a run from one sender."""
+    classes = f"msg {kind}" + (" first" if first else "")
+    photo = re.fullmatch(r'<img src="([^"]*)" [^>]*>', body)
+    if photo:
         # A photo is its own bubble, edge to edge, with no tail.
-        return (
-            f'<div class="message {kind} message-photo"><div class="message-content">'
-            f'<div class="message-bubble">{body}</div></div></div>'
-        )
-    return (
-        f'<div class="message {kind} message-tail"><div class="message-content">'
-        f'<div class="message-bubble"><div class="message-text">{body}</div></div></div></div>'
-    )
+        return f'<a class="{classes} photo" href="{photo.group(1)}">{body}</a>'
+    if last:
+        classes += " tail"
+    return f'<div class="{classes}"><span>{body}</span></div>'
 
 
 def render_texts(block: str) -> str:
     """Render a text thread from a {{texts}} block: `@ <time>` is a timestamp,
     `< <text>` a received bubble, `> <text>` a sent bubble."""
-    kinds = {"< ": "message-received", "> ": "message-sent"}
+    kinds = {"< ": "received", "> ": "sent"}
+    lines = [line for raw in block.splitlines() if (line := raw.strip())]
+    marks = [line[:2] for line in lines]
     nodes: list[str] = []
-    for raw in block.splitlines():
-        line = raw.strip()
-        if not line:
-            continue
-        if line.startswith("@ "):
-            nodes.append(f'<div class="messages-title"><time>{html.escape(line[2:].strip())}</time></div>')
-        elif line[:2] in kinds:
-            nodes.append(bubble_markup(kinds[line[:2]], inline_markdown(line[2:].strip())))
+    for at, line in enumerate(lines):
+        mark, text = line[:2], line[2:].strip()
+        if mark == "@ ":
+            day, _, time = html.escape(text).partition(" ")
+            nodes.append(f'<div class="stamp"><b>{day}</b> {time}</div>')
+        elif mark in kinds:
+            first = at == 0 or marks[at - 1] != mark
+            last = at == len(lines) - 1 or marks[at + 1] != mark
+            nodes.append(bubble_markup(kinds[mark], inline_markdown(text), first, last))
         else:
             raise ValueError(f"texts: line must start with '@ ', '< ' or '> ': {line!r}")
     return "\n".join([
-        '<link rel="stylesheet" href="/assets/vendor/framework7/messages.css">',
         THREAD_STYLE,
-        '<section class="thread messages ios" aria-label="Text messages">',
+        '<section class="thread" aria-label="Text messages">',
         *nodes,
         "</section>",
+        PHOTO_SCRIPT,
     ])
 
 

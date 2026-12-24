@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_blog import image_size, load_posts  # noqa: E402
+from build_blog import image_size, load_posts, render_texts  # noqa: E402
 from build_legacy_redirects import RETIRED_MARKER, retired_pages  # noqa: E402
 
 
@@ -34,6 +34,15 @@ class OwnWritingTests(unittest.TestCase):
             page = (ROOT / "blog" / post.slug / "index.html").read_text(encoding="utf-8")
             for tag in re.findall(r"<img [^>]*>", page):
                 self.assertRegex(tag, r'width="\d+" height="\d+"', post.slug)
+
+    def test_only_the_last_bubble_of_a_run_has_a_tail(self):
+        page = render_texts("@ Today 10:34 AM\n< one\n< two\n> three\n< four\n< ![x](https://example.com/a.png)\n")
+        bubbles = re.findall(r'<(?:div|a) class="(msg [^"]*)"', page)
+        self.assertEqual(bubbles, [
+            "msg received first", "msg received tail", "msg sent first tail",
+            "msg received first", "msg received photo",
+        ])
+        self.assertIn('href="https://example.com/a.png"', page)
 
     def test_image_size_reads_svg_and_webp(self):
         self.assertEqual(image_size("/assets/articles/formal-verification/validation-gap.svg"),
