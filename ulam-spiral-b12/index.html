@@ -28,6 +28,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#faf7f2">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20260922">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -52,7 +53,7 @@ body{
 /* Rewritten in place by scripts/apply_nav.py, so the markup below is a
    starting value and not the source of truth. */
 nav.top{
-  flex:0 0 auto; font-size:13px; color:var(--ash);
+  flex:0 0 auto; font-family:"Plus Jakarta Sans",sans-serif; font-size:14px; font-weight:500; color:var(--ash);
   padding:12px 16px calc(12px - 1px); border-bottom:1px solid var(--haze);
   padding-top:calc(12px + env(safe-area-inset-top));
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
@@ -126,7 +127,7 @@ gtag('config', 'G-30FQRTZWJ8');
 </script>
 </head>
 <body>
-<nav class="top"><a href="/" class="active">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top" aria-label="Primary"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active" aria-current="page">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 
 <div id="stage">
   <h1 class="visually-hidden">Ulam spiral, base twelve</h1>

@@ -19,6 +19,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+from apply_nav import site_nav
+
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "content" / "public-projects.json"
 PRIORITIES = ROOT / "content" / "project-priorities.json"
@@ -459,8 +461,6 @@ html{{scroll-behavior:smooth}}
 body{{margin:0;background:var(--paper);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:16px;line-height:1.6}}
 .wrap{{max-width:960px;margin:0 auto;padding:56px 24px 96px}}
 .name{{margin:0;font-size:clamp(2.25rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.05}}
-nav{{margin:16px 0 0;font-size:.9rem;color:var(--dim)}}
-nav a{{color:inherit;text-decoration:none;padding:2px}} nav a:hover,nav a[aria-current="page"]{{color:var(--ink)}} nav a[aria-current="page"]{{font-weight:700}}
 hr{{border:0;border-top:1px solid var(--rule);margin:28px 0}}
 main{{max-width:860px}} h1{{margin:0;font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.035em;line-height:1.15}}
 .intro,.section-intro{{max-width:68ch;color:var(--dim);margin:12px 0 24px}}
@@ -473,12 +473,12 @@ h2{{font-size:1.15rem;letter-spacing:-.02em;margin:34px 0 10px;line-height:1.25}
 .project-writeup{{display:block;width:fit-content;margin-top:4px;color:var(--accent);font-size:.85rem;text-underline-offset:3px}}
 @media (max-width:680px){{.wrap{{padding:36px 18px 72px}}.project{{grid-template-columns:1fr;gap:3px;padding:14px 0}}}}
 </style>
-<link rel="stylesheet" href="/assets/css/portfolio.css?v=20260916">
+<link rel="stylesheet" href="/assets/css/portfolio.css?v=20261224">
 </head>
 <body class="portfolio-page">
 <div class="wrap">
 <p class="name">Eric Spencer</p>
-<nav aria-label="Primary"><a href="/">index</a> · <a href="/research/">publications</a> · <a href="/blog/">blog</a> · <a href="/projects/" aria-current="page">projects</a> · <a href="/cv/">cv</a></nav>
+{site_nav("projects/index.html")}
 <hr>
 <main>
 <h1>Projects</h1>

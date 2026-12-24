@@ -10,6 +10,7 @@ import json
 import re
 
 from build_blog import load_posts
+from apply_nav import site_nav
 from apply_portfolio_theme import FONT_STYLESHEET
 
 ROOT = Path(__file__).parent.parent
@@ -136,13 +137,12 @@ def build_news_page():
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/vendor/framework7/messages.css">
 <link rel="stylesheet" href="/assets/css/void-news.css">
-<link rel="stylesheet" href="/assets/css/portfolio.css?v=20260922">
+<link rel="stylesheet" href="/assets/css/portfolio.css?v=20261224">
 ''' + FONT_STYLESHEET + '''
 </head><body class="news-surface">
 <div class="wrap">
 <p class="name-hero">Eric Spencer</p>
-<p class="sub">news</p>
-<nav class="top" aria-label="Primary"><a href="/">index</a> &middot; <a href="/research/">publications</a> &middot; <a href="/blog/">blog</a> &middot; <a href="/projects/">projects</a> &middot; <a href="/cv/">cv</a></nav>
+''' + site_nav("news/index.html") + '''
 <hr>
 <main class="news-page">
 <h1 class="page-title">News</h1>
@@ -298,10 +298,10 @@ def build_page(news, about, selected, blog, experience):
 body{{margin:0;background:var(--paper);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}}
 .wrap{{max-width:720px;margin:0 auto;padding:56px 24px 100px}}
 .name-hero{{font-size:clamp(34px,5.5vw,52px);font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0 0 10px}}
-nav.top{{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:500;color:var(--dim);margin:16px 0 0}}
-nav.top a{{color:inherit;text-decoration:none;border:0;padding:0 2px}}
+nav.top{{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:500;line-height:24px;color:var(--dim);margin:16px 0 0}}
+nav.top a{{display:inline-block;color:inherit;text-decoration:none;border:0;padding:0 2px}}
 nav.top a:hover{{color:var(--ink)}}
-nav.top a.active{{color:var(--accent);font-weight:600}}
+nav.top a.active{{color:var(--accent)}}
 hr{{border:0;border-top:1px solid var(--rule);margin:28px 0}}
 a{{color:var(--accent);text-decoration:none;border:0}}
 a:hover{{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
@@ -390,7 +390,7 @@ footer{{margin-top:60px;border-top:1px solid var(--rule);padding-top:16px;font-f
    links that sit on a line of their own get min-height, and the markers inside
    a sentence get a size bump as well. */
 @media(max-width:560px){{
-nav.top a,.linkrow a,a.pill,.cv-org a,.post-title a,.small a,footer a{{display:inline-block;min-width:24px;min-height:24px;line-height:24px;text-align:center}}
+.linkrow a,a.pill,.cv-org a,.post-title a,.small a,footer a{{display:inline-block;min-width:24px;min-height:24px;line-height:24px;text-align:center}}
 .proj a.nm,#gh-repos .repo-row a,#hf-list .repo-row a,.gh-more{{min-height:24px}}
 .linkrow{{line-height:2}}
 a.pill{{font-size:12px}}

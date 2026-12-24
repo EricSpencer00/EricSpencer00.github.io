@@ -102,9 +102,9 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 .wrap{max-width:520px;margin:0 auto;padding:28px 20px calc(40px + env(safe-area-inset-bottom))}
-nav.top{font-size:14px;font-weight:500;color:var(--dim);margin:0 0 26px}
+nav.top{font-size:14px;font-weight:500;line-height:24px;color:var(--dim);margin:0 0 26px}
 nav.top a{color:inherit;text-decoration:none;padding:0 2px}
-nav.top a:hover{color:var(--ink)}
+nav.top a:hover{color:var(--ink)} nav.top a.active{color:var(--accent)}
 h1{font-size:26px;font-weight:700;letter-spacing:-0.025em;margin:0 0 22px}
 .lbl{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--dim);margin:0 0 8px}
 
@@ -184,10 +184,11 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-30FQRTZWJ8');
 </script>
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20260922">
 </head>
 <body>
 <div class="wrap">
-<nav class="top"><a href="/" class="active">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top" aria-label="Primary"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active" aria-current="page">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 
 <h1>One-rep max</h1>
 

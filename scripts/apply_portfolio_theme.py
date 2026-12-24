@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LEGACY_STYLESHEET = '<link rel="stylesheet" href="/assets/css/portfolio.css">'
-STYLESHEET = '<link rel="stylesheet" href="/assets/css/portfolio.css?v=20260922">'
+STYLESHEET = '<link rel="stylesheet" href="/assets/css/portfolio.css?v=20261224">'
 FONT_STYLESHEET = '<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="/assets/css/fonts.css?v=20260922">'
 SKIP = {".git", ".claude", "backup-site", "editor", "tests", "assets"}
 
@@ -67,7 +67,7 @@ def add_article_header(text: str) -> str:
     marker = '<div class="wrap">'
     if marker not in text:
         return text
-    header = '<p class="name">Eric Spencer</p>\n<p class="sub">projects</p>\n'
+    header = '<p class="name">Eric Spencer</p>\n'
     return text.replace(marker, f"{marker}\n{header}", 1)
 
 
@@ -97,6 +97,8 @@ def apply(path: Path) -> str:
     text = add_body_class(text, body_class)
     if body_class == "portfolio-article":
         text = add_article_header(text)
+        # The menu already marks projects as the current section.
+        text = text.replace('<p class="sub">projects</p>\n', '', 1)
     elif path == ROOT / "cv" / "index.html":
         text = add_page_header(text, "")
         text = re.sub(r'<p class="sub">cv</p>\s*', '', text, count=1)
