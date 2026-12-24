@@ -70,54 +70,86 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-30FQRTZWJ8');
 </script>
-<link rel="stylesheet" href="/assets/css/portfolio.css?v=20260922">
+<link rel="stylesheet" href="/assets/css/portfolio.css?v=20261224">
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=20260922">
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://esm.run https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://huggingface.co https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'self'; base-uri 'self'; form-action 'self'"></head><body class="portfolio-page"><div class="wrap">
 
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/" class="active">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top" aria-label="Primary"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/" class="active" aria-current="page">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 
 <h1>my opinions on ai in writing</h1>
 <div class="meta">2026-12-17</div>
 <hr>
 
-<link rel="stylesheet" href="/assets/vendor/framework7/messages.css">
 <style>
-.thread{--f7-message-sent-bg-color:#0a7cff;--f7-message-sent-text-color:#fff;--f7-message-received-bg-color:#e9e9eb;--f7-message-received-text-color:#000;margin:32px 0 0;font-size:16px;background:#fff;border-radius:18px;padding:12px 12px 22px;box-shadow:0 0 0 1px var(--rule)}
-.thread .messages{padding:0;background:transparent}
-.thread .message{max-width:78%}
-.thread .message-text{overflow-wrap:anywhere;text-align:left}
-.thread .message-received .message-text a{color:var(--accent)}
-.thread.messages .message-received+.message-sent,.thread.messages .message-sent+.message-received{margin-top:10px}
-.thread .message-photo .message-bubble{padding:0;background:none;border-radius:18px;overflow:hidden}
-.thread .message-photo img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
-.thread .messages-title{margin:24px 0 8px;font-size:12px;color:var(--dim)}
-@media(max-width:560px){.thread .message{max-width:86%}}
+.thread{--sent:#0a7cff;--received:#e9e9eb;--screen:#fff;display:flex;flex-direction:column;margin:32px 0 0;padding:14px 18px 24px;background:var(--screen);border-radius:18px;box-shadow:0 0 0 1px var(--rule);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-0.01em}
+.thread .stamp{align-self:center;margin:10px 0 8px;font-size:12px;letter-spacing:0;color:#6e6e73}
+.thread .stamp b{font-weight:600}
+.thread .msg{position:relative;max-width:75%;margin:2px 0 0;padding:7px 13px 8px;border-radius:18px;overflow-wrap:anywhere}
+.thread .first{margin-top:10px}
+.thread .stamp+.first{margin-top:0}
+.thread .received{align-self:flex-start;background:var(--received);color:#000}
+.thread .sent{align-self:flex-end;background:var(--sent);color:#fff}
+.thread .sent a{color:inherit;text-decoration:underline}
+/* The tail is a curved foot in the bubble's color with a screen-colored curve
+   cut out of it. Only the last bubble of a run has one. */
+.thread .tail::before,.thread .tail::after{content:"";position:absolute;bottom:0;height:20px}
+.thread .tail::before{width:20px}
+.thread .tail::after{width:12px;background:var(--screen)}
+.thread .received.tail::before{left:-6px;background:var(--received);border-bottom-right-radius:16px 14px}
+.thread .received.tail::after{left:-12px;border-bottom-right-radius:10px}
+.thread .sent.tail::before{right:-6px;background:var(--sent);border-bottom-left-radius:16px 14px}
+.thread .sent.tail::after{right:-12px;border-bottom-left-radius:10px}
+.thread .tail>span{position:relative;z-index:1}
+.thread .photo{display:block;width:min(75%,340px);padding:0;background:none;cursor:zoom-in}
+.portfolio-page .thread .photo img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:18px;box-shadow:none}
+.thread .photo:focus-visible{outline:3px solid var(--sent);outline-offset:2px}
+.photo-view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.92);cursor:zoom-out}
+.photo-view[open]{display:grid;place-items:center}
+.portfolio-page .photo-view img{max-width:96vw!important;max-height:88vh;width:auto;height:auto;margin:0;border:0;border-radius:4px;box-shadow:none}
+.photo-view button{position:fixed;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:24px/1 -apple-system,sans-serif;cursor:pointer}
+@media(max-width:560px){.thread{margin-left:-6px;margin-right:-6px;padding:10px 14px 20px}.thread .msg{max-width:80%}}
 </style>
-<section class="thread messages ios" aria-label="Text messages">
-<div class="messages-title"><time>Today 10:34 AM</time></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">my opinions on ai in writing</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">this should really be called what I think about usage of ai in things you want other people to view and interact with</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">I'm sure youre familiar with when a message just doesnt "get to the point" but looks technically correct. its got clear guidelines and its lengthy. 5 requirements, but formatted in bold? if someone were writing this, theyve spent a considerable amount of time formatting and checking all their facts. but they miss one big thing, the point</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">if youve been lucky enough to not be thrown a "slop grenade" then id explain it as the above. its a message that takes time to read and parse out the meaning of. and it usually misses a reason for existing. it justifies its existence with length instead of brevity. since brevity would expose that it shouldnt exist.</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">slop grenades arent just disrespectful to the person youre sending them to, but also disrespectful to their time as well</div></div></div></div>
-<div class="message message-sent message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">when can slop grenades be helpful?</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">when agent to agent communication becomes normalized.</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">the agents of today are long winded time takers who do not respect your time. they want to know everything about a task before they start. they plan and plan for everything that could go wrong by listing out topic upon topic, that most of the time leaves out crucial pieces of information anyways</div></div></div></div>
-<div class="message message-sent message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">what are some examples?</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">ask an agent to build you a new fancy website on many of the major frontier models and it would build you something someone 5 years ago would have paid you $10k for. the issue with that website is that it likely doesnt cut down enough on what the point of that website actually existing is. the website will have no stock images or photos, walls of elements and text. the landing will be words and a title that really doesnt explain anything.</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">ask for a coffee shop landing and it will title the landing "the sip of the future, exemplified" or some other grandiose title along with a 2 sentence subheader that says the same thing. these websites may look nice, but when everyone can make them with no effort, the bare minimum stays that, the bare minimum.</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">I propose agent to agent communication becoming more normalized in things. no one wants to spend up to an hour on the phone with support.</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">on the flip side, its more ethical to offload any interaction with ai agents to be done only by ai agents, while humans take the ends and never the middle. take the recent release of Meta's Muse agent, one of the stated uses was to find facebook marketplace listings and haggle the price on them. while that's great for consumers, the sellers on these platforms do not dedicate their full time to selling. so, when your meta agent haggles back and forth from everyone's meta agents, it makes sense to also have sellers delegate their bandwidth to agents as well</div></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">i see this working as a stated desired outcome from both sides, when they differ, the agents argue with each other, and if a compromise is never met, no one is bothered but the agents</div></div></div></div>
-<div class="message message-received message-photo"><div class="message-content"><div class="message-bubble"><img src="/assets/blog/text-thread/people-talk.webp" alt="A man on a corded phone at a cluttered desk at night, with the caption &quot;ill have my people talk to your people&quot;" width="1010" height="673"></div></div></div>
-<div class="message message-received message-tail"><div class="message-content"><div class="message-bubble"><div class="message-text">to summarize, i dont wanna read or spot ai in the wild. my attention is finite and would appreciate if you got to the point</div></div></div></div>
+<section class="thread" aria-label="Text messages">
+<div class="stamp"><b>Today</b> 10:34 AM</div>
+<div class="msg received first"><span>my opinions on ai in writing</span></div>
+<div class="msg received"><span>this should really be called what I think about usage of ai in things you want other people to view and interact with</span></div>
+<div class="msg received"><span>I'm sure youre familiar with when a message just doesnt "get to the point" but looks technically correct. its got clear guidelines and its lengthy. 5 requirements, but formatted in bold? if someone were writing this, theyve spent a considerable amount of time formatting and checking all their facts. but they miss one big thing, the point</span></div>
+<div class="msg received"><span>if youve been lucky enough to not be thrown a "slop grenade" then id explain it as the above. its a message that takes time to read and parse out the meaning of. and it usually misses a reason for existing. it justifies its existence with length instead of brevity. since brevity would expose that it shouldnt exist.</span></div>
+<div class="msg received tail"><span>slop grenades arent just disrespectful to the person youre sending them to, but also disrespectful to their time as well</span></div>
+<div class="msg sent first tail"><span>when can slop grenades be helpful?</span></div>
+<div class="msg received first"><span>when agent to agent communication becomes normalized.</span></div>
+<div class="msg received tail"><span>the agents of today are long winded time takers who do not respect your time. they want to know everything about a task before they start. they plan and plan for everything that could go wrong by listing out topic upon topic, that most of the time leaves out crucial pieces of information anyways</span></div>
+<div class="msg sent first tail"><span>what are some examples?</span></div>
+<div class="msg received first"><span>ask an agent to build you a new fancy website on many of the major frontier models and it would build you something someone 5 years ago would have paid you $10k for. the issue with that website is that it likely doesnt cut down enough on what the point of that website actually existing is. the website will have no stock images or photos, walls of elements and text. the landing will be words and a title that really doesnt explain anything.</span></div>
+<div class="msg received"><span>ask for a coffee shop landing and it will title the landing "the sip of the future, exemplified" or some other grandiose title along with a 2 sentence subheader that says the same thing. these websites may look nice, but when everyone can make them with no effort, the bare minimum stays that, the bare minimum.</span></div>
+<div class="msg received"><span>I propose agent to agent communication becoming more normalized in things. no one wants to spend up to an hour on the phone with support.</span></div>
+<div class="msg received"><span>on the flip side, its more ethical to offload any interaction with ai agents to be done only by ai agents, while humans take the ends and never the middle. take the recent release of Meta's Muse agent, one of the stated uses was to find facebook marketplace listings and haggle the price on them. while that's great for consumers, the sellers on these platforms do not dedicate their full time to selling. so, when your meta agent haggles back and forth from everyone's meta agents, it makes sense to also have sellers delegate their bandwidth to agents as well</span></div>
+<div class="msg received"><span>i see this working as a stated desired outcome from both sides, when they differ, the agents argue with each other, and if a compromise is never met, no one is bothered but the agents</span></div>
+<a class="msg received photo" href="/assets/blog/text-thread/people-talk.webp"><img src="/assets/blog/text-thread/people-talk.webp" alt="A man on a corded phone at a cluttered desk at night, with the caption &quot;ill have my people talk to your people&quot;" width="1010" height="673"></a>
+<div class="msg received tail"><span>to summarize, i dont wanna read or spot ai in the wild. my attention is finite and would appreciate if you got to the point</span></div>
 </section>
+<script>
+document.querySelectorAll('.thread .photo').forEach(function(link){
+  link.addEventListener('click',function(event){
+    if(event.metaKey||event.ctrlKey||event.shiftKey||!window.HTMLDialogElement)return;
+    event.preventDefault();
+    var photo=link.querySelector('img'),view=document.createElement('dialog'),full=new Image(),close=document.createElement('button');
+    view.className='photo-view';view.setAttribute('aria-label','Photo');
+    full.src=link.href;full.alt=photo.alt;
+    close.type='button';close.setAttribute('aria-label','Close');close.textContent='×';
+    view.append(full,close);document.body.append(view);
+    view.addEventListener('click',function(){view.close()});
+    view.addEventListener('close',function(){view.remove()});
+    view.showModal();
+  });
+});
+</script>
 
 <footer>
-<span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
+<span>&copy; 2026 <a href="/">Eric Spencer</a> &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>
 </footer>
 </div></body></html>

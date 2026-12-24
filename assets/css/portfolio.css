@@ -87,7 +87,8 @@ body.news-surface button:focus-visible {
 body.portfolio-page .name,
 body.portfolio-page .name-hero,
 body.portfolio-article .name,
-body.portfolio-article .name-hero {
+body.portfolio-article .name-hero,
+body.news-surface .name-hero {
   margin: 0 0 10px;
   color: var(--portfolio-ink);
   font-family: var(--portfolio-body);
@@ -143,26 +144,29 @@ body.news-surface nav.top {
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;
+  line-height: 24px;
 }
 
 body.portfolio-page nav.top a,
-body.portfolio-page nav[aria-label="Primary"] a,
 body.portfolio-article nav.top a,
 body.news-surface nav.top a {
   color: inherit;
   padding: 0 2px;
   text-decoration: none;
+  display: inline-block;
+  min-width: 0;
+  /* The current page changes color only. A heavier weight is wider and would
+     shift the menu from page to page. */
+  font-weight: inherit;
 }
 
 body.portfolio-page nav.top a:hover,
 body.portfolio-article nav.top a:hover,
-body.news-surface nav.top a:hover,
-body.portfolio-page nav[aria-label="Primary"] a:hover {
+body.news-surface nav.top a:hover {
   color: var(--portfolio-ink);
   text-decoration: none;
 }
 
-body.portfolio-page nav[aria-label="Primary"] a[aria-current="page"],
 body.portfolio-page nav.top a.active,
 body.portfolio-article nav.top a.active,
 body.news-surface nav.top a.active {
@@ -170,15 +174,9 @@ body.news-surface nav.top a.active {
   text-decoration: none;
 }
 
-body.portfolio-page nav.top a.active,
-body.portfolio-page nav[aria-label="Primary"] a[aria-current="page"],
-body.portfolio-article nav.top a.active,
-body.news-surface nav.top a.active {
-  font-weight: 600;
-}
-
 body.portfolio-page hr,
-body.portfolio-article hr {
+body.portfolio-article hr,
+body.news-surface hr {
   border: 0;
   border-top: 1px solid var(--portfolio-rule);
   margin: 28px 0;

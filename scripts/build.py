@@ -10,6 +10,7 @@ import json
 import re
 
 from build_blog import load_posts
+from apply_nav import site_nav
 from apply_portfolio_theme import FONT_STYLESHEET
 
 ROOT = Path(__file__).parent.parent
@@ -136,19 +137,18 @@ def build_news_page():
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/vendor/framework7/messages.css">
 <link rel="stylesheet" href="/assets/css/void-news.css">
-<link rel="stylesheet" href="/assets/css/portfolio.css?v=20260922">
+<link rel="stylesheet" href="/assets/css/portfolio.css?v=20261224">
 ''' + FONT_STYLESHEET + '''
 </head><body class="news-surface">
 <div class="wrap">
 <p class="name-hero">Eric Spencer</p>
-<p class="sub">news</p>
-<nav class="top" aria-label="Primary"><a href="/">index</a> &middot; <a href="/research/">publications</a> &middot; <a href="/projects/">projects</a> &middot; <a href="/cv/">cv</a></nav>
+''' + site_nav("news/index.html") + '''
 <hr>
 <main class="news-page">
 <h1 class="page-title">News</h1>
 <a class="news-back" href="/#news">← back to index</a>
 <section class="void-board ios" aria-label="News"><div class="messages">
-''' + "\n".join(rows) + '\n</div></section></main>\n<footer>© 2026 Eric Spencer · Chicago, IL · <a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></footer>\n</div></body></html>\n'
+''' + "\n".join(rows) + '\n</div></section></main>\n<footer>© 2026 <a href="/">Eric Spencer</a> · Chicago, IL · <a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></footer>\n</div></body></html>\n'
 
 def build_about():
     text = (CONTENT / "about.txt").read_text(encoding="utf-8")
@@ -276,8 +276,8 @@ def build_page(news, about, selected, blog, experience):
 {{"@context":"https://schema.org","@graph":[
 {{"@type":"WebSite","@id":"https://ericspencer.us/#site","url":"https://ericspencer.us/","name":"Eric Spencer","inLanguage":"en-US","publisher":{{"@id":"https://ericspencer.us/#eric"}}}},
 {{"@type":"ProfilePage","@id":"https://ericspencer.us/#page","url":"https://ericspencer.us/","name":"Eric Spencer — Formal Methods & LLM Researcher, Chicago","isPartOf":{{"@id":"https://ericspencer.us/#site"}},"primaryImageOfPage":{{"@id":"https://ericspencer.us/#pfp"}},"mainEntity":{{"@id":"https://ericspencer.us/#eric"}}}},
-{{"@type":"ImageObject","@id":"https://ericspencer.us/#pfp","url":"https://ericspencer.us/assets/img/eric-spencer.jpg","contentUrl":"https://ericspencer.us/assets/img/eric-spencer.jpg","width":460,"height":460,"caption":"Eric Spencer"}},
-{{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","alternateName":"EricSpencer00","url":"https://ericspencer.us/","image":{{"@id":"https://ericspencer.us/#pfp"}},"sameAs":["https://github.com/EricSpencer00","https://huggingface.co/EricSpencer00","https://www.linkedin.com/in/ericspencer00/","https://dblp.org/pid/439/8284.html","https://scholar.google.com/citations?user=-7jEJJYAAAAJ"],"owns":[{{"@id":"https://sideswing.tech/#app"}},{{"@id":"https://picai.us/#app"}},{{"@id":"https://vocal.best/#app"}},{{"@id":"https://stemacle.com/#app"}},{{"@id":"https://stockgenie.app/#app"}},{{"@id":"https://ipaidforthisshirt.com/#site"}},{{"@id":"https://famousmoji.com/#site"}}],"jobTitle":["Founding Engineer","Formal Methods Researcher"],"alumniOf":{{"@type":"CollegeOrUniversity","name":"Loyola University Chicago","url":"https://luc.edu"}},"knowsAbout":["Formal methods","TLA+","Large language models","Model checking","Systems programming","Compilers"],"affiliation":{{"@type":"CollegeOrUniversity","name":"Loyola University Chicago","url":"https://luc.edu"}},"worksFor":[{{"@type":"Organization","name":"HorneSci","url":"https://hornesci.com"}},{{"@type":"Organization","name":"FROM AMERICA LLC","url":"https://fromamerica-llc.com"}}],"address":{{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"}}}},
+{{"@type":"ImageObject","@id":"https://ericspencer.us/#pfp","url":"https://ericspencer.us/assets/img/eric-spencer.jpg","contentUrl":"https://ericspencer.us/assets/img/eric-spencer.jpg","width":352,"height":352,"caption":"Eric Spencer"}},
+{{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","alternateName":"EricSpencer00","url":"https://ericspencer.us/","image":{{"@id":"https://ericspencer.us/#pfp"}},"sameAs":["https://github.com/EricSpencer00","https://huggingface.co/EricSpencer00","https://www.linkedin.com/in/ericspencer00/","https://dblp.org/pid/439/8284.html","https://scholar.google.com/citations?user=-7jEJJYAAAAJ","https://orcid.org/0009-0003-2592-8075"],"owns":[{{"@id":"https://sideswing.tech/#app"}},{{"@id":"https://picai.us/#app"}},{{"@id":"https://vocal.best/#app"}},{{"@id":"https://stemacle.com/#app"}},{{"@id":"https://stockgenie.app/#app"}},{{"@id":"https://ipaidforthisshirt.com/#site"}},{{"@id":"https://famousmoji.com/#site"}}],"jobTitle":["Founding Engineer","Formal Methods Researcher"],"alumniOf":{{"@type":"CollegeOrUniversity","name":"Loyola University Chicago","url":"https://luc.edu"}},"knowsAbout":["Formal methods","TLA+","Large language models","Model checking","Systems programming","Compilers"],"affiliation":{{"@type":"CollegeOrUniversity","name":"Loyola University Chicago","url":"https://luc.edu"}},"worksFor":[{{"@type":"Organization","name":"HorneSci","url":"https://hornesci.com"}},{{"@type":"Organization","name":"FROM AMERICA LLC","url":"https://fromamerica-llc.com"}}],"address":{{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"}}}},
 {{"@type":"MobileApplication","@id":"https://sideswing.tech/#app","name":"SideSwing","url":"https://sideswing.tech/","applicationCategory":"GameApplication","operatingSystem":"iOS","author":{{"@id":"https://ericspencer.us/#eric"}}}},
 {{"@type":"WebApplication","@id":"https://picai.us/#app","name":"Picaius","url":"https://picai.us/","applicationCategory":"MultimediaApplication","operatingSystem":"Web, iOS","author":{{"@id":"https://ericspencer.us/#eric"}}}},
 {{"@type":"MobileApplication","@id":"https://vocal.best/#app","name":"VoCal","url":"https://vocal.best/","applicationCategory":"HealthApplication","operatingSystem":"iOS","author":{{"@id":"https://ericspencer.us/#eric"}}}},
@@ -298,10 +298,10 @@ def build_page(news, about, selected, blog, experience):
 body{{margin:0;background:var(--paper);color:var(--ink);font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}}
 .wrap{{max-width:720px;margin:0 auto;padding:56px 24px 100px}}
 .name-hero{{font-size:clamp(34px,5.5vw,52px);font-weight:700;letter-spacing:-0.025em;line-height:1.05;margin:0 0 10px}}
-nav.top{{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:500;color:var(--dim);margin:16px 0 0}}
-nav.top a{{color:inherit;text-decoration:none;border:0;padding:0 2px}}
+nav.top{{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:500;line-height:24px;color:var(--dim);margin:16px 0 0}}
+nav.top a{{display:inline-block;color:inherit;text-decoration:none;border:0;padding:0 2px}}
 nav.top a:hover{{color:var(--ink)}}
-nav.top a.active{{color:var(--accent);font-weight:600}}
+nav.top a.active{{color:var(--accent)}}
 hr{{border:0;border-top:1px solid var(--rule);margin:28px 0}}
 a{{color:var(--accent);text-decoration:none;border:0}}
 a:hover{{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
@@ -314,6 +314,9 @@ h2{{font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:600;te
 h2 .pill{{font-family:"IBM Plex Mono",monospace;font-size:10px;text-transform:none;letter-spacing:0;font-weight:400;vertical-align:middle;margin-left:6px}}
 h3{{font-size:18px;font-weight:600;letter-spacing:-0.01em;margin:20px 0 4px}}
 p{{margin:12px 0}}
+.bio{{display:flex;gap:20px;align-items:flex-start;margin:20px 0 0}}
+.bio img{{flex:0 0 120px;width:120px;height:120px;border-radius:6px}}
+.bio p:first-child{{margin-top:0}}
 .lead{{font-size:17px;line-height:1.65;letter-spacing:-0.01em}}
 .proj{{font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;line-height:1.8;display:flex;gap:10px;align-items:baseline;padding:2px 0;white-space:nowrap;overflow:hidden}}
 .proj a.nm{{flex:0 0 auto;font-weight:600;color:var(--ink);border:0}}
@@ -381,13 +384,13 @@ footer{{margin-top:60px;border-top:1px solid var(--rule);padding-top:16px;font-f
 .gh-more:hover{{color:var(--accent);border-bottom-color:var(--accent)}}
 .cat-note{{font-size:14px;color:var(--dim);margin:-4px 0 10px;font-variant-numeric:tabular-nums}}
 .cat-note b{{color:var(--ink);font-weight:600}}
-@media(max-width:560px){{.wrap{{padding:36px 18px 80px}}.proj .dt,.proj .ds{{display:none}}.post-d{{display:none}}#gh-repos .repo-row .dt,#gh-repos .repo-row .ds{{display:none}}#hf-list .repo-row .dt,#hf-list .repo-row .ds{{display:none}}}}
+@media(max-width:560px){{.wrap{{padding:36px 18px 80px}}.bio{{display:block}}.bio img{{margin-bottom:12px}}.proj .dt,.proj .ds{{display:none}}.post-d{{display:none}}#gh-repos .repo-row .dt,#gh-repos .repo-row .ds{{display:none}}#hf-list .repo-row .dt,#hf-list .repo-row .ds{{display:none}}}}
 /* Tap targets. A finger needs 24x24 (WCAG 2.2 2.5.8); the desktop rows and the
    [link] markers are about 18px and 14px tall. Grow the box, not the text: the
    links that sit on a line of their own get min-height, and the markers inside
    a sentence get a size bump as well. */
 @media(max-width:560px){{
-nav.top a,.linkrow a,a.pill,.cv-org a,.post-title a,.small a,footer a{{display:inline-block;min-width:24px;min-height:24px;line-height:24px;text-align:center}}
+.linkrow a,a.pill,.cv-org a,.post-title a,.small a,footer a{{display:inline-block;min-width:24px;min-height:24px;line-height:24px;text-align:center}}
 .proj a.nm,#gh-repos .repo-row a,#hf-list .repo-row a,.gh-more{{min-height:24px}}
 .linkrow{{line-height:2}}
 a.pill{{font-size:12px}}
@@ -418,7 +421,12 @@ a.pill{{font-size:12px}}
 <a href="https://scholar.google.com/citations?user=-7jEJJYAAAAJ" target="_blank" rel="me noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></span>google scholar</a>
 <a href="https://dblp.org/pid/439/8284.html" target="_blank" rel="me noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.075.002c-.096.013-.154.092-.094.31L4.97 7.73 3.1 8.6s-.56.26-.4.85l2.45 9.159s.16.59.72.33l6.169-2.869 1.3-.61s.52-.24.42-.79l-.01-.06-1.13-4.22-.658-2.45-.672-2.49v-.04s-.16-.59-.84-1L3.5.141s-.265-.16-.425-.139zM18.324 5.03a.724.724 0 0 0-.193.06l-5.602 2.6.862 3.2 1.09 4.08.01.06c.05.47-.411.79-.411.79l-1.88.87.5 1.89.04.1c.07.17.28.6.81.91l6.95 4.269s.68.41.52-.17l-1.981-7.4 1.861-.86s.56-.26.4-.85L18.85 5.42s-.116-.452-.526-.39z"/></svg></span>dblp</a>
 </div>
+<div class="bio">
+<img src="/assets/img/eric-spencer.jpg?v=20261224" width="352" height="352" alt="Eric Spencer" decoding="async">
+<div>
 {about}
+</div>
+</div>
 <div class="socials">
 <a href="https://illinois.edu" target="_blank" rel="noopener"><span class="ic"><img src="/assets/logos/uiuc.svg" width="14" height="18" alt="" loading="lazy"></span>UIUC</a>
 <a href="https://luc.edu" target="_blank" rel="noopener"><span class="ic"><img src="/assets/logos/loyola-72.webp" width="18" height="18" alt="" loading="lazy"></span>Loyola Chicago</a>
