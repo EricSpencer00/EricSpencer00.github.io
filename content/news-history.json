@@ -113,8 +113,8 @@
     {
       "date": "2025-01",
       "html": "just wrote up my Hall of Fame predictor from the Google Cloud × MLB hackathon. it’s a decision tree trained on baseball stats",
-      "url": "/projects/mlb-hackathon/",
-      "source": "/projects/mlb-hackathon/"
+      "url": "https://github.com/EricSpencer00/MLB-Hackathon",
+      "source": "https://github.com/EricSpencer00/MLB-Hackathon"
     },
     {
       "date": "2025-03",
@@ -179,26 +179,26 @@
     {
       "date": "2026-05-13",
       "html": "just put out the ChatTLA+ dataset. it has the verified training examples and the benchmark we used for the paper",
-      "url": "/projects/chattla-dataset/",
-      "source": "/projects/chattla-dataset/"
+      "url": "https://github.com/EricSpencer00/chattla-dataset-anon",
+      "source": "https://github.com/EricSpencer00/chattla-dataset-anon"
     },
     {
       "date": "2026-05-15",
       "html": "I made a little macOS app for putting cover art on MP3s. drop in the audio and an image and it does the rest locally",
-      "url": "/projects/tunes2tube-mac/",
-      "source": "/projects/tunes2tube-mac/"
+      "url": "https://github.com/EricSpencer00/tunes2tube-mac",
+      "source": "https://github.com/EricSpencer00/tunes2tube-mac"
     },
     {
       "date": "2026-05",
       "html": "I’ve been writing Coq and TLA+ specs for Rubik’s Snake. there’s a Python enumerator too",
-      "url": "/projects/rubix-snake-puzzle/",
-      "source": "/projects/rubix-snake-puzzle/"
+      "url": "https://github.com/EricSpencer00/rubix-snake-puzzle",
+      "source": "https://github.com/EricSpencer00/rubix-snake-puzzle"
     },
     {
       "date": "2026-05-20",
       "html": "I started making a programming language called Resilient. trying to put checked contracts and runtime recovery into the language itself. very much a research project",
-      "url": "/projects/resilient/",
-      "source": "/projects/resilient/"
+      "url": "/Resilient/",
+      "source": "/Resilient/"
     },
     {
       "date": "2026-06",

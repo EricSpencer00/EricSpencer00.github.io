@@ -41,7 +41,7 @@ def apply(path: Path, check: bool) -> str:
     text = path.read_text(encoding="utf-8", errors="replace")
     if MARKER in text:
         return "same"
-    if "<!-- redirect stub -->" in text:
+    if "<!-- redirect stub -->" in text or "<!-- retired page -->" in text:
         return "redirect-skipped"
     if "</head>" not in text:
         return "no-head"

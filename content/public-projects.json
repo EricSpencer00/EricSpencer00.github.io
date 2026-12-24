@@ -6,12 +6,6 @@
     "language": "TypeScript"
   },
   {
-    "name": "AEO Queries",
-    "url": "/projects/aeo-queries/",
-    "description": "Chrome extension that records the exact search queries ChatGPT, Claude and Perplexity issue for a prompt.",
-    "language": "JavaScript"
-  },
-  {
     "name": "aeo-extension",
     "url": "https://github.com/EricSpencer00/aeo-extension",
     "description": "Chrome extension that shows the exact web-search queries ChatGPT, Claude, and Perplexity run for your prompts.",
@@ -60,12 +54,6 @@
     "language": "Java"
   },
   {
-    "name": "Ancestry Tree Java Example",
-    "url": "/projects/ancestry-tree/",
-    "description": "Java graph-traversal example for checking ancestry links.",
-    "language": ""
-  },
-  {
     "name": "AoC2025",
     "url": "https://github.com/EricSpencer00/AoC2025",
     "description": "Advent of Code 2025 notes.",
@@ -86,7 +74,7 @@
   {
     "name": "arxiv-report",
     "url": "https://github.com/EricSpencer00/arxiv-report",
-    "description": "Interest-matched arXiv papers for your AI agent \u2014 free Cloudflare Workers API with semantic ranking, honest thresholds, and keyword fallback",
+    "description": "Interest-matched arXiv papers for your AI agent — free Cloudflare Workers API with semantic ranking, honest thresholds, and keyword fallback",
     "language": "TypeScript"
   },
   {
@@ -127,7 +115,7 @@
   },
   {
     "name": "BrightBet.tech",
-    "url": "/projects/brightbet/",
+    "url": "https://brightbet.tech/",
     "description": "Trade and prediction analysis platform built for HackIllinois 2026.",
     "language": ""
   },
@@ -159,12 +147,6 @@
     "name": "ChatGPT Research",
     "url": "/projects/chatgpt-research/",
     "description": "Loyola research on ChatGPT responses to CS2 data-structure questions.",
-    "language": ""
-  },
-  {
-    "name": "ChatTLA+ Dataset",
-    "url": "/projects/chattla-dataset/",
-    "description": "Dataset release for ChatTLA+, the TLA+ specification-generation paper presented at ICSOFT 2026.",
     "language": ""
   },
   {
@@ -264,12 +246,6 @@
     "language": "Shell"
   },
   {
-    "name": "Cubed Pack Solver",
-    "url": "/projects/cubed-pack-solve/",
-    "description": "A solver for packing 54 T-tetracubes into a 6x6x6 cube using Knuth's Dancing Links algorithm.",
-    "language": ""
-  },
-  {
     "name": "cubed-pack-solve",
     "url": "https://github.com/EricSpencer00/cubed-pack-solve",
     "description": "Solver for a 3-D cube-packing puzzle.",
@@ -278,7 +254,7 @@
   {
     "name": "Daily Task - Wellness Tracker",
     "url": "/projects/dailytask/",
-    "description": "A habit manager for daily consistency.",
+    "description": "iPhone app for remembering daily medicine and habits.",
     "language": ""
   },
   {
@@ -290,7 +266,7 @@
   {
     "name": "ddia",
     "url": "https://github.com/EricSpencer00/ddia",
-    "description": "DDIA study deck \u2014 chapter recall and trade-off practice. Served at ericspencer.us/ddia/",
+    "description": "DDIA study deck — chapter recall and trade-off practice. Served at ericspencer.us/ddia/",
     "language": "HTML"
   },
   {
@@ -326,7 +302,7 @@
   {
     "name": "drift",
     "url": "https://github.com/EricSpencer00/drift",
-    "description": "Procedural low-poly planet \u2014 Three.js + Perlin noise",
+    "description": "Procedural low-poly planet — Three.js + Perlin noise",
     "language": "HTML"
   },
   {
@@ -356,7 +332,7 @@
   {
     "name": "editorial-frontend",
     "url": "https://github.com/EricSpencer00/editorial-frontend",
-    "description": "Claude Code skill: editorial frontend design \u2014 typography-first, anti-vibe-code, 6 design DNAs",
+    "description": "Claude Code skill: editorial frontend design — typography-first, anti-vibe-code, 6 design DNAs",
     "language": ""
   },
   {
@@ -510,12 +486,6 @@
     "language": "Swift"
   },
   {
-    "name": "Goldbach Conjecture",
-    "url": "/projects/goldbach-conj/",
-    "description": "Verifying the Goldbach Conjecture by brute force for every even number up to 1 billion.",
-    "language": ""
-  },
-  {
     "name": "goldbach-conj",
     "url": "https://github.com/EricSpencer00/goldbach-conj",
     "description": "Brute-force verification of the strong Goldbach conjecture to 1e9.",
@@ -572,7 +542,7 @@
   {
     "name": "hotdog",
     "url": "https://github.com/EricSpencer00/hotdog",
-    "description": "Not Hotdog \u2014 a 136,417-parameter int8 CNN with hand-written JavaScript kernels, no dependencies. Served at ericspencer.us/hotdog/",
+    "description": "Not Hotdog — a 136,417-parameter int8 CNN with hand-written JavaScript kernels, no dependencies. Served at ericspencer.us/hotdog/",
     "language": "HTML"
   },
   {
@@ -618,12 +588,6 @@
     "language": "C"
   },
   {
-    "name": "Iterative Maze Solver Example",
-    "url": "/projects/iterative-maze-solver/",
-    "description": "Java iterator-based maze-solver example.",
-    "language": ""
-  },
-  {
     "name": "ITS-RAG-bot",
     "url": "https://github.com/EricSpencer00/ITS-RAG-bot",
     "description": "Retrieval-augmented assistant for an IT-service knowledge base.",
@@ -640,12 +604,6 @@
     "url": "https://github.com/EricSpencer00/llmjammer",
     "description": "Python source obfuscator built to confuse code-scraping LLMs.",
     "language": "Python"
-  },
-  {
-    "name": "Loyola ITS RAG Bot",
-    "url": "/projects/its-rag-bot/",
-    "description": "A voice-first RAG chatbot trained on Loyola's ITS knowledge base, built after two years of answering the same tickets.",
-    "language": ""
   },
   {
     "name": "LoyolaHACK",
@@ -776,7 +734,7 @@
   {
     "name": "pm-whale-tracker",
     "url": "https://github.com/EricSpencer00/pm-whale-tracker",
-    "description": "Polymarket whale tracker \u2014 browser-only, no backend. Lives at ericspencer.us/pm-whale-tracker",
+    "description": "Polymarket whale tracker — browser-only, no backend. Lives at ericspencer.us/pm-whale-tracker",
     "language": "TypeScript"
   },
   {
@@ -792,22 +750,10 @@
     "language": "Python"
   },
   {
-    "name": "Recursive Maze Solver Example",
-    "url": "/projects/recursive-maze-solver/",
-    "description": "Java recursion and graph-search maze-solver examples.",
-    "language": ""
-  },
-  {
     "name": "reelforge",
     "url": "https://github.com/EricSpencer00/reelforge",
     "description": "macOS app: Claude writes the script, ffmpeg burns the captions.",
     "language": "TypeScript"
-  },
-  {
-    "name": "Researching ChatGPT with ChatGPT",
-    "url": "/projects/meta-research/",
-    "description": "Transcript of ChatGPT prompts about CS2 data structures and maze solvers.",
-    "language": ""
   },
   {
     "name": "ReserveLibraryRoom",
@@ -884,7 +830,7 @@
   {
     "name": "rz-ecommerce-backend",
     "url": "https://github.com/EricSpencer00/rz-ecommerce-backend",
-    "description": "Ecommerce backend comparison: Resilient vs Rust vs Python \u2014 demo of vibe coding with verified contracts",
+    "description": "Ecommerce backend comparison: Resilient vs Rust vs Python — demo of vibe coding with verified contracts",
     "language": "Rust"
   },
   {
@@ -902,7 +848,7 @@
   {
     "name": "seedex",
     "url": "https://github.com/EricSpencer00/seedex",
-    "description": "Local-first coding companion for macOS and iPhone \u2014 BYOK models, Tailscale/SSH host control, GitHub App and MCP integration.",
+    "description": "Local-first coding companion for macOS and iPhone — BYOK models, Tailscale/SSH host control, GitHub App and MCP integration.",
     "language": "Rust"
   },
   {
@@ -943,7 +889,7 @@
   },
   {
     "name": "Song Recommender",
-    "url": "/projects/song-recommender/",
+    "url": "https://github.com/EricSpencer00/song-recommender",
     "description": "Python recommender that beats Spotify's mid suggestions.",
     "language": "Python"
   },
@@ -962,12 +908,12 @@
   {
     "name": "stardust",
     "url": "https://github.com/EricSpencer00/stardust",
-    "description": "Interactive cosmic particle art experience \u2014 move your cursor to shape the cosmos",
+    "description": "Interactive cosmic particle art experience — move your cursor to shape the cosmos",
     "language": "HTML"
   },
   {
     "name": "stemacle",
-    "url": "/projects/stemacle/",
+    "url": "https://stemacle.com/",
     "description": "Browser stem player that separates an audio file into drums, vocals, bass, and melody.",
     "language": "JavaScript"
   },
@@ -1004,7 +950,7 @@
   {
     "name": "tig-exam-trainer",
     "url": "https://github.com/EricSpencer00/tig-exam-trainer",
-    "description": "TIG Exam Trainer \u2014 The Three Books (Elon, Naval, Thiel) flashcard & mock exam tool",
+    "description": "TIG Exam Trainer — The Three Books (Elon, Naval, Thiel) flashcard & mock exam tool",
     "language": "HTML"
   },
   {
@@ -1012,24 +958,6 @@
     "url": "/apps/tla-generator/",
     "description": "Plain English in, model-checked TLA+ out - a self-correcting loop that runs until SANY and TLC pass and the invariant holds.",
     "language": "Python"
-  },
-  {
-    "name": "TLA+ Model of a Laptop",
-    "url": "/projects/tla-laptop/",
-    "description": "A formal TLA+ specification modeling a laptop's power states, battery, lid, thermals, and auto-suspend.",
-    "language": ""
-  },
-  {
-    "name": "TLA+ Model of a Walk-In Oven",
-    "url": "/projects/tla-walk-in-oven/",
-    "description": "A formal TLA+ specification of a walk-in industrial oven with a focus on safety interlocks.",
-    "language": ""
-  },
-  {
-    "name": "TLA+ Model of Dexcom G7",
-    "url": "/projects/tla-dexcom-g7/",
-    "description": "A formal TLA+ specification of the Dexcom G7 continuous glucose monitor's behavior and safety properties.",
-    "language": ""
   },
   {
     "name": "tla-dataset-pipeline",
@@ -1106,7 +1034,7 @@
   {
     "name": "tlakit",
     "url": "https://tlakit.pages.dev/",
-    "description": "A Python and notebook client for the TLA+ toolchain \u2014 model-check specs from Jupyter, get structured results back",
+    "description": "A Python and notebook client for the TLA+ toolchain — model-check specs from Jupyter, get structured results back",
     "language": "Python"
   },
   {
@@ -1124,7 +1052,7 @@
   {
     "name": "tutor",
     "url": "https://github.com/EricSpencer00/tutor",
-    "description": "Daily-article teaching site \u2014 new topic every day, deployed via GitHub Pages",
+    "description": "Daily-article teaching site — new topic every day, deployed via GitHub Pages",
     "language": "Python"
   },
   {
@@ -1160,7 +1088,7 @@
   {
     "name": "VoCal",
     "url": "/apps/vocal/",
-    "description": "Voice-first calorie and macro tracker for iOS \u2014 speak a meal, get nutrition in under three seconds. HealthKit, widgets, Live Activities, Watch.",
+    "description": "Voice-first calorie and macro tracker for iOS — speak a meal, get nutrition in under three seconds. HealthKit, widgets, Live Activities, Watch.",
     "language": "Swift"
   },
   {
@@ -1190,7 +1118,7 @@
   {
     "name": "~/.zshrc",
     "url": "/projects/my-zshrc/",
-    "description": "Annotated walkthrough of a shell config.",
+    "description": "Ran every time I open a terminal.",
     "language": "Shell"
   }
 ]

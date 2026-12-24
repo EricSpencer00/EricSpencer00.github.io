@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GraceNook | Eric Spencer</title>
-<meta name="description" content="GraceNook: a Facebook rebuild on Cloudflare Workers, React Server Components and D1, with an ad portal and admin roles.">
+<meta name="description" content="GraceNook: a Facebook clone I built for fun on Cloudflare from a semester-long systems design assignment at Loyola.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/fb-clone/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="GraceNook | Eric Spencer">
-<meta property="og:description" content="GraceNook: a Facebook rebuild on Cloudflare Workers, React Server Components and D1, with an ad portal and admin roles.">
+<meta property="og:description" content="GraceNook: a Facebook clone I built for fun on Cloudflare from a semester-long systems design assignment at Loyola.">
 <meta property="og:url" content="https://ericspencer.us/projects/fb-clone/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-fb-clone.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="GraceNook | Eric Spencer">
-<meta name="twitter:description" content="GraceNook: a Facebook rebuild on Cloudflare Workers, React Server Components and D1, with an ad portal and admin roles.">
+<meta name="twitter:description" content="GraceNook: a Facebook clone I built for fun on Cloudflare from a semester-long systems design assignment at Loyola.">
 <meta property="linkedin:title" content="GraceNook | Eric Spencer">
-<meta property="linkedin:description" content="GraceNook: a Facebook rebuild on Cloudflare Workers, React Server Components and D1, with an ad portal and admin roles.">
+<meta property="linkedin:description" content="GraceNook: a Facebook clone I built for fun on Cloudflare from a semester-long systems design assignment at Loyola.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"GraceNook",
-"description":"A FaceBook Clone",
-"url":"https://ericspencer.us/projects/fb-clone/",
-"image":"https://ericspencer.us/assets/og/projects-fb-clone.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-12-14",
-"mainEntityOfPage":"https://ericspencer.us/projects/fb-clone/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"GraceNook","description":"GraceNook: a Facebook clone I built for fun on Cloudflare from a semester-long systems design assignment at Loyola.","url":"https://ericspencer.us/projects/fb-clone/","image":"https://ericspencer.us/assets/og/projects-fb-clone.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-12-14","mainEntityOfPage":"https://ericspencer.us/projects/fb-clone/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"GraceNook"}]}]}
 </script>
 <style>
 :root{
@@ -143,16 +135,16 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">GraceNook<span class="ln"></span></h1>
-<p class="meta">A FaceBook Clone</p>
+<p class="meta"><time datetime="2025-12-14">2025-12-14</time></p>
 <p class="meta">repo: <a href="https://github.com/EricSpencer00/fb-clone" target="_blank" rel="noopener">https://github.com/EricSpencer00/fb-clone</a></p>
 <hr class="dash">
-<p>GraceNook runs on CloudFlare, which offers free hosting for fullstack sites without a credit card. The project comes out of a systems design class in the Quinlan Business School at Loyola, where the semester long assignment was to create an entire architecture for a product. The system was then built out from that design. Producing a live demo of the site took 3% of a monthly Copilot allowance in Claude Haiku usage, with the design specification serving as one large prompt.</p>
-<p>The target was Facebook's specifications, rebuilt in a realistic way: liking posts, commenting on other people's photos, and direct messages between friends. Ads were included to make the platform economically feasible. That required an ad portal, and managing both the ad portal and the platform required admins with elevated access.</p>
-<p>The app is a small CloudFlare worker with React Server Components, a light R1 database, and a frontend in NextJS.</p>
+<p>This semester, I got really into utilizing CloudFlare for my projects. They offer completely free hosting for fullstack sites, without a credit card. I had taken a systems design class in the Quinlan Business School at Loyola. The semester long assignment was to create an entire architecture for any product we desired. However, I wanted to build our system out for fun. Creating a live demo of the site was as easy as giving Claude Haiku 3% of my monthly Copilot usage. You can compare the semester long project design specification as one large prompt engineering exercise. </p>
+<p>The idea was to rebuild Facebook's specifications in a realistic way. We would use their ideas of liking posts, commenting on other's photos, and DM'ing friends as well. In order to make the project economically feasible, we allowed ads on the platform. This required an ad portal. To manage both the ad portal and the platform, Admins with elevated access were necessary. </p>
+<p>The app had a small CloudFlare worker with React Server Components, a light D1 database, and a beautiful frontend in NextJS.</p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>

@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DexVal | Eric Spencer</title>
-<meta name="description" content="A project analyzing Dexcom CGM data beyond the standard Clarity app.">
+<meta name="description" content="I&#x27;m a Type 1 Diabetic, and I want to go beyond what Dexcom Clarity shows. This project displays and analyzes my Dexcom CGM data.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/dexval/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DexVal | Eric Spencer">
-<meta property="og:description" content="A project analyzing Dexcom CGM data beyond the standard Clarity app.">
+<meta property="og:description" content="I&#x27;m a Type 1 Diabetic, and I want to go beyond what Dexcom Clarity shows. This project displays and analyzes my Dexcom CGM data.">
 <meta property="og:url" content="https://ericspencer.us/projects/dexval/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-dexval.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="DexVal | Eric Spencer">
-<meta name="twitter:description" content="A project analyzing Dexcom CGM data beyond the standard Clarity app.">
+<meta name="twitter:description" content="I&#x27;m a Type 1 Diabetic, and I want to go beyond what Dexcom Clarity shows. This project displays and analyzes my Dexcom CGM data.">
 <meta property="linkedin:title" content="DexVal | Eric Spencer">
-<meta property="linkedin:description" content="A project analyzing Dexcom CGM data beyond the standard Clarity app.">
+<meta property="linkedin:description" content="I&#x27;m a Type 1 Diabetic, and I want to go beyond what Dexcom Clarity shows. This project displays and analyzes my Dexcom CGM data.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"DexVal",
-"description":"A project analyzing Dexcom CGM data beyond the standard Clarity app.",
-"url":"https://ericspencer.us/projects/dexval/",
-"image":"https://ericspencer.us/assets/og/projects-dexval.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2024-04-18",
-"mainEntityOfPage":"https://ericspencer.us/projects/dexval/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"DexVal","description":"I'm a Type 1 Diabetic, and I want to go beyond what Dexcom Clarity shows. This project displays and analyzes my Dexcom CGM data.","url":"https://ericspencer.us/projects/dexval/","image":"https://ericspencer.us/assets/og/projects-dexval.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2024-04-18","mainEntityOfPage":"https://ericspencer.us/projects/dexval/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"DexVal"}]}]}
 </script>
 <style>
 :root{
@@ -143,31 +135,33 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">DexVal<span class="ln"></span></h1>
-<p class="meta">A project analyzing Dexcom CGM data beyond the standard Clarity app.</p>
+<p class="meta"><time datetime="2024-04-18">2024-04-18</time></p>
 <hr class="dash">
-<p>DexVal reads and reports on data from a Dexcom continuous glucose monitor (CGM). It is a historical prototype for displaying glucose data and summary metrics, not a clinical tool or medical advice.</p>
-<p>A sensor is worn on the body. A transmitter reads glucose levels from it and sends the data to a phone through Dexcom's cloud database. Two Dexcom apps read that data, over different windows:</p>
+<p>Being a Type 1 Diabetic, a Continuous Glucose Monitor (CGM) is necessary for my daily life.<br>
+The Dexcom allows me to track my blood glucose levels throughout the day.<br>
+Key metrics like Time in Range percentage and A1C estimator help ensure I stay healthy.  </p>
+<p>Through a sensor on my body, a transmitter reads glucose levels and sends the data to my phone via Dexcom's cloud database.  </p>
 <ul>
-<li>The Dexcom G6 mobile app displays data for the past 24 hours.</li>
-<li>The Dexcom Clarity app displays data for the past year.</li>
+<li>Dexcom G6 mobile app: Displays data for the past 24 hours  </li>
+<li>Dexcom Clarity app: Displays data for the past year  </li>
 </ul>
-<p>At present DexVal displays Dexcom data. Planned work covers habit and trend analysis.</p>
+<p>However, I want to go beyond Clarity's capabilities.<br>
+I aim to analyze habits, trends, and other influencing factors to gain deeper insights into my glucose patterns.  </p>
+<p>Right now, this project displays Dexcom data, but I hope to expand its functionality to outperform apps like Sugarmate and Clarity in the future.</p>
 <hr class="dash">
-<h3>Illustrative output from the prototype (<code>main.py</code>)</h3>
-<pre class="code"><code>
-Your current glucose level is 136 mg/dL (steady →) &lt;br&gt;
+<h3>Example Output (<code>main.py</code>):</h3>
+<pre class="code"><code>Your current glucose level is 136 mg/dL (steady →) &lt;br&gt;
 Time of reading: 2024-04-18 13:07:31 &lt;br&gt;
 Glucose state: In Range &lt;br&gt;
 Average glucose level: 141.5451 mg/dL &lt;br&gt;
 Estimated A1C: 9.484 &lt;br&gt;
-Time in Range (70-150 mg/dL): 58.33%
-</code></pre>
+Time in Range (70-150 mg/dL): 58.33%</code></pre>
 <hr class="dash">
-<h3>Links</h3>
+<h3>Useful Links:</h3>
 <ul>
 <li><a href="https://github.com/EricSpencer00/Dexcom-Statistics" target="_blank" rel="noopener">GitHub Repository</a></li>
 </ul>

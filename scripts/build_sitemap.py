@@ -56,7 +56,7 @@ CORE_URLS = {
 
 
 def belongs_in_sitemap(url):
-    return url in CORE_URLS or url.startswith(f"{SITE}/projects/")
+    return url in CORE_URLS or url.startswith((f"{SITE}/projects/", f"{SITE}/blog/"))
 
 
 def last_commit(path):

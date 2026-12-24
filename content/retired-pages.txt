@@ -1,0 +1,52 @@
+# Project writeups taken down because the text was AI-generated.
+# slug|title|where the old link goes now
+#
+# scripts/build_legacy_redirects.py turns each one into a noindex redirect, so
+# old links still reach the project itself. To bring a page back, write it and
+# delete its line here.
+
+# Published with a "Written with AI" footer (commit 68ade8b)
+aoc2025|Advent of Code 2025|https://github.com/EricSpencer00/AoC2025
+chattla-dataset|ChatTLA+ Dataset & Benchmark|https://github.com/EricSpencer00/chattla-dataset-anon
+goldbach-conj|Goldbach Conjecture|https://github.com/EricSpencer00/goldbach-conj
+cubed-pack-solve|Cubed Pack Solver|https://github.com/EricSpencer00/cubed-pack-solve
+its-rag-bot|Loyola ITS RAG Bot|https://github.com/EricSpencer00/ITS-RAG-bot
+tla-dexcom-g7|TLA+ Model of Dexcom G7|https://github.com/EricSpencer00/tla-dexcom-g7
+tla-laptop|TLA+ Model of a Laptop|https://github.com/EricSpencer00/tla-laptop
+tla-walk-in-oven|TLA+ Model of a Walk-In Oven|https://github.com/EricSpencer00/tla-walk-in-oven
+ai-conversation|AIs Talking Philosophy|https://github.com/EricSpencer00/ai-conversation
+ascii-llm-training|Training an LLM on ASCII|https://github.com/EricSpencer00/ascii-llm-training
+gesture|Gesture|https://github.com/EricSpencer00/Gesture
+ios-soundboard|iOS Soundboard|https://github.com/EricSpencer00/iOS-soundboard
+mc-carspot|mc-carspot|https://github.com/EricSpencer00/mc-carspot
+mlb-hackathon|MLB Hall of Fame Predictor|https://github.com/EricSpencer00/MLB-Hackathon
+tla-formal-generation|TLA+ Formal Generation|https://github.com/EricSpencer00/tla-formal-generation
+claude-architect-quiz|Claude Architect Quiz|https://github.com/EricSpencer00/Claude-architect-quiz
+comp388-llm|COMP 388 LLM Homework|https://github.com/EricSpencer00/comp388-llm
+resilient|Resilient|/Resilient/
+rubix-snake-puzzle|Rubik's Snake|https://github.com/EricSpencer00/rubix-snake-puzzle
+tunes2tube-mac|tunes2tube|https://github.com/EricSpencer00/tunes2tube-mac
+
+# Generated in bulk (commit 2aa4c78, "genned-mds")
+brightbet|BrightBet.tech|https://brightbet.tech/
+
+# Verbatim ChatGPT transcripts
+ancestry-tree|Ancestry Tree Java Example|/projects/chatgpt-research/
+iterative-maze-solver|Iterative Maze Solver Example|/projects/chatgpt-research/
+meta-research|Researching ChatGPT with ChatGPT|/projects/chatgpt-research/
+recursive-maze-solver|Recursive Maze Solver Example|/projects/chatgpt-research/
+
+# No version in Eric's own words anywhere in the history
+aeo-queries|AEO Queries|https://github.com/EricSpencer00/aeo-extension
+agent-board|Agent Board|/projects/
+ai-music-playground|AI Music Playground|/projects/
+gitkey|Git Key Guardian|https://github.com/EricSpencer00/git-key-guardian
+hermes-ops|Hermes Ops|/projects/
+i-paid-for-this-shirt|I Paid For This Shirt|https://ipaidforthisshirt.com/
+instxnt|instxnt.xyz|https://instxnt.xyz/
+phoneclaw|PhoneClaw|/projects/
+song-recommender|Song Recommender|https://github.com/EricSpencer00/song-recommender
+stemacle|Stemacle|https://stemacle.com/
+tdx-window-blocker|TDX Window Blocker|https://github.com/EricSpencer00/WindowBlockerForTDX-MacOS
+tla-plus|TLA+ projects, tools, and research|/research/
+udp-server-binary|UDP server (binary)|https://github.com/EricSpencer00/UDP-server-binary

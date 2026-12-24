@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AuraOS | Eric Spencer</title>
-<meta name="description" content="AuraOS: an AI-enabled OS on a VM, with an Ollama server on the host, a web server for the guest, and Python apps built for Ubuntu.">
+<meta name="description" content="My Operating Systems final project was an AI enabled operating system on a VM, with an Ollama server on the host machine.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/ai-os/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AuraOS | Eric Spencer">
-<meta property="og:description" content="AuraOS: an AI-enabled OS on a VM, with an Ollama server on the host, a web server for the guest, and Python apps built for Ubuntu.">
+<meta property="og:description" content="My Operating Systems final project was an AI enabled operating system on a VM, with an Ollama server on the host machine.">
 <meta property="og:url" content="https://ericspencer.us/projects/ai-os/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-ai-os.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="AuraOS | Eric Spencer">
-<meta name="twitter:description" content="AuraOS: an AI-enabled OS on a VM, with an Ollama server on the host, a web server for the guest, and Python apps built for Ubuntu.">
+<meta name="twitter:description" content="My Operating Systems final project was an AI enabled operating system on a VM, with an Ollama server on the host machine.">
 <meta property="linkedin:title" content="AuraOS | Eric Spencer">
-<meta property="linkedin:description" content="AuraOS: an AI-enabled OS on a VM, with an Ollama server on the host, a web server for the guest, and Python apps built for Ubuntu.">
+<meta property="linkedin:description" content="My Operating Systems final project was an AI enabled operating system on a VM, with an Ollama server on the host machine.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"AuraOS",
-"description":"AI Enabled Operating System",
-"url":"https://ericspencer.us/projects/ai-os/",
-"image":"https://ericspencer.us/assets/og/projects-ai-os.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-12-15",
-"mainEntityOfPage":"https://ericspencer.us/projects/ai-os/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"AuraOS","description":"My Operating Systems final project was an AI enabled operating system on a VM, with an Ollama server on the host machine.","url":"https://ericspencer.us/projects/ai-os/","image":"https://ericspencer.us/assets/og/projects-ai-os.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-12-15","mainEntityOfPage":"https://ericspencer.us/projects/ai-os/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"AuraOS"}]}]}
 </script>
 <style>
 :root{
@@ -143,15 +135,15 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">AuraOS<span class="ln"></span></h1>
-<p class="meta">AI Enabled Operating System</p>
+<p class="meta"><time datetime="2025-12-15">2025-12-15</time></p>
 <p class="meta">repo: <a href="https://github.com/EricSpencer00/ai-os" target="_blank" rel="noopener">https://github.com/EricSpencer00/ai-os</a></p>
 <hr class="dash">
-<p>AuraOS runs Ubuntu apps in a VM while the host runs Ollama. The setup starts the VM, initializes its driver and memory, and opens the ports used by the guest.</p>
-<p>The <code>./auraos.sh</code> script installs the Python environments and prepares the VM for local development.</p>
+<p>My Operating Systems final project was an AI enabled operating system on a VM. Basically, setting up an Ollama server on the host machine, creating a web server to serve our vm, initializing a driver along with memory, compiling Python apps to run on Ubuntu, and making sure everything can talk to each other in a reproducable way. </p>
+<p>Our hero of the day is the ./auraos.sh script which can setup everything required for the VM to run and develop on. It installs everything from Python environments to making sure ports are open and working. </p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>

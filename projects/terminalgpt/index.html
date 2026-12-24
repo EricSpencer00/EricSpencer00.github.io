@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Terminal GPT | Eric Spencer</title>
-<meta name="description" content="A small Python CLI for chatting with OpenAI and running English-to-Bash commands from the terminal.">
+<meta name="description" content="Chat with an OpenAI model inside the terminal, perfect if you hate the buggy web versions. Also executes commands from English to Bash.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/terminalgpt/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Terminal GPT | Eric Spencer">
-<meta property="og:description" content="A small Python CLI for chatting with OpenAI and running English-to-Bash commands from the terminal.">
+<meta property="og:description" content="Chat with an OpenAI model inside the terminal, perfect if you hate the buggy web versions. Also executes commands from English to Bash.">
 <meta property="og:url" content="https://ericspencer.us/projects/terminalgpt/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-terminalgpt.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Terminal GPT | Eric Spencer">
-<meta name="twitter:description" content="A small Python CLI for chatting with OpenAI and running English-to-Bash commands from the terminal.">
+<meta name="twitter:description" content="Chat with an OpenAI model inside the terminal, perfect if you hate the buggy web versions. Also executes commands from English to Bash.">
 <meta property="linkedin:title" content="Terminal GPT | Eric Spencer">
-<meta property="linkedin:description" content="A small Python CLI for chatting with OpenAI and running English-to-Bash commands from the terminal.">
+<meta property="linkedin:description" content="Chat with an OpenAI model inside the terminal, perfect if you hate the buggy web versions. Also executes commands from English to Bash.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"Terminal GPT",
-"description":"A small Python CLI for chatting with OpenAI and running English-to-Bash commands from the terminal.",
-"url":"https://ericspencer.us/projects/terminalgpt/",
-"image":"https://ericspencer.us/assets/og/projects-terminalgpt.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-01-10",
-"mainEntityOfPage":"https://ericspencer.us/projects/terminalgpt/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Terminal GPT","description":"Chat with an OpenAI model inside the terminal, perfect if you hate the buggy web versions. Also executes commands from English to Bash.","url":"https://ericspencer.us/projects/terminalgpt/","image":"https://ericspencer.us/assets/og/projects-terminalgpt.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-01-10","mainEntityOfPage":"https://ericspencer.us/projects/terminalgpt/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"Terminal GPT"}]}]}
 </script>
 <style>
 :root{
@@ -143,21 +135,20 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">Terminal GPT<span class="ln"></span></h1>
-<p class="meta">A small Python CLI for chatting with OpenAI and running English-to-Bash commands from the terminal.</p>
+<p class="meta"><time datetime="2025-01-10">2025-01-10</time></p>
 <p class="meta">repo: <a href="https://github.com/EricSpencer00/TerminalGPT" target="_blank" rel="noopener">https://github.com/EricSpencer00/TerminalGPT</a></p>
 <hr class="dash">
-<p>Terminal GPT was written in early 2025. It puts a ChatGPT client in the shell, so that asking a quick question does not require a browser tab. The repository contains two scripts.</p>
-<p>The first, <code>gpt.py</code>, is a streaming chat REPL. Responses stream back in cyan and the conversation history is held for the length of the session. It uses the OpenAI Python SDK directly, with <code>gpt-4</code> as the default model; <code>gpt-3.5-turbo</code> and <code>gpt-4-turbo</code> are commented out in the source and can be swapped in to reduce token costs. Ctrl+C is handled in two stages: the first interrupt stops the in-flight request, and a second one quits.</p>
-<p>This is the script aliased as <code>gpt</code> in the <a href="/projects/my-zshrc/">.zshrc</a>, so a chat opens from any directory. The alias activates the virtual environment and runs <code>gpt.py</code>.</p>
+<p><a href="https://github.com/EricSpencer00/TerminalGPT/" target="_blank" rel="noopener">GitHub Repo</a></p>
+<h3>gpt.py</h3>
+<p>Once you hook up an OpenAI model (using paid credits or using a free API with limits), you can chat with it inside the terminal, perfect if you hate the buggy web versions and want to integrate as much as you can into the terminal.</p>
 <p><img src="/assets/articles/terminalgpt/terminalgpt.webp" alt="Photo of program working" width="1344" height="232" loading="lazy" decoding="async"></p>
-<p>The second script, <code>exe.py</code>, translates English into shell commands. Given something like "create a folder called notes and cd into it", it asks an LLM for the corresponding shell command, prints what it is about to run, and waits for a <code>y</code> before executing. A sanitizer strips anything containing <code>..</code>, and a dangerous-keyword check covering <code>rm</code>, <code>sudo</code>, <code>chmod</code>, <code>chown</code>, <code>curl</code>, and <code>wget</code> forces an additional <code>yes</code> confirmation.</p>
-<p>Unlike <code>gpt.py</code>, this script runs against OpenRouter's free <code>deepseek/deepseek-chat:free</code> model rather than OpenAI, since the task is command translation rather than the strongest possible answer. It also has a retry loop: when a generated command fails, the error message is fed back to the model, up to three times.</p>
+<h3>exe.py</h3>
+<p>The perfect tool for executing commands from English to Bash. If you're new to the terminal and have enough savy to getting the venv set up but not any other commands, then this program is for you. Using a wrapper, give exe.py the problem you want to solve in your terminal and generate a solution with an OpenAI model. There is a confirmation in any command that's generated, so don't worry about rm -rfing your directory.</p>
 <p><img src="/assets/articles/terminalgpt/terminalgpt_exe.webp" alt="Photo of terminal with the program working" width="1344" height="362" loading="lazy" decoding="async"></p>
-<p><a href="https://github.com/EricSpencer00/TerminalGPT/" target="_blank" rel="noopener">Source is on GitHub.</a> The repository is two files, an <code>install.sh</code>, and a <code>requirements.txt</code>. Setup is to place <code>OPENAI_API_KEY_ENV</code> in a <code>.env</code> next to <code>gpt.py</code>, set <code>OPENROUTER_API_KEY</code> for <code>exe.py</code>, and alias whichever script is wanted.</p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>

@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CTA Transit Tracker | Eric Spencer</title>
-<meta name="description" content="A real-time bus and train tracking system built during Loyola&#x27;s Hackathon.">
+<meta name="description" content="During Loyola&#x27;s Spring Hackathon, I built CTA Transit Tracker, a horribly buggy app with real-time bus and train predictions across Chicago.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/loyolahack/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="CTA Transit Tracker | Eric Spencer">
-<meta property="og:description" content="A real-time bus and train tracking system built during Loyola&#x27;s Hackathon.">
+<meta property="og:description" content="During Loyola&#x27;s Spring Hackathon, I built CTA Transit Tracker, a horribly buggy app with real-time bus and train predictions across Chicago.">
 <meta property="og:url" content="https://ericspencer.us/projects/loyolahack/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-loyolahack.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="CTA Transit Tracker | Eric Spencer">
-<meta name="twitter:description" content="A real-time bus and train tracking system built during Loyola&#x27;s Hackathon.">
+<meta name="twitter:description" content="During Loyola&#x27;s Spring Hackathon, I built CTA Transit Tracker, a horribly buggy app with real-time bus and train predictions across Chicago.">
 <meta property="linkedin:title" content="CTA Transit Tracker | Eric Spencer">
-<meta property="linkedin:description" content="A real-time bus and train tracking system built during Loyola&#x27;s Hackathon.">
+<meta property="linkedin:description" content="During Loyola&#x27;s Spring Hackathon, I built CTA Transit Tracker, a horribly buggy app with real-time bus and train predictions across Chicago.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"CTA Transit Tracker",
-"description":"A real-time bus and train tracking system built during Loyola's Hackathon.",
-"url":"https://ericspencer.us/projects/loyolahack/",
-"image":"https://ericspencer.us/assets/og/projects-loyolahack.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-02-16",
-"mainEntityOfPage":"https://ericspencer.us/projects/loyolahack/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"CTA Transit Tracker","description":"During Loyola's Spring Hackathon, I built CTA Transit Tracker, a horribly buggy app with real-time bus and train predictions across Chicago.","url":"https://ericspencer.us/projects/loyolahack/","image":"https://ericspencer.us/assets/og/projects-loyolahack.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-02-16","mainEntityOfPage":"https://ericspencer.us/projects/loyolahack/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"CTA Transit Tracker"}]}]}
 </script>
 <style>
 :root{
@@ -143,22 +135,20 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">CTA Transit Tracker<span class="ln"></span></h1>
-<p class="meta">A real-time bus and train tracking system built during Loyola&#x27;s Hackathon.</p>
+<p class="meta"><time datetime="2025-02-16">2025-02-16</time></p>
 <p class="meta">repo: <a href="https://github.com/EricSpencer00/LoyolaHACK" target="_blank" rel="noopener">https://github.com/EricSpencer00/LoyolaHACK</a></p>
 <hr class="dash">
-<hr>
-<p><a href="https://youtube.com/watch?v=u8ivcj2fhrk" target="_blank" rel="noopener">&#9654; Watch on YouTube</a></p>
-<hr>
-<p>CTA Transit Tracker is a full-stack web app that predicts when Chicago buses and trains are about to arrive near a saved home location and sends a text about it. It was built solo in under 48 hours during Loyola's Spring Hackathon, which is enough time to write the code and about half the time needed to make it stop breaking.</p>
-<p>The premise is to notice when a bus is a few minutes from a stop and send a text, instead of refreshing the CTA app. The CTA exposes real-time prediction APIs for both buses and trains, and publishes GTFS feeds, the standard transit data format, distributed as a set of CSVs (<code>stops.txt</code>, <code>shapes.txt</code>, and so on) describing every route and stop in the system. The data was already available. Everything around it is what the project builds.</p>
-<p>The backend is Flask with SQLite for storage and Flask-Migrate/Alembic for schema changes, which came up more often than expected for a weekend project. The map is Leaflet: a draggable marker sets the home location, lines of interest are selected, and both are saved to the account. Authentication is OTP over SMS, so no passwords are stored. Notifications run on Celery with a beat scheduler that wakes on an interval, polls the CTA prediction APIs for the saved lines, and decides whether anything is close enough to be worth a message.</p>
-<p>The texting is the cheap trick of the project. Rather than paying for Twilio for a hackathon demo, texts go out through SMS-over-email gateways: every US carrier runs an email-to-SMS bridge (<code>number@txt.att.net</code>, <code>@vtext.com</code>, and others), so the app sends an email and the carrier delivers it as a text. Reliability is roughly what that suggests. It worked for the demo.</p>
-<p>Running all of this in one place takes a Procfile with the Flask app under Gunicorn, the Celery worker, and the Celery beat scheduler, in the Heroku style, though during the hackathon it ran locally on a laptop in a Loyola classroom. Nothing crashed during the judging round.</p>
-<p>The app is still buggy. The code is at the <a href="https://github.com/EricSpencer00/LoyolaHACK" target="_blank" rel="noopener">GitHub repo</a>, and a <a href="https://youtu.be/u8ivcj2fhrk" target="_blank" rel="noopener">demo video</a> shows it working through a flow.</p>
+<p><a href="https://www.youtube.com/watch?v=u8ivcj2fhrk" target="_blank" rel="noopener">Watch on YouTube</a></p>
+<p>During Loyola’s Spring Hackathon, I built CTA Transit Tracker, a horribly buggy full-stack web app that provides real-time bus and train predictions across Chicago. It integrates CTA’s APIs, GTFS data, and a custom notification system that texts users when their favorite lines are arriving near their home.</p>
+<h3>Useful Links:</h3>
+<ul>
+<li><a href="https://github.com/EricSpencer00/LoyolaHACK" target="_blank" rel="noopener">GitHub Repository</a>  </li>
+<li><a href="https://youtu.be/u8ivcj2fhrk" target="_blank" rel="noopener">Demo Video</a></li>
+</ul>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>

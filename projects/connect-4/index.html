@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Connect 4 Game Engine | Eric Spencer</title>
-<meta name="description" content="A Connect 4 analyzer built like a chess engine, trained on 67,557 legal positions labelled win, loss, or tie.">
+<meta name="description" content="Inspired by chess engines that predict how long it will take for a player to win a game, I created the same thing for Connect 4.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/connect-4/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Connect 4 Game Engine | Eric Spencer">
-<meta property="og:description" content="A Connect 4 analyzer built like a chess engine, trained on 67,557 legal positions labelled win, loss, or tie.">
+<meta property="og:description" content="Inspired by chess engines that predict how long it will take for a player to win a game, I created the same thing for Connect 4.">
 <meta property="og:url" content="https://ericspencer.us/projects/connect-4/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-connect-4.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Connect 4 Game Engine | Eric Spencer">
-<meta name="twitter:description" content="A Connect 4 analyzer built like a chess engine, trained on 67,557 legal positions labelled win, loss, or tie.">
+<meta name="twitter:description" content="Inspired by chess engines that predict how long it will take for a player to win a game, I created the same thing for Connect 4.">
 <meta property="linkedin:title" content="Connect 4 Game Engine | Eric Spencer">
-<meta property="linkedin:description" content="A Connect 4 analyzer built like a chess engine, trained on 67,557 legal positions labelled win, loss, or tie.">
+<meta property="linkedin:description" content="Inspired by chess engines that predict how long it will take for a player to win a game, I created the same thing for Connect 4.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"Connect 4 Game Engine",
-"description":"A Chess engine-esque Connect 4 analyzer",
-"url":"https://ericspencer.us/projects/connect-4/",
-"image":"https://ericspencer.us/assets/og/projects-connect-4.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2025-06-29",
-"mainEntityOfPage":"https://ericspencer.us/projects/connect-4/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Connect 4 Game Engine","description":"Inspired by chess engines that predict how long it will take for a player to win a game, I created the same thing for Connect 4.","url":"https://ericspencer.us/projects/connect-4/","image":"https://ericspencer.us/assets/og/projects-connect-4.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2025-06-29","mainEntityOfPage":"https://ericspencer.us/projects/connect-4/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"Connect 4 Game Engine"}]}]}
 </script>
 <style>
 :root{
@@ -143,24 +135,24 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">Connect 4 Game Engine<span class="ln"></span></h1>
-<p class="meta">A Chess engine-esque Connect 4 analyzer</p>
+<p class="meta"><time datetime="2025-06-29">2025-06-29</time></p>
 <p class="meta">repo: <a href="https://github.com/EricSpencer00/connect-4" target="_blank" rel="noopener">https://github.com/EricSpencer00/connect-4</a></p>
 <hr class="dash">
 <p><img src="/assets/articles/previews/connect-4.webp" alt="Photo of the Connect 4 game engine" width="996" height="726" loading="lazy" decoding="async"></p>
-<p><a href="https://en.wikipedia.org/wiki/Chess_engine" target="_blank" rel="noopener">Chess engines</a> mathematically predict how long it will take for a player to win a game, or the likelihood of a player winning at all. This project does the same thing for Connect 4.</p>
+<p>Inspired by <a href="https://en.wikipedia.org/wiki/Chess_engine" target="_blank" rel="noopener">Chess Engines</a> that mathematically predict how long it will take for a player to win a game (or the liklihood of a player winning a game), I created the same thing for Connect 4. </p>
 <p><a href="https://github.com/EricSpencer00/connect-4" target="_blank" rel="noopener">GitHub Repo</a></p>
-<h2>Solved mode<span class="ln"></span></h2>
-<p>The AI was trained on 67,557 unique and legal positions at move 4, meaning both players have played four moves each. Each position is labeled with the game-theoretic outcome of win, loss or tie. The positions are restricted to those in which neither player has won and neither has a forcing move on the next play (three in a row and similar positions). The dataset came from work by John Tromp, <a href="https://tromp.github.io" target="_blank" rel="noopener">tromp.github.io</a>.</p>
-<p><i>Sidenote: simple html pages like the one linked above are extremely optimized for browsers that expect thousands of lines of JavaScript.</i></p>
-<p>Connect 4 is a solved game: a first player who plays optimally wins 100% of the time. Most people do not.</p>
-<h2>Formal methods<span class="ln"></span></h2>
-<p>There is also a TLA+ specification for Connect 4, shrunk to a checkable size. A full 7 by 6 board is far too large to check on a Mac Mini.</p>
-<pre class="code"><code>
-SPECIFICATION Spec
+<h2>Solved Mode<span class="ln"></span></h2>
+<p>The AI was trained on 67,557 unique and legal positions by move 4 (both players have just played 4 moves each) of the game. Each position is labeled with the game-theoretic outcome of win/loss/tie. Also, these positions require no player to have won nor have a forcing move on the next play (3 in a row and similar positions). The dataset was acquired from work by John Tromp <a href="https://tromp.github.io" target="_blank" rel="noopener">tromp.github.io</a>.</p>
+<p><em>Sidenote, I absolutely love simple html pages like the one above. 
+They're extremely optimized for browsers that expect thousands of lines of JavaScript.</em></p>
+<p>Connect 4 is a solved game, meaning that if you play first and play optimally, you will win 100% of the time (Most people do not).</p>
+<h2>Formal Methods<span class="ln"></span></h2>
+<p>Additionally, there's a TLA+ specification for Connect 4 but shrunk for reasonability. Since 7 x 6 is way too large for my Mac Mini, I'll probably explore this in full once Apple adopts Quantum Computing.</p>
+<pre class="code"><code>SPECIFICATION Spec
 
 CONSTANTS
     BoardWidth = 4
@@ -172,19 +164,17 @@ PROPERTY Termination
 INVARIANT TypeOK
 
 % To check the CorrectWinner invariant:
-% INVARIANT CorrectWinner
-</code></pre>
+% INVARIANT CorrectWinner</code></pre>
 <hr class="dash">
-<pre class="code"><code>
-------------------- MODULE Connect4 -------------------
+<pre class="code"><code>------------------- MODULE Connect4 -------------------
 EXTENDS Integers, FiniteSets, Sequences, TLC
 
 CONSTANTS BoardWidth, BoardHeight, WinningLength
 ASSUME BoardWidth \in Nat \land BoardHeight \in Nat \land WinningLength \in Nat
 
-Players == {&quot;red&quot;, &quot;yellow&quot;}
+Players == {"red", "yellow"}
 Board == 1..(BoardWidth*BoardHeight)
-Empty == &quot;empty&quot;
+Empty == "empty"
 
 (* --fair means that if a move is continuously enabled, it will eventually be taken *)
 Fairness == \A col \in 1..BoardWidth : WF_vars(board, player, \A row \in 1..BoardHeight : board[row][col] /= Empty)
@@ -192,7 +182,7 @@ Fairness == \A col \in 1..BoardWidth : WF_vars(board, player, \A row \in 1..Boar
 VARIABLES
     board,      (* The game board *)
     player,     (* The current player *)
-    winner      (* The winner of the game, or &quot;none&quot; *)
+    winner      (* The winner of the game, or "none" *)
 
 vars == &lt;&lt;board, player, winner&gt;&gt;
 
@@ -200,7 +190,7 @@ vars == &lt;&lt;board, player, winner&gt;&gt;
 Init ==
     /\ board = [row \in 1..BoardHeight |-&gt; [col \in 1..BoardWidth |-&gt; Empty]]
     /\ player \in Players
-    /\ winner = &quot;none&quot;
+    /\ winner = "none"
 
 -----------------------------------------------------------------------------
 (* Helper function to check for a win *)
@@ -218,24 +208,23 @@ Winner(b) ==
 -----------------------------------------------------------------------------
 (* An action that represents a player making a move *)
 Move(col) ==
-    /\ winner = &quot;none&quot;
+    /\ winner = "none"
     /\ \E row \in 1..BoardHeight : board[row][col] = Empty
     /\ LET rowToFill == CHOOSE r \in 1..BoardHeight : board[r][col] = Empty /\ (r = BoardHeight \/ board[r+1][col] /= Empty)
-       IN  board&#x27; = [board EXCEPT ![rowToFill][col] = player]
-    /\ player&#x27; = IF player = &quot;red&quot; THEN &quot;yellow&quot; ELSE &quot;red&quot;
-    /\ winner&#x27; = IF \E p \in Players: \E r \in 1..BoardHeight, c \in 1..BoardWidth : HasWinningLine(board&#x27;, p, r, c)
-                 THEN Winner(board&#x27;)
-                 ELSE &quot;none&quot;
+       IN  board' = [board EXCEPT ![rowToFill][col] = player]
+    /\ player' = IF player = "red" THEN "yellow" ELSE "red"
+    /\ winner' = IF \E p \in Players: \E r \in 1..BoardHeight, c \in 1..BoardWidth : HasWinningLine(board', p, r, c)
+                 THEN Winner(board')
+                 ELSE "none"
 
 -----------------------------------------------------------------------------
 Next == \E col \in 1..BoardWidth : Move(col)
 
 Spec == Init /\ [][Next]_vars
 
-Termination == &lt;&gt;(winner /= &quot;none&quot;) \/ \A r \in 1..BoardHeight, c \in 1..BoardWidth : board[r][c] /= Empty
+Termination == &lt;&gt;(winner /= "none") \/ \A r \in 1..BoardHeight, c \in 1..BoardWidth : board[r][c] /= Empty
 
-=============================================================================
-</code></pre>
+=============================================================================</code></pre>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>

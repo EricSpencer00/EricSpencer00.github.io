@@ -75,6 +75,28 @@ def load_posts() -> list[Post]:
     return sorted(posts, key=lambda post: post.date, reverse=True)
 
 
+def image_size(src: str) -> str:
+    """width/height attributes for a site image, so it does not shift the page.
+
+    Reads the header directly: the deploy runs without an imaging library.
+    """
+    path = ROOT / src.lstrip("/")
+    if not src.startswith("/assets/") or not path.is_file():
+        return ""
+    size = None
+    data = path.read_bytes()
+    if path.suffix == ".svg":
+        box = re.search(rb'viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"', data)
+        size = tuple(round(float(value)) for value in box.groups()) if box else None
+    elif path.suffix == ".png" and data[:4] == b"\x89PNG":
+        size = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    elif data[8:16] == b"WEBPVP8 ":
+        size = tuple(int.from_bytes(data[at:at + 2], "little") & 0x3FFF for at in (26, 28))
+    elif data[8:16] == b"WEBPVP8X":
+        size = tuple(int.from_bytes(data[at:at + 3], "little") + 1 for at in (24, 27))
+    return f' width="{size[0]}" height="{size[1]}"' if size else ""
+
+
 def inline_markdown(value: str) -> str:
     escaped = html.escape(value, quote=False)
     placeholders: list[str] = []
@@ -87,7 +109,7 @@ def inline_markdown(value: str) -> str:
         r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+['\"]([^'\"]*)['\"])?\)",
         lambda match: protect(
             f'<img src="{html.escape(match.group(2), quote=True)}" '
-            f'alt="{html.escape(match.group(1), quote=True)}">'
+            f'alt="{html.escape(match.group(1), quote=True)}"{image_size(match.group(2))}>'
         ),
         escaped,
     )
@@ -348,9 +370,11 @@ def render_index(posts: list[Post]) -> str:
         if lead:
             alt = html.escape(lead.group(1) or post.title, quote=True)
             src = html.escape(lead.group(2), quote=True)
+            # The first photo is the listing's largest element; do not defer it.
+            loading = ' loading="lazy"' if row_parts else ' fetchpriority="high"'
             photo = (
                 f'<a class="post-photo" href="/blog/{post.slug}/">'
-                f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async"></a>'
+                f'<img src="{src}" alt="{alt}"{image_size(lead.group(2))}{loading} decoding="async"></a>'
             )
         row_parts.append(
             f'<div class="post-row"><span class="post-d">{post.date}</span>'

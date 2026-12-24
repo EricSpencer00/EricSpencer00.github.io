@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Head hygiene that every published page needs and no generator owns.
 
-Three things, applied to every page that is not an archive:
+Applied to every page that is not an archive:
 
   favicon       Google draws the site's icon next to its result. Without a
                 <link rel="icon"> and a file behind it there is a blank square.
@@ -11,6 +11,9 @@ Three things, applied to every page that is not an archive:
   schema image  The Person/Article `image` used to point at
                 /ericspencer-site-backup/, a path this repo does not build.
                 Each page is pointed at its own link-preview card instead.
+  author        Project pages name Eric Spencer as author. Tying that to the
+                homepage's Person @id tells Google it is one person, and a
+                breadcrumb places the page under /projects/.
 
 Idempotent: run it after the generators and after apply_og_tags.py.
 
@@ -30,6 +33,8 @@ from build_og_images import SITE, published_pages
 ROOT = Path(__file__).resolve().parent.parent
 DEAD_IMAGE = f"{SITE}/ericspencer-site-backup/images/avatar.jpeg"
 FALLBACK_IMAGE = f"{SITE}/assets/og/home.jpg"
+PERSON = f"{SITE}/#eric"
+JSON_LD = re.compile(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', re.S)
 
 ICONS = (
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
@@ -100,9 +105,11 @@ def fallback_schema(head):
         "url": canonical,
         "isPartOf": {
             "@type": "WebSite",
+            "@id": f"{SITE}/#site",
             "name": "Eric Spencer",
             "url": f"{SITE}/",
         },
+        "author": {"@type": "Person", "@id": PERSON, "name": "Eric Spencer", "url": f"{SITE}/"},
         "inLanguage": "en-US",
     }
     if description:
@@ -113,6 +120,32 @@ def fallback_schema(head):
 
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     return f'<script type="application/ld+json">\n{payload}\n</script>\n'
+
+
+def link_article(match):
+    """Point a project Article at the homepage's Person and add breadcrumbs."""
+    try:
+        data = json.loads(match.group(1))
+    except json.JSONDecodeError:
+        return match.group(0)  # check_site.py reports invalid JSON-LD
+    if not isinstance(data, dict) or data.get("@type") != "Article":
+        return match.group(0)
+    person = {"@type": "Person", "@id": PERSON, "name": "Eric Spencer", "url": f"{SITE}/"}
+    context = data.pop("@context")
+    data["author"] = data["publisher"] = person
+    crumbs = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Eric Spencer", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Projects", "item": f"{SITE}/projects/"},
+            {"@type": "ListItem", "position": 3, "name": data["headline"]},
+        ],
+    }
+    payload = json.dumps(
+        {"@context": context, "@graph": [data, crumbs]},
+        ensure_ascii=False, separators=(",", ":"),
+    )
+    return f'<script type="application/ld+json">\n{payload}\n</script>'
 
 
 def apply(path, write=True):
@@ -160,6 +193,8 @@ def apply(path, write=True):
     )
     if 'http-equiv="Content-Security-Policy"' not in head:
         head += "\n" + CSP
+
+    head = JSON_LD.sub(link_article, head)
 
     schema = fallback_schema(head)
     if schema:

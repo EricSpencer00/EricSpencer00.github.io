@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anagram Solver V2 | Eric Spencer</title>
-<meta name="description" content="A rewrite of the Scrabble anagram solver: a faster Trie search, plus the Scrabble score for every word it finds.">
+<meta name="description" content="A new version of my previous anagram solver, with a faster Trie search algorithm and the Scrabble score of each word.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/anagram-v2/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Anagram Solver V2 | Eric Spencer">
-<meta property="og:description" content="A rewrite of the Scrabble anagram solver: a faster Trie search, plus the Scrabble score for every word it finds.">
+<meta property="og:description" content="A new version of my previous anagram solver, with a faster Trie search algorithm and the Scrabble score of each word.">
 <meta property="og:url" content="https://ericspencer.us/projects/anagram-v2/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-anagram-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Anagram Solver V2 | Eric Spencer">
-<meta name="twitter:description" content="A rewrite of the Scrabble anagram solver: a faster Trie search, plus the Scrabble score for every word it finds.">
+<meta name="twitter:description" content="A new version of my previous anagram solver, with a faster Trie search algorithm and the Scrabble score of each word.">
 <meta property="linkedin:title" content="Anagram Solver V2 | Eric Spencer">
-<meta property="linkedin:description" content="A rewrite of the Scrabble anagram solver: a faster Trie search, plus the Scrabble score for every word it finds.">
+<meta property="linkedin:description" content="A new version of my previous anagram solver, with a faster Trie search algorithm and the Scrabble score of each word.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"Anagram Solver V2",
-"description":"Scrabble Inspired Anagram Solver",
-"url":"https://ericspencer.us/projects/anagram-v2/",
-"image":"https://ericspencer.us/assets/og/projects-anagram-v2.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2024-02-02",
-"mainEntityOfPage":"https://ericspencer.us/projects/anagram-v2/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Anagram Solver V2","description":"A new version of my previous anagram solver, with a faster Trie search algorithm and the Scrabble score of each word.","url":"https://ericspencer.us/projects/anagram-v2/","image":"https://ericspencer.us/assets/og/projects-anagram-v2.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2024-02-02","mainEntityOfPage":"https://ericspencer.us/projects/anagram-v2/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"Anagram Solver V2"}]}]}
 </script>
 <style>
 :root{
@@ -143,15 +135,17 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">Anagram Solver V2<span class="ln"></span></h1>
-<p class="meta">Scrabble Inspired Anagram Solver</p>
+<p class="meta"><time datetime="2024-02-02">2024-02-02</time></p>
 <hr class="dash">
-<p>Anagram Solver V2 is a rewrite of the earlier anagram solver, in a separate repository rather than a new version of the original one.</p>
-<p>The changes are a faster Trie search algorithm and Scrabble assistance that calculates the score of each word. Given a set of Scrabble letters, it reports the best word that can be made from them.</p>
-<p>A future version could take the state of the Scrabble board as input and report the best available play rather than the best available word.</p>
+<p>Before I knew what the point of Git versioning was, I created an entirely new repo for the sake of creating a new version of my previous anagram solver.</p>
+<p>Key improvements include the use of a faster Trie search algorithm and effective Scrabble assistance by calculating the score of each word.</p>
+<p>Simply add your Scrabble letters to this program and see the best possible word you can create.</p>
+<p>Now, If I were to make a V3, I would include the ability to insert your Scrabble board for the absolute best possible play you could create.</p>
+<p><a href="https://github.com/EricSpencer00/AnagramSolverV2" target="_blank" rel="noopener">GitHub Repo</a></p>
 <footer>
 <span>&copy; 2026 Eric Spencer &middot; Chicago, IL</span>
 <span><a href="mailto:eric@ericspencer.us">eric@ericspencer.us</a></span>

@@ -31,15 +31,7 @@
 <meta property="linkedin:title" content="One Rep Max Calculator | Eric Spencer">
 <meta property="linkedin:description" content="A one-rep-max calculator in the browser, using Epley&#x27;s formula: enter the weight lifted, the reps, and the unit.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"One Rep Max Calculator",
-"description":"Calculate your One Rep Max",
-"url":"https://ericspencer.us/projects/one-rep-max/",
-"image":"https://ericspencer.us/assets/og/projects-one-rep-max.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2024-04-15",
-"mainEntityOfPage":"https://ericspencer.us/projects/one-rep-max/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"One Rep Max Calculator","description":"Calculate your One Rep Max","url":"https://ericspencer.us/projects/one-rep-max/","image":"https://ericspencer.us/assets/og/projects-one-rep-max.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2024-04-15","mainEntityOfPage":"https://ericspencer.us/projects/one-rep-max/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"One Rep Max Calculator"}]}]}
 </script>
 <style>
 :root{
@@ -143,13 +135,13 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">One Rep Max Calculator<span class="ln"></span></h1>
 <p class="meta">Calculate your One Rep Max</p>
 <hr class="dash">
-<p>A one rep max estimator using Epley's formula. Enter the weight lifted and the number of reps performed, select the unit (lbs or kgs), then click Calculate 1RM.</p>
+<p>This tool uses <strong>Epley's Formula</strong> to estimate your one rep max. Enter the weight you lifted, the number of reps you performed, and select your unit (lbs or kgs). Then click <strong>Calculate 1RM</strong>.</p>
 <div class="one-rep-max-controls" style="margin: 1em 0;"><p> <label for="weight">Weight:</label> <input type="number" id="weight" name="weight" placeholder="Enter weight" step="any" style="margin:0 1em 0 0;"></p>
 <p><label for="unit">Unit:</label> <select id="unit" name="unit" style="margin:0 1em 0 0;"> <option value="lbs">lbs</option> <option value="kgs">kgs</option> </select></p>
 <p><label for="reps">Reps:</label> <input type="number" id="reps" name="reps" placeholder="Enter reps" style="margin:0 1em 0 0;"></p>

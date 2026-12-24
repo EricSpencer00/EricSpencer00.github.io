@@ -3,7 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anagram Solver | Eric Spencer</title>
-<meta name="description" content="Give it a set of letters and it returns every word you can make from the English Scrabble dictionary. Wildcards supported, up to two.">
+<meta name="description" content="Give a set of letters to the program and it will output the possible words you can make according to the English Scrabble dictionary.">
 <meta name="author" content="Eric Spencer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://ericspencer.us/projects/anagram/">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#faf7f2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Anagram Solver | Eric Spencer">
-<meta property="og:description" content="Give it a set of letters and it returns every word you can make from the English Scrabble dictionary. Wildcards supported, up to two.">
+<meta property="og:description" content="Give a set of letters to the program and it will output the possible words you can make according to the English Scrabble dictionary.">
 <meta property="og:url" content="https://ericspencer.us/projects/anagram/">
 <meta property="og:image" content="https://ericspencer.us/assets/og/projects-anagram.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -27,19 +27,11 @@
 <meta property="og:site_name" content="Eric Spencer">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:title" content="Anagram Solver | Eric Spencer">
-<meta name="twitter:description" content="Give it a set of letters and it returns every word you can make from the English Scrabble dictionary. Wildcards supported, up to two.">
+<meta name="twitter:description" content="Give a set of letters to the program and it will output the possible words you can make according to the English Scrabble dictionary.">
 <meta property="linkedin:title" content="Anagram Solver | Eric Spencer">
-<meta property="linkedin:description" content="Give it a set of letters and it returns every word you can make from the English Scrabble dictionary. Wildcards supported, up to two.">
+<meta property="linkedin:description" content="Give a set of letters to the program and it will output the possible words you can make according to the English Scrabble dictionary.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article",
-"headline":"Anagram Solver",
-"description":"Scrabble Inspired Anagram Solver",
-"url":"https://ericspencer.us/projects/anagram/",
-"image":"https://ericspencer.us/assets/og/projects-anagram.jpg",
-"author":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"publisher":{"@type":"Person","name":"Eric Spencer","url":"https://ericspencer.us/"},
-"datePublished":"2023-12-01",
-"mainEntityOfPage":"https://ericspencer.us/projects/anagram/"}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Anagram Solver","description":"Give a set of letters to the program and it will output the possible words you can make according to the English Scrabble dictionary.","url":"https://ericspencer.us/projects/anagram/","image":"https://ericspencer.us/assets/og/projects-anagram.jpg","author":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"publisher":{"@type":"Person","@id":"https://ericspencer.us/#eric","name":"Eric Spencer","url":"https://ericspencer.us/"},"datePublished":"2023-12-01","mainEntityOfPage":"https://ericspencer.us/projects/anagram/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Eric Spencer","item":"https://ericspencer.us/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://ericspencer.us/projects/"},{"@type":"ListItem","position":3,"name":"Anagram Solver"}]}]}
 </script>
 <style>
 :root{
@@ -143,19 +135,24 @@ gtag('config', 'G-30FQRTZWJ8');
 | |___| |  | | (__   ___) | |_) |  __/ | | | (_|  __/ |
 |_____|_|  |_|\___| |____/| .__/ \___|_| |_|\___\___|_|
                           |_|                             </pre>
-<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
+<nav class="top"><a href="/">index</a> &nbsp;&middot;&nbsp; <a href="/research/">publications</a> &nbsp;&middot;&nbsp; <a href="/blog/">blog</a> &nbsp;&middot;&nbsp; <a href="/projects/" class="active">projects</a> &nbsp;&middot;&nbsp; <a href="/cv/">cv</a></nav>
 <hr>
-<p class="back">&larr; <a href="/">back to index</a></p>
+<p class="back">&larr; <a href="/projects/">all projects</a></p>
 <h1 class="article-title">Anagram Solver<span class="ln"></span></h1>
-<p class="meta">Scrabble Inspired Anagram Solver</p>
+<p class="meta"><time datetime="2023-12-01">2023-12-01</time></p>
 <hr class="dash">
-<p>The program takes a set of letters and outputs the words that can be made from them, checked against the English Scrabble dictionary.</p>
-<p>Wildcards are supported, to a maximum of two. Each extra wildcard raises the complexity of the algorithm (O(n^2) -> O(n^3)), so the limit is fixed at two.</p>
+<p>Give a set of letters to the program and it will output a 
+set of possible words you can make according to the English 
+Scrabble dictionary. </p>
+<p>Wildcards are supported, with a maximum of two. Please note
+that adding any more possibilities for wildcards adds a
+larger complexity (O(n^2) -&gt; O(n^3)) due to the nature of
+the algorithm. I have hard set this at two for this reason.</p>
 <p>How to use:</p>
 <ol>
-<li>Enter the letters available (enter ? for a wildcard, max 2)</li>
-<li>Read the output, then enter any further letters</li>
-<li>Enter '<i>*</i>' to quit.</li>
+<li>Enter letters you have (enter ? for a wildcard, max 2)</li>
+<li>See output, enter any more letters you have</li>
+<li>'***' to console to quit.</li>
 </ol>
 <p>File Structure:</p>
 <p>Main.java</p>
@@ -169,8 +166,12 @@ gtag('config', 'G-30FQRTZWJ8');
 </ul>
 <p>Notes:</p>
 <ul>
-<li>The path to ScrabbleDictionary.txt must be referenced correctly in Main.java when running</li>
-<li>The dictionary can be swapped out for another set of words</li>
+<li>Make sure ScrabbleDictionary.txt path is correctly referenced in Main.java when running</li>
+<li>Dictionary can be swapped out for another set of words</li>
+</ul>
+<p>Contributing</p>
+<ul>
+<li>Feel free to contribute by adding new features or changing algorithms</li>
 </ul>
 <p><a href="https://github.com/EricSpencer00/AnagramSolverV1" target="_blank" rel="noopener">GitHub Repo</a></p>
 <footer>
