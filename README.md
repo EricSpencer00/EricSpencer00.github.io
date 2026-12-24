@@ -1,6 +1,21 @@
 # ericspencer.us
 
+Eric Spencer's site for formal-methods research, projects, writing and CV, served as static HTML so every page loads without a framework.
+
 Hand-written HTML personal site with small Python build scripts. No frameworks.
+
+- **Research index.** Papers, talks, models and tools in `research/`.
+- **Project pages.** Live builds and writeups under `projects/`.
+- **Blog.** Posts compiled from Markdown in `content/blog/`.
+- **Resume and CV.** Built from `content/resumes.txt`.
+- **Link previews.** A card image for every page in `assets/og/`.
+
+## Run it locally
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
 
 - **Live:** [ericspencer.us](https://ericspencer.us)
 - **Old site source:** [ericspencer-site-backup](https://github.com/EricSpencer00/ericspencer-site-backup) — the `backup-site/` copy here is kept for reference and stripped at deploy
